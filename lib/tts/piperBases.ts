@@ -3,8 +3,9 @@
  */
 
 export const DEFAULT_PIPER_API_BASES = [
-  'https://ord1.relaygateway.net',
-  'https://hkg1.relaygateway.net',
+  'https://pub1.relaygateway.net',
+  'https://mesh1.relaygateway.net',
+  'https://mesh2.relaygateway.net',
 ] as const
 
 function normalizeBaseUrl(raw: string): string {
