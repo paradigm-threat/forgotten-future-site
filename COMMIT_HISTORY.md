@@ -1,3 +1,5 @@
+9e4bb49 chore(relay): update story/teaser/piper origins from ord1/hkg1 to pub1/mesh1/mesh2
+0a180a7 docs: brand spelling Clevertree (never CleverTree)
 a396a78 Point story, teaser, and Piper at the live Relay fleet.
 ca76e43 Fix manuscript outage when Atlanta2 Relay TLS is down.
 1ee9032 chore: use atlanta2 only for Relay story/teaser and Piper mirrors

@@ -1,6 +1,6 @@
 {
   "name": "forgotten-future-site",
-  "version": "0.11.130",
+  "version": "0.11.131",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
@@ -13,7 +13,8 @@
     "test": "cypress run --component",
     "test:watch": "cypress open --component",
     "test:headless": "cypress run --component --headless",
-    "prepare": "husky"
+    "prepare": "husky",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",

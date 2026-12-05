@@ -2,11 +2,13 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { FAQItem } from '../components/FAQItem';
 import { StickyNav } from '../components/StickyNav';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'FAQ',
     description: 'Frequently asked questions about the Forgotten Future project, AI-driven storytelling, and how to contribute.',
-};
+    path: '/faq',
+});
 
 export default function FAQPage() {
     const projectFaqs = [

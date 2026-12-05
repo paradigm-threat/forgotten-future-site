@@ -1,75 +1,75 @@
 {
   "ff-story": {
     "name": "Story",
-    "version": "v0.13.142",
+    "version": "v0.13.150",
     "commits": [
       {
-        "sha": "86fa5c9",
-        "message": "ci: add GitLab Pages job (static tree, like paradigm-threat-files)",
-        "date": "2026-04-08T00:28:14.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/86fa5c9"
+        "sha": "36c7660",
+        "message": "docs(relay): update publish origin from iad1 to pub1",
+        "date": "2026-11-28T18:11:47.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/36c7660"
       },
       {
-        "sha": "664448a",
-        "message": "Update character profiles for Arlo, Kiran, and Azar with Black representation and Great Fry history",
-        "date": "2026-02-19T13:38:36.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/664448a"
+        "sha": "26f4ba7",
+        "message": "docs: brand spelling Clevertree (never CleverTree)",
+        "date": "2026-11-16T13:40:25.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/26f4ba7"
       },
       {
-        "sha": "831b838",
-        "message": "narrative: refine ch11 synopsis with core beats and fulfill titles",
-        "date": "2026-02-07T22:02:46.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/831b838"
+        "sha": "83b3565",
+        "message": "narrative: Signal precedes ground setbacks before first village strike",
+        "date": "2026-11-10T15:22:58.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/83b3565"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/ff-story/-/commits/main"
   },
   "ff-teaser": {
     "name": "Teaser",
-    "version": "v0.9.18",
+    "version": "v0.9.21",
     "commits": [
       {
-        "sha": "8e0692a",
-        "message": "ci: add GitLab Pages job (static tree, like paradigm-threat-files)",
-        "date": "2026-04-08T00:28:23.000Z",
-        "url": "https://gitlab.com/clevertree/ff-teaser/-/commit/8e0692a"
+        "sha": "ef9b563",
+        "message": "docs(relay): update publish origin from iad1 to pub1",
+        "date": "2026-11-28T18:12:00.000Z",
+        "url": "https://gitlab.com/clevertree/ff-teaser/-/commit/ef9b563"
       },
       {
-        "sha": "3022b16",
-        "message": "Update teaser concepts and prompts",
-        "date": "2026-02-05T14:10:30.000Z",
-        "url": "https://gitlab.com/clevertree/ff-teaser/-/commit/3022b16"
+        "sha": "c37eb9f",
+        "message": "Pass ?w= into git-blob raster optimize so thumbs shrink.",
+        "date": "2026-09-24T12:26:45.000Z",
+        "url": "https://gitlab.com/clevertree/ff-teaser/-/commit/c37eb9f"
       },
       {
-        "sha": "851ea89",
-        "message": "Update teaser concepts and prompts with new lore",
-        "date": "2026-02-01T18:06:20.000Z",
-        "url": "https://gitlab.com/clevertree/ff-teaser/-/commit/851ea89"
+        "sha": "d4e4ae8",
+        "message": "Add consolidated AGENTS.md and server-side mesh publish guidance.",
+        "date": "2026-08-23T15:18:40.000Z",
+        "url": "https://gitlab.com/clevertree/ff-teaser/-/commit/d4e4ae8"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/ff-teaser/-/commits/main"
   },
   "forgotten-future-site": {
     "name": "Site",
-    "version": "v0.11.125",
+    "version": "v0.11.130",
     "commits": [
       {
-        "sha": "5e02a7a",
-        "message": "fix: same-origin API base, UTC commit times, apex→www redirect",
-        "date": "2026-04-08T12:53:44.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/5e02a7a"
+        "sha": "9e4bb49",
+        "message": "chore(relay): update story/teaser/piper origins from ord1/hkg1 to pub1/mesh1/mesh2",
+        "date": "2026-11-28T18:14:04.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/9e4bb49"
       },
       {
-        "sha": "ad796fa",
-        "message": "chore: sync git-history.json after pre-commit",
-        "date": "2026-04-08T00:45:47.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/ad796fa"
+        "sha": "0a180a7",
+        "message": "docs: brand spelling Clevertree (never CleverTree)",
+        "date": "2026-11-16T13:39:54.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/0a180a7"
       },
       {
-        "sha": "66b3c95",
-        "message": "chore: use published GitLab Pages URLs for ff-story and ff-teaser",
-        "date": "2026-04-08T00:45:02.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/66b3c95"
+        "sha": "a396a78",
+        "message": "Point story, teaser, and Piper at the live Relay fleet.",
+        "date": "2026-09-23T10:58:38.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/a396a78"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/forgotten-future-site/-/commits/master"

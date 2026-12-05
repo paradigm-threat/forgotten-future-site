@@ -60,6 +60,16 @@ const nextConfig = {
                           permanent: true,
                           basePath: false,
                       },
+                      {
+                          source: '/index',
+                          destination: '/',
+                          permanent: true,
+                      },
+                      {
+                          source: '/index/',
+                          destination: '/',
+                          permanent: true,
+                      },
                   ];
               },
           }

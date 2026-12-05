@@ -1,10 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Contact',
     description: 'Establish an uplink with the Forgotten Future team. Reach out for collaborations, inquiries, or feedback.',
-};
+    path: '/contact',
+});
 
 export default function ContactPage() {
     return (

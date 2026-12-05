@@ -1,15 +1,16 @@
 import { MetadataRoute } from 'next'
+import { getSiteUrl } from '@/lib/seo'
 
 export const dynamic = 'force-static'
 
 export default function robots(): MetadataRoute.Robots {
-    const isStatic = process.env.NEXT_PUBLIC_IS_STATIC === 'true';
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || (isStatic ? 'https://clevertree.github.io' : 'https://forgottenfuturebook.com');
+    const baseUrl = getSiteUrl().replace(/\/$/, '')
 
     return {
         rules: {
             userAgent: '*',
             allow: '/',
+            disallow: ['/browser/', '/index/'],
         },
         sitemap: `${baseUrl}/sitemap.xml`,
     }

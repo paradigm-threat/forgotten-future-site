@@ -1,65 +1,25 @@
 import { MetadataRoute } from 'next'
+import { getSiteUrl } from '@/lib/seo'
 
 export const dynamic = 'force-static'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const isStatic = process.env.NEXT_PUBLIC_IS_STATIC === 'true';
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || (isStatic ? 'https://clevertree.github.io' : 'https://forgottenfuturebook.com');
+function loc(path: string): string {
+    const base = getSiteUrl().replace(/\/$/, '')
+    if (path === '/' || path === '') return `${base}/`
+    const normalized = path.endsWith('/') ? path : `${path}/`
+    return `${base}${normalized.startsWith('/') ? normalized : `/${normalized}`}`
+}
 
+export default function sitemap(): MetadataRoute.Sitemap {
+    // Indexable pages with real SSR text only (omit thin CSR manuscript/browser)
     return [
-        {
-            url: baseUrl,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 1,
-        },
-        {
-            url: `${baseUrl}/story`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/manuscript`,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/media`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.7,
-        },
-        {
-            url: `${baseUrl}/characters`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/locations`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/game`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.5,
-        },
-        {
-            url: `${baseUrl}/contribute`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.4,
-        },
-        {
-            url: `${baseUrl}/faq`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.3,
-        }
+        { url: loc('/'), lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
+        { url: loc('/story/'), lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+        { url: loc('/media/'), lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
+        { url: loc('/characters/'), lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
+        { url: loc('/locations/'), lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
+        { url: loc('/game/'), lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+        { url: loc('/contribute/'), lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
+        { url: loc('/faq/'), lastModified: new Date(), changeFrequency: 'monthly', priority: 0.3 },
     ]
 }

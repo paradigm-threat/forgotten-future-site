@@ -1,10 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Lore & Timeline',
     description: 'Explore the comprehensive timeline and lore of Forgotten Future. From the Great Fry to the emergence of the Five Elemental Vessels.',
-};
+    path: '/story',
+});
 
 export default function StoryPage() {
     return (
