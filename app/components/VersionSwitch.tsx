@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ManuscriptVersion } from '../../lib/manuscript';
+import { comingSoonMessage, ManuscriptVersion } from '../../lib/manuscript';
 
 interface VersionSwitchProps {
     version: ManuscriptVersion;
@@ -18,7 +18,7 @@ export const VersionSwitch: React.FC<VersionSwitchProps> = ({ version, onVersion
                     : 'btn-toggle-inactive'
                     }`}
             >
-                13+
+                {comingSoonMessage('13plus') ? '13+ · Coming soon' : '13+'}
             </button>
             <button
                 onClick={() => onVersionChange('youngadult')}

@@ -3,7 +3,8 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { fetchManuscript, Chapter, Part, ManuscriptVersion } from '../../lib/manuscript';
+import { comingSoonMessage, fetchManuscript, Chapter, Part, ManuscriptVersion } from '../../lib/manuscript';
+import { VersionSwitch } from '../components/VersionSwitch';
 import { StickyNav } from '../components/StickyNav';
 import { Notification } from '../components/Notification';
 import { ChapterCard } from '../components/ChapterCard';
@@ -167,7 +168,28 @@ function ManuscriptContent() {
         };
     }, []);
 
+    const archivedMessage = comingSoonMessage(version);
+
+    const handleVersionChange = (newVersion: ManuscriptVersion) => {
+        setVersion(newVersion);
+        const params = new URLSearchParams(window.location.search);
+        if (newVersion === 'youngadult') {
+            params.delete('edition');
+        } else {
+            params.set('edition', newVersion);
+        }
+        router.replace(`${window.location.pathname}${params.toString() ? '?' + params.toString() : ''}`, { scroll: false });
+    };
+
     useEffect(() => {
+        if (comingSoonMessage(version)) {
+            setChapters([]);
+            setParts([]);
+            setDraftVersion(undefined);
+            setLoadError(null);
+            setIsLoading(false);
+            return;
+        }
         setIsLoading(true);
         setLoadError(null);
         let mounted = true;
@@ -284,6 +306,7 @@ function ManuscriptContent() {
                                 <div className="text-2xl font-bold text-glow text-cyan-400">
                                     Full Manuscript
                                 </div>
+                                <VersionSwitch version={version} onVersionChange={handleVersionChange} />
                                 {draftVersion && <div className="text-[10px] text-muted uppercase tracking-widest bg-white/5 px-3 py-1 rounded border border-white/5">Draft: v{draftVersion}</div>}
                                 <div className="w-full pt-4 space-y-2">
                                     <button
@@ -358,7 +381,11 @@ function ManuscriptContent() {
                     />
 
                     <div ref={scrollContainerRef} className="space-y-12 h-[calc(100vh)] overflow-y-auto pr-4 scroll-smooth custom-scrollbar relative">
-                        {isLoading && !loadError ? (
+                        {archivedMessage ? (
+                            <div className="py-24 max-w-lg">
+                                <p className="text-sm leading-relaxed text-secondary">{archivedMessage}</p>
+                            </div>
+                        ) : isLoading && !loadError ? (
                             <div className="flex flex-col items-center justify-center py-24 text-muted uppercase tracking-widest text-xs">
                                 <div className="mb-4 animate-pulse">Scanning Aether-Drive...</div>
                             </div>
@@ -455,7 +482,7 @@ function ManuscriptContent() {
                                 <div>
                                     <h4 className="text-xs font-bold uppercase mb-1">13+ Core Edition</h4>
                                     <p className="text-muted text-xs leading-relaxed">
-                                        Adopts a grounded, direct tone that focuses on the transition between eras. It emphasizes the technical scale of the Great Fry and the tactical struggle against the Core, while ensuring the narrative remains accessible by avoiding dense metaphorical flourishes.
+                                        Archived. Coming soon, after the Young Adult draft.
                                     </p>
                                 </div>
                             </div>

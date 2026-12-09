@@ -1,3 +1,4 @@
+3845a5e ci: tolerate GitHub Pages deploy when Pages is disabled
 85da36f fix(seo): add shared seo helper and IndexNow for ffga.me
 9e4bb49 chore(relay): update story/teaser/piper origins from ord1/hkg1 to pub1/mesh1/mesh2
 0a180a7 docs: brand spelling Clevertree (never CleverTree)

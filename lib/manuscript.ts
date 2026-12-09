@@ -114,7 +114,16 @@ function localManuscriptUrls(version: ManuscriptVersion): string[] {
     return urls;
 }
 
-export async function fetchManuscript(version: ManuscriptVersion = '13plus'): Promise<{ parts: Part[], chapters: Chapter[], draftVersion?: string, updatedDate?: string }> {
+/** Editions kept on disk and not served as the current book. */
+export const COMING_SOON_EDITIONS: Partial<Record<ManuscriptVersion, string>> = {
+    '13plus': 'The 13+ edition is archived. It will be worked on after the Young Adult draft. Coming soon.',
+};
+
+export function comingSoonMessage(version: ManuscriptVersion): string | null {
+    return COMING_SOON_EDITIONS[version] ?? null;
+}
+
+export async function fetchManuscript(version: ManuscriptVersion = 'youngadult'): Promise<{ parts: Part[], chapters: Chapter[], draftVersion?: string, updatedDate?: string }> {
     try {
         const remoteUrls = getStoryBaseUrlList().map((base) => `${base}/${MANUSCRIPT_FILES[version]}`);
         const fetched = await fetchFirstOk([...remoteUrls, ...localManuscriptUrls(version)], FETCH_TIMEOUT_MS);

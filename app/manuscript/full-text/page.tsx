@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo, Suspense } fr
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
-import { fetchManuscript, Chapter, Part, ManuscriptVersion } from '../../../lib/manuscript';
+import { comingSoonMessage, fetchManuscript, Chapter, Part, ManuscriptVersion } from '../../../lib/manuscript';
 import { VersionSwitch } from '../../components/VersionSwitch';
 import { MarkdownLink } from '../../components/MarkdownLink';
 import { useTTS, TTSSegment } from '../../../lib/hooks/useTTS';
@@ -111,9 +111,9 @@ function FullTextContent() {
         setVersion(newVersion);
         const params = new URLSearchParams(window.location.search);
         if (newVersion === 'youngadult') {
-            params.set('edition', 'youngadult');
-        } else {
             params.delete('edition');
+        } else {
+            params.set('edition', newVersion);
         }
         router.replace(`${window.location.pathname}${params.toString() ? '?' + params.toString() : ''}`, { scroll: false });
     };
@@ -144,6 +144,15 @@ function FullTextContent() {
         }, LOAD_TIMEOUT_MS);
 
         const loadManuscript = (forceRemote = false) => {
+            if (comingSoonMessage(version)) {
+                clearTimeout(timeoutId);
+                setChapters([]);
+                setParts([]);
+                setDraftVersion(undefined);
+                setLoadError(null);
+                setIsLoading(false);
+                return;
+            }
             const now = Date.now();
 
             // Stop remote fetching if user is idle (> 60s) or tab is hidden
@@ -291,7 +300,7 @@ function FullTextContent() {
                     </button>
                 </div>
                 <div className="mt-4 p-4 border border-cyan-500/20 bg-cyan-500/5 rounded text-xs text-secondary uppercase tracking-widest leading-relaxed max-w-3xl">
-                    Note: This draft covers the <strong className="text-cyan-400 font-bold">{version === '13plus' ? '13+ Core Edition' : 'Young Adult Edition'}</strong>.
+                    Note: This draft covers the <strong className="text-cyan-400 font-bold">{comingSoonMessage(version) ? '13+ Core Edition — coming soon' : 'Young Adult Edition'}</strong>.
                     Optimized for Text-to-Speech
                 </div>
 
@@ -343,7 +352,11 @@ function FullTextContent() {
 
                 <article className="lg:w-3/4 space-y-24 pb-[100vh] order-2 lg:order-2">
                     {/* ARTICLE_START */}
-                    {isLoading && !loadError ? (
+                    {comingSoonMessage(version) ? (
+                        <div className="py-24 max-w-lg">
+                            <p className="text-sm leading-relaxed text-secondary normal-case tracking-normal">{comingSoonMessage(version)}</p>
+                        </div>
+                    ) : isLoading && !loadError ? (
                         <div className="flex flex-col items-center justify-center py-24 text-muted uppercase tracking-widest text-xs">
                             <div className="mb-4 animate-pulse">Decrypting Aether-Logs...</div>
                         </div>
