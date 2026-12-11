@@ -1,25 +1,25 @@
 {
   "ff-story": {
     "name": "Story",
-    "version": "v0.14.15",
+    "version": "v0.14.22",
     "commits": [
       {
-        "sha": "56ee41a",
-        "message": "docs: freeze the 13+ draft as an archive",
-        "date": "2026-12-09T16:08:04.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/56ee41a"
+        "sha": "aa8c67e",
+        "message": "docs: point the instruction files at the current Chapter 61 beats",
+        "date": "2026-12-11T13:26:21.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/aa8c67e"
       },
       {
-        "sha": "25e84c1",
-        "message": "docs: replace the old Young Adult ending log",
-        "date": "2026-12-09T15:49:30.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/25e84c1"
+        "sha": "3a29c9b",
+        "message": "docs: park the Khali plants where they belong",
+        "date": "2026-12-11T13:22:52.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/3a29c9b"
       },
       {
-        "sha": "31e3644",
-        "message": "docs: correct the Young Adult log of Myrr's archive visit",
-        "date": "2026-12-09T15:49:25.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/31e3644"
+        "sha": "d3ca427",
+        "message": "docs: mark Rahu's redacted-memory realization as done",
+        "date": "2026-12-11T13:19:24.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/d3ca427"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/ff-story/-/commits/main"
@@ -51,25 +51,25 @@
   },
   "forgotten-future-site": {
     "name": "Site",
-    "version": "v0.11.133",
+    "version": "v0.11.134",
     "commits": [
+      {
+        "sha": "debd6c3",
+        "message": "chore: refresh the dashboard history cache",
+        "date": "2026-12-11T00:37:17.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/debd6c3"
+      },
+      {
+        "sha": "2188d97",
+        "message": "feat: show the archived 13+ edition as coming soon",
+        "date": "2026-12-09T16:08:14.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/2188d97"
+      },
       {
         "sha": "3845a5e",
         "message": "ci: tolerate GitHub Pages deploy when Pages is disabled",
         "date": "2026-12-05T13:21:53.000Z",
         "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/3845a5e"
-      },
-      {
-        "sha": "85da36f",
-        "message": "fix(seo): add shared seo helper and IndexNow for ffga.me",
-        "date": "2026-12-05T13:12:20.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/85da36f"
-      },
-      {
-        "sha": "9e4bb49",
-        "message": "chore(relay): update story/teaser/piper origins from ord1/hkg1 to pub1/mesh1/mesh2",
-        "date": "2026-11-28T18:14:04.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/9e4bb49"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/forgotten-future-site/-/commits/master"
