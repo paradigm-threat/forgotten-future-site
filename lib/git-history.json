@@ -1,25 +1,25 @@
 {
   "ff-story": {
     "name": "Story",
-    "version": "v0.13.150",
+    "version": "v0.14.15",
     "commits": [
       {
-        "sha": "36c7660",
-        "message": "docs(relay): update publish origin from iad1 to pub1",
-        "date": "2026-11-28T18:11:47.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/36c7660"
+        "sha": "56ee41a",
+        "message": "docs: freeze the 13+ draft as an archive",
+        "date": "2026-12-09T16:08:04.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/56ee41a"
       },
       {
-        "sha": "26f4ba7",
-        "message": "docs: brand spelling Clevertree (never CleverTree)",
-        "date": "2026-11-16T13:40:25.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/26f4ba7"
+        "sha": "25e84c1",
+        "message": "docs: replace the old Young Adult ending log",
+        "date": "2026-12-09T15:49:30.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/25e84c1"
       },
       {
-        "sha": "83b3565",
-        "message": "narrative: Signal precedes ground setbacks before first village strike",
-        "date": "2026-11-10T15:22:58.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/83b3565"
+        "sha": "31e3644",
+        "message": "docs: correct the Young Adult log of Myrr's archive visit",
+        "date": "2026-12-09T15:49:25.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/31e3644"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/ff-story/-/commits/main"
@@ -51,25 +51,25 @@
   },
   "forgotten-future-site": {
     "name": "Site",
-    "version": "v0.11.130",
+    "version": "v0.11.133",
     "commits": [
+      {
+        "sha": "3845a5e",
+        "message": "ci: tolerate GitHub Pages deploy when Pages is disabled",
+        "date": "2026-12-05T13:21:53.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/3845a5e"
+      },
+      {
+        "sha": "85da36f",
+        "message": "fix(seo): add shared seo helper and IndexNow for ffga.me",
+        "date": "2026-12-05T13:12:20.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/85da36f"
+      },
       {
         "sha": "9e4bb49",
         "message": "chore(relay): update story/teaser/piper origins from ord1/hkg1 to pub1/mesh1/mesh2",
         "date": "2026-11-28T18:14:04.000Z",
         "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/9e4bb49"
-      },
-      {
-        "sha": "0a180a7",
-        "message": "docs: brand spelling Clevertree (never CleverTree)",
-        "date": "2026-11-16T13:39:54.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/0a180a7"
-      },
-      {
-        "sha": "a396a78",
-        "message": "Point story, teaser, and Piper at the live Relay fleet.",
-        "date": "2026-09-23T10:58:38.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/a396a78"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/forgotten-future-site/-/commits/master"
