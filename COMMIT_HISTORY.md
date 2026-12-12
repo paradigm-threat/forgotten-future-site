@@ -1,3 +1,4 @@
+5a5b856 chore: refresh the dashboard history cache
 debd6c3 chore: refresh the dashboard history cache
 2188d97 feat: show the archived 13+ edition as coming soon
 3845a5e ci: tolerate GitHub Pages deploy when Pages is disabled
