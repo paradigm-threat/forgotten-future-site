@@ -1,25 +1,25 @@
 {
   "ff-story": {
     "name": "Story",
-    "version": "v0.14.29",
+    "version": "v0.14.31",
     "commits": [
+      {
+        "sha": "7ca9841",
+        "message": "media: restore Lynn landscape Water Vessel sheet",
+        "date": "2026-12-20T15:24:40.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/7ca9841"
+      },
+      {
+        "sha": "3b7e136",
+        "message": "docs: lock viewpoint Wuxing map with Ku as Earth",
+        "date": "2026-12-20T15:22:10.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/3b7e136"
+      },
       {
         "sha": "e2a8d2d",
         "message": "docs: Ku and Arlo partnership, dark hair, and updated character art",
         "date": "2026-12-20T15:11:48.000Z",
         "url": "https://gitlab.com/clevertree/ff-story/-/commit/e2a8d2d"
-      },
-      {
-        "sha": "9e8af0d",
-        "message": "docs: canonize Voidsmen tech as incomplete Elowen lab imprint",
-        "date": "2026-12-15T14:05:05.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/9e8af0d"
-      },
-      {
-        "sha": "08c19a0",
-        "message": "docs: drop resolved PENDING_IDEAS once planted in chapters",
-        "date": "2026-12-15T14:00:36.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/08c19a0"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/ff-story/-/commits/main"
@@ -51,25 +51,25 @@
   },
   "forgotten-future-site": {
     "name": "Site",
-    "version": "v0.11.138",
+    "version": "v0.11.140",
     "commits": [
       {
-        "sha": "cf1dc2c",
+        "sha": "6818c1f",
+        "message": "feat: Ku Earth mark, viewpoint element tags, fix dead Lynn image",
+        "date": "2026-12-20T15:22:23.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/6818c1f"
+      },
+      {
+        "sha": "89f41ee",
         "message": "feat: publish Ku Ait-Aman origin and refreshed character art",
         "date": "2026-12-20T15:12:15.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/cf1dc2c"
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/89f41ee"
       },
       {
         "sha": "cb16eb5",
         "message": "chore: refresh the dashboard history cache",
         "date": "2026-12-12T14:26:14.000Z",
         "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/cb16eb5"
-      },
-      {
-        "sha": "5a5b856",
-        "message": "chore: refresh the dashboard history cache",
-        "date": "2026-12-11T13:27:23.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/5a5b856"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/forgotten-future-site/-/commits/master"

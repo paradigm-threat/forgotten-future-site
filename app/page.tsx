@@ -52,7 +52,7 @@ export default function Home() {
             <PwaRedirect />
             {/* Hero Section */}
             <section className="relative h-[80vh] flex items-center justify-center overflow-hidden border-b border-foreground/10">
-                <HeroSlideshow images={heroImages} videoSrc={prefixPath('/media/bg_glitch.mp4')} />
+                <HeroSlideshow images={heroImages} />
 
                 <div className="container mx-auto px-6 relative z-10 text-center">
                     <div className="inline-block mb-4 px-3 py-1 border border-accent/30 bg-accent/10 text-accent-bright text-xs font-bold tracking-[0.3em] uppercase animate-pulse backdrop-blur-sm">
