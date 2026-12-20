@@ -1,25 +1,25 @@
 {
   "ff-story": {
     "name": "Story",
-    "version": "v0.14.22",
+    "version": "v0.14.29",
     "commits": [
       {
-        "sha": "aa8c67e",
-        "message": "docs: point the instruction files at the current Chapter 61 beats",
-        "date": "2026-12-11T13:26:21.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/aa8c67e"
+        "sha": "e2a8d2d",
+        "message": "docs: Ku and Arlo partnership, dark hair, and updated character art",
+        "date": "2026-12-20T15:11:48.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/e2a8d2d"
       },
       {
-        "sha": "3a29c9b",
-        "message": "docs: park the Khali plants where they belong",
-        "date": "2026-12-11T13:22:52.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/3a29c9b"
+        "sha": "9e8af0d",
+        "message": "docs: canonize Voidsmen tech as incomplete Elowen lab imprint",
+        "date": "2026-12-15T14:05:05.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/9e8af0d"
       },
       {
-        "sha": "d3ca427",
-        "message": "docs: mark Rahu's redacted-memory realization as done",
-        "date": "2026-12-11T13:19:24.000Z",
-        "url": "https://gitlab.com/clevertree/ff-story/-/commit/d3ca427"
+        "sha": "08c19a0",
+        "message": "docs: drop resolved PENDING_IDEAS once planted in chapters",
+        "date": "2026-12-15T14:00:36.000Z",
+        "url": "https://gitlab.com/clevertree/ff-story/-/commit/08c19a0"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/ff-story/-/commits/main"
@@ -51,25 +51,25 @@
   },
   "forgotten-future-site": {
     "name": "Site",
-    "version": "v0.11.135",
+    "version": "v0.11.137",
     "commits": [
+      {
+        "sha": "cb16eb5",
+        "message": "chore: refresh the dashboard history cache",
+        "date": "2026-12-12T14:26:14.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/cb16eb5"
+      },
+      {
+        "sha": "5a5b856",
+        "message": "chore: refresh the dashboard history cache",
+        "date": "2026-12-11T13:27:23.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/5a5b856"
+      },
       {
         "sha": "debd6c3",
         "message": "chore: refresh the dashboard history cache",
         "date": "2026-12-11T00:37:17.000Z",
         "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/debd6c3"
-      },
-      {
-        "sha": "2188d97",
-        "message": "feat: show the archived 13+ edition as coming soon",
-        "date": "2026-12-09T16:08:14.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/2188d97"
-      },
-      {
-        "sha": "3845a5e",
-        "message": "ci: tolerate GitHub Pages deploy when Pages is disabled",
-        "date": "2026-12-05T13:21:53.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/3845a5e"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/forgotten-future-site/-/commits/master"

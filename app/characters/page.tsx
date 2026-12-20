@@ -403,11 +403,11 @@ export default function CharactersPage() {
                             description={
                                 <>
                                     <p className="mb-4">
-                                        Born After Time in the White Forest, Ku is a pragmatic field commander who focuses on tactical reality rather than philosophical debate.
+                                        Born After Time in Ait-Aman, Ku grew up with Arlo and later joined the White Forest Resistance to fight for him. She carries the glass locket he entrusted to her and runs the Voidsmen channel through the pillar strikes.
                                     </p>
                                     <div className="p-3 bg-blue-500/10 border-l-2 border-blue-400">
                                         <p className="text-[10px] text-blue-200 italic uppercase tracking-tighter">
-                                            Origin: The White Forest
+                                            Origin: Ait-Aman
                                         </p>
                                     </div>
                                 </>
@@ -489,7 +489,7 @@ export default function CharactersPage() {
                             onClick={() => handleImageClick('cassia_vane')}
                             description={
                                 <p>
-                                    The daughter of Elowen, Cassia is an elite Harmonizer who "sings" command codes into the Synodic field. Her sterile perfection begins to crack as she witnesses the spirit within her mother's creations.
+                                    A distant relative of Elowen (great-grandniece), Cassia is an elite Harmonizer who "sings" command codes into the Synodic field. Her sterile perfection begins to crack as she witnesses the spirit within her ancestor's creations.
                                 </p>
                             }
                         />
