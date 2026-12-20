@@ -51,8 +51,14 @@
   },
   "forgotten-future-site": {
     "name": "Site",
-    "version": "v0.11.137",
+    "version": "v0.11.138",
     "commits": [
+      {
+        "sha": "cf1dc2c",
+        "message": "feat: publish Ku Ait-Aman origin and refreshed character art",
+        "date": "2026-12-20T15:12:15.000Z",
+        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/cf1dc2c"
+      },
       {
         "sha": "cb16eb5",
         "message": "chore: refresh the dashboard history cache",
@@ -64,12 +70,6 @@
         "message": "chore: refresh the dashboard history cache",
         "date": "2026-12-11T13:27:23.000Z",
         "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/5a5b856"
-      },
-      {
-        "sha": "debd6c3",
-        "message": "chore: refresh the dashboard history cache",
-        "date": "2026-12-11T00:37:17.000Z",
-        "url": "https://gitlab.com/clevertree/forgotten-future-site/-/commit/debd6c3"
       }
     ],
     "repoUrl": "https://gitlab.com/clevertree/forgotten-future-site/-/commits/master"

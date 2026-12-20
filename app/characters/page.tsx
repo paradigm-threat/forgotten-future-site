@@ -29,8 +29,7 @@ const CHARACTERS: Character[] = [
         name: 'Lynn',
         category: 'Vessel',
         images: [
-            { src: prefixPath('/media/characters/lynn/lynn-landscape.png'), alt: 'Lynn - Water Vessel' },
-            { src: prefixPath('/media/characters/lynn/lynn-landscape2.png'), alt: 'Lynn - Water Vessel (Alt)' },
+            { src: prefixPath('/media/characters/lynn/lynn-landscape2.png'), alt: 'Lynn - Water Vessel' },
             { src: prefixPath('/media/characters/lynn/lynn-zenith.png'), alt: 'Lynn - Zenith Form' },
             { src: prefixPath('/media/characters/lynn/lynn-fragments.png'), alt: 'Lynn - Fragments' },
             { src: prefixPath('/media/characters/lynn/lynn-zero.png'), alt: 'Lynn - Cradle Zero' },
@@ -373,7 +372,7 @@ export default function CharactersPage() {
                         {/* Myrr */}
                         <InfoCard
                             title="Myrr"
-                            subtitle="Leader of the Analog Sanctuary"
+                            subtitle="Leader of the Analog Sanctuary · Metal"
                             borderColor="border-l-orange-500"
                             subtitleColor="text-orange-500"
                             slideshowImages={CHARACTERS.find(c => c.id === 'myrr')?.images}
@@ -381,7 +380,7 @@ export default function CharactersPage() {
                             description={
                                 <>
                                     <p className="mb-4">
-                                        A weathered Pre-Fry technician who led the Voidsmen into the White Forest. He favors the tangible truth of the analog waveform over the encryption of the Archivists.
+                                        A weathered Pre-Fry technician who led the Voidsmen into the White Forest. Human, Metal-aligned—networking, building, and refashioning analog systems beyond Core encryption.
                                     </p>
                                     <div className="p-3 bg-orange-500/10 border-l-2 border-orange-500">
                                         <p className="text-[10px] text-orange-200 italic uppercase tracking-tighter">
@@ -395,19 +394,19 @@ export default function CharactersPage() {
                         {/* Ku */}
                         <InfoCard
                             title="Ku"
-                            subtitle="Tactical Field Commander"
-                            borderColor="border-l-blue-400"
-                            subtitleColor="text-blue-600 dark:text-blue-400"
+                            subtitle="Tactical Field Commander · Earth"
+                            borderColor="border-l-amber-700"
+                            subtitleColor="text-amber-700 dark:text-amber-500"
                             slideshowImages={CHARACTERS.find(c => c.id === 'ku')?.images}
                             onClick={() => handleImageClick('ku')}
                             description={
                                 <>
                                     <p className="mb-4">
-                                        Born After Time in Ait-Aman, Ku grew up with Arlo and later joined the White Forest Resistance to fight for him. She carries the glass locket he entrusted to her and runs the Voidsmen channel through the pillar strikes.
+                                        Born After Time in Ait-Aman, Ku grew up with Arlo and joined the White Forest Resistance to fight for him. She respects his nonviolence mostly because nothing better is available yet—and fights with the forest where that gap is. She carries his glass locket and runs the Voidsmen channel through the pillar strikes.
                                     </p>
-                                    <div className="p-3 bg-blue-500/10 border-l-2 border-blue-400">
-                                        <p className="text-[10px] text-blue-200 italic uppercase tracking-tighter">
-                                            Origin: Ait-Aman
+                                    <div className="p-3 bg-amber-700/10 border-l-2 border-amber-700">
+                                        <p className="text-[10px] text-amber-200 italic uppercase tracking-tighter">
+                                            Origin: Ait-Aman · Earth (human)
                                         </p>
                                     </div>
                                 </>
@@ -482,14 +481,14 @@ export default function CharactersPage() {
                         {/* Cassia Vane */}
                         <InfoCard
                             title="Cassia Vane"
-                            subtitle="The Archivist Harmonizer"
+                            subtitle="The Archivist Harmonizer · Water"
                             borderColor="border-l-cyan-300"
                             subtitleColor="text-cyan-300"
                             slideshowImages={CHARACTERS.find(c => c.id === 'cassia_vane')?.images}
                             onClick={() => handleImageClick('cassia_vane')}
                             description={
                                 <p>
-                                    A distant relative of Elowen (great-grandniece), Cassia is an elite Harmonizer who "sings" command codes into the Synodic field. Her sterile perfection begins to crack as she witnesses the spirit within her ancestor's creations.
+                                    A distant relative of Elowen (great-grandniece)—human Harmonizer, not Synodic. Water-aligned in the viewpoint map: she mediates between systems and people. Her sterile perfection begins to crack as she witnesses the spirit within her ancestor's creations.
                                 </p>
                             }
                         />
