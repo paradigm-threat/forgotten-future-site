@@ -26,13 +26,26 @@ if (current !== release.sha256) {
     const temporary = await mkdtemp(join(directory, '.download-'));
     try {
         const candidate = join(temporary, 'teaser.mp4');
-        const response = await fetch(`${release.archive}/teaser.mp4?release=${release.revision}`, {
-            signal: AbortSignal.timeout(45_000),
-        });
-        if (!response.ok || !response.body) {
-            throw new Error(`Teaser archive returned HTTP ${response.status}`);
+        const mediaUrl = `${release.archive}/teaser.mp4`;
+        const revisionUrl = `${mediaUrl}?release=${release.revision}`;
+        // Pages edges can briefly disagree after publication. Every URL must
+        // still return the exact bytes pinned in the release manifest.
+        let downloadError;
+        for (const url of [mediaUrl, revisionUrl, `${revisionUrl}&retry=1`]) {
+            try {
+                const response = await fetch(url, { signal: AbortSignal.timeout(45_000) });
+                if (!response.ok || !response.body) {
+                    await response.body?.cancel();
+                    throw new Error(`Teaser archive returned HTTP ${response.status}`);
+                }
+                await pipeline(Readable.fromWeb(response.body), createWriteStream(candidate));
+                downloadError = undefined;
+                break;
+            } catch (error) {
+                downloadError = error;
+            }
         }
-        await pipeline(Readable.fromWeb(response.body), createWriteStream(candidate));
+        if (downloadError) throw downloadError;
         if (await sha256(candidate) !== release.sha256) {
             throw new Error('The GitLab trailer does not match the published release checksum');
         }
