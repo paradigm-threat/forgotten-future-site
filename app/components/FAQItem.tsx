@@ -5,10 +5,11 @@ import React from 'react';
 interface FAQItemProps {
     question: string;
     answer: string;
+    sources?: { label: string; href: string }[];
     category?: 'project' | 'ethics' | 'story';
 }
 
-export const FAQItem: React.FC<FAQItemProps> = ({ question, answer, category = 'project' }) => {
+export const FAQItem: React.FC<FAQItemProps> = ({ question, answer, sources, category = 'project' }) => {
     let borderColor = 'border-l-accent/30';
     let questionColor = 'text-accent';
 
@@ -27,6 +28,15 @@ export const FAQItem: React.FC<FAQItemProps> = ({ question, answer, category = '
             </h3>
             <div className={`text-secondary text-sm leading-relaxed [overflow-wrap:anywhere] ${category === 'story' ? 'pl-4 border-l border-primary/10' : ''}`}>
                 {category === 'story' ? `A: ${answer}` : answer}
+                {sources?.length ? (
+                    <ul className="mt-3 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
+                        {sources.map(({ label, href }) => (
+                            <li key={href}>
+                                <a href={href} className="inline-flex min-h-6 items-center underline underline-offset-2">{label}</a>
+                            </li>
+                        ))}
+                    </ul>
+                ) : null}
             </div>
         </div>
     );
