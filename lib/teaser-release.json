@@ -1,13 +1,13 @@
 {
-  "archive": "https://ff-teaser-12140e.gitlab.io/releases/stars-die/v3",
-  "revision": "3ef068017955104c57c17a16aa0d5a838c3d3d1f",
-  "playbackPath": "/media/teaser/releases/stars-die-v3.mp4",
-  "sha256": "c0b8990c86e2b452f87ca7d79f1fb12751096d62f1d25983b895f2639d33c1a1",
+  "archive": "https://ff-teaser-12140e.gitlab.io/releases/stars-die/v4",
+  "revision": "faa3e80c3fec280025a6728ae840aae86c2342a1",
+  "playbackPath": "/media/teaser/releases/stars-die-v4.mp4",
+  "sha256": "7749e577db2660b0a48f7da1fbdf82aa76d65bb6f07c0c4108cc58f18dc3d457",
   "portrait": {
-    "file": "mobile-v2/teaser-portrait.mp4",
-    "playbackPath": "/media/teaser/releases/stars-die-v3-portrait-fullscreen.mp4",
-    "sha256": "945fd459600409fb37b0069676acb3e721845e2e93d92668fb7f667dd99d1609",
-    "revision": "fede4efc42b110308d22042c595ccb65e0dac0a8",
-    "posterFile": "mobile-v2/cover.jpg"
+    "file": "mobile/teaser-portrait.mp4",
+    "playbackPath": "/media/teaser/releases/stars-die-v4-portrait-fullscreen.mp4",
+    "sha256": "2c95e5421c3e7ea13215bf8db52a3daf5374cc423b7be4f5d788d6fdad2965e9",
+    "revision": "faa3e80c3fec280025a6728ae840aae86c2342a1",
+    "posterFile": "mobile/cover.jpg"
   }
 }
