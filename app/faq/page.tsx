@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function FAQPage() {
-    const faq = await loadPublicFaq();
+    const { faq, revision } = await loadPublicFaq();
 
     const sections = [
         { id: "project", title: "Project Architecture" },
@@ -54,7 +54,17 @@ export default async function FAQPage() {
                 </div>
                 <div className="space-y-6">
                     {faq.story.map((entry, i) => (
-                        <FAQItem key={i} question={entry.question} answer={entry.answer} category="story" />
+                        <FAQItem
+                            key={i}
+                            question={entry.question}
+                            answer={entry.answer}
+                            category="story"
+                            sources={entry.sources?.filter(({ path }) => /^chapters\/chapter_[a-z0-9_]+\.md#chapter-beats$/.test(path))
+                                .map(({ label, path }) => ({
+                                    label,
+                                    href: `https://gitlab.com/clevertree/ff-story/-/blob/${revision}/${path}`,
+                                }))}
+                        />
                     ))}
                 </div>
             </section>
