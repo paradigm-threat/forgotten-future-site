@@ -51,3 +51,6 @@ public/story
 
 # Generated static artwork renditions
 /public/artwork/
+
+# Generated, checksum-pinned teaser video
+/public/media/teaser/releases/

@@ -8,7 +8,7 @@ import { CommentPopup } from '../components/Feedback/CommentPopup';
 import { SuccessPopup } from '../components/Feedback/SuccessPopup';
 import { ImageModal } from '../components/ImageModal';
 import { prefixPath } from '../../lib/utils';
-import { AudioTrack } from '../components/AudioTrack';
+import teaserRelease from '../../lib/teaser-release.json';
 
 export default function MediaPage() {
     const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
@@ -38,7 +38,6 @@ export default function MediaPage() {
         { src: prefixPath('/media/teaser/ff-title.png'), title: 'Logo Concept', meta: 'Official Wuxing Alignment' },
     ];
 
-    const teaserImageIndex = images.length - 1;
     const lateScenes = [
         { src: prefixPath('/media/settings/after-time/northern_villages/maya-ait-aman.png'), title: 'Maya appears at Ait-Aman', meta: 'Chapter 51 · Specter · Ark Prime is still aloft' },
         { src: prefixPath('/media/settings/after-time/archipelago/ark-prime-fall.png'), title: 'Ark Prime loses lift', meta: 'Chapter 52 · Breach · Ku’s view from the ground' },
@@ -87,58 +86,44 @@ export default function MediaPage() {
                 </div>
             </div>
 
-            {/* Featured Teaser Section */}
-            <section className="mb-24">
-                <h2 className="text-xl md:text-2xl mb-8 border-b border-cyan-500/30 pb-2 uppercase tracking-widest">Animated Teaser</h2>
-                <div className="glass-panel p-6 md:p-10">
-                    <div className="grid lg:grid-cols-2 gap-12 items-center">
-                        <div>
-                            <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-2">
-                                <h3 className="text-2xl md:text-3xl font-black text-glow uppercase">Stars Die Teaser</h3>
-                                <div className="flex">
-                                    <span className="text-[10px] bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 px-2 py-0.5 rounded uppercase tracking-[0.2em] animate-pulse">Coming Soon</span>
-                                </div>
-                            </div>
-                            <p className="text-cyan-500 text-sm mb-6 uppercase tracking-widest font-bold">
-                                Featuring song by Porcupine Tree • 1995
-                            </p>
-                            <p className="text-secondary mb-8 leading-relaxed">
-                                This teaser serves as the atmospheric threshold for the <strong>Forgotten Future</strong> narrative.
-                                It depicts the final moments of the Pre-Time era, the shattering of the Moon, and the
-                                descent of the stadium-sized Monoliths.
-                                <br /><br />
-                                <span className="text-muted italic text-xs">Note: The full animated sequence is currently in production. The records below represent the finalized visual atmosphere and auditory foundation.</span>
-                            </p>
-                            <div className="mt-8">
-                                <AudioTrack
-                                    title="Stars Die"
-                                    description="Teaser Audio Stream • Porcupine Tree (1995)"
-                                    path="/media/teaser/stars_die.mp3"
-                                    artist="Porcupine Tree"
-                                />
-                            </div>
+            <section className="mb-24" aria-labelledby="teaser-title">
+                <h2 id="teaser-title" className="mb-5 border-b border-cyan-500/30 pb-2 text-xl uppercase tracking-widest md:text-2xl">
+                    Stars Die Teaser
+                </h2>
+                <figure className="glass-panel p-4 md:p-8">
+                    <video
+                        className="aspect-video w-full rounded-lg border border-white/10 bg-black"
+                        controls
+                        playsInline
+                        preload="none"
+                        crossOrigin="anonymous"
+                        poster={prefixPath('/media/teaser/ff-title.png')}
+                        src={prefixPath(teaserRelease.playbackPath)}
+                        aria-labelledby="teaser-title"
+                        aria-describedby="teaser-description"
+                    >
+                        <track
+                            kind="captions"
+                            src={`${teaserRelease.archive}/captions.en.vtt?release=${teaserRelease.revision}`}
+                            srcLang="en"
+                            label="English"
+                        />
+                    </video>
+                    <figcaption className="mt-5">
+                        <p className="text-foreground">5:01 · Music by Porcupine Tree</p>
+                        <p id="teaser-description" className="mt-2 text-secondary">
+                            The Great Fry shatters the Moon. The Core salvages its fragments as Monoliths descend on Earth.
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-center gap-x-6">
+                            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`${teaserRelease.archive}/transcript.html?release=${teaserRelease.revision}`}>
+                                Read the descriptive transcript
+                            </a>
+                            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={prefixPath(teaserRelease.playbackPath)}>
+                                Open the MP4
+                            </a>
                         </div>
-                        <button
-                            type="button"
-                            aria-label="Open visual preview"
-                            aria-haspopup="dialog"
-                            className="group relative aspect-video overflow-hidden rounded-lg border border-white/10 bg-black"
-                            onClick={() => openImage(teaserImageIndex)}
-                        >
-                            <ResponsiveArtwork
-                                src={prefixPath('/media/teaser/ff-title.png')}
-                                alt="Forgotten Future Logo"
-                                className="absolute inset-0 h-full w-full object-cover"
-                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
-                            />
-                            <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                                <span className="bg-cyan-500/20 text-cyan-400 text-[10px] uppercase tracking-[0.4em] px-4 py-2 border border-cyan-500/30 backdrop-blur-sm group-hover:bg-cyan-500/40 transition-colors">
-                                    Visual Preview
-                                </span>
-                            </span>
-                        </button>
-                    </div>
-                </div>
+                    </figcaption>
+                </figure>
             </section>
 
             {/* Visual Archive Section */}
