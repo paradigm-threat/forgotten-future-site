@@ -19,6 +19,10 @@ Run `npm ci` and `npm run dev` for a local preview. The dev and build commands g
 
 Bundled galleries use generated WebP renditions. The story browser uses Relay width variants and falls back to the source image if the resize endpoint is unavailable. The galleries fetch a larger rendition when opened and link to the original separately. Keep one path for each bundled source and add new art to the relevant gallery.
 
+### Teaser trailer
+
+The [Teaser repository](https://gitlab.com/clevertree/ff-teaser) produces the MP4, English WebVTT, and descriptive transcript. The website build verifies and copies the [published MP4](https://ff-teaser-12140e.gitlab.io/releases/stars-die/v1/teaser.mp4) into the static site so the production player can seek with byte-range requests. Version, source location, playback path, and checksum live in `lib/teaser-release.json`. Verify the video, captions, and transcript before updating that manifest.
+
 ### Folders
 
 * render - Shaders and other render functions
