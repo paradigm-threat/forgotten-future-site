@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useSyncExternalStore } from 'react';
 import { ResponsiveArtwork } from '../components/ResponsiveArtwork';
 import { MessageSquare, CheckCircle2 } from 'lucide-react';
 import { CommentAnchor } from '../components/Feedback/CommentAnchor';
@@ -9,6 +9,46 @@ import { SuccessPopup } from '../components/Feedback/SuccessPopup';
 import { ImageModal } from '../components/ImageModal';
 import { prefixPath } from '../../lib/utils';
 import teaserRelease from '../../lib/teaser-release.json';
+
+const widescreenTeaserViewport = '(min-width: 640px)';
+
+function subscribeToTeaserViewport(notify: () => void) {
+    const query = window.matchMedia(widescreenTeaserViewport);
+    query.addEventListener('change', notify);
+    return () => query.removeEventListener('change', notify);
+}
+
+function isNarrowTeaserViewport() {
+    return !window.matchMedia(widescreenTeaserViewport).matches;
+}
+
+function TeaserPlayer() {
+    const portrait = useSyncExternalStore(subscribeToTeaserViewport, isNarrowTeaserViewport, () => false);
+    const video = portrait ? teaserRelease.portrait : teaserRelease;
+
+    return (
+        <video
+            className="aspect-[9/16] w-full rounded-lg border border-white/10 bg-black sm:aspect-video"
+            controls
+            playsInline
+            preload="none"
+            crossOrigin="anonymous"
+            poster={portrait ? `${teaserRelease.archive}/mobile/cover.jpg?release=${teaserRelease.portrait.revision}` : prefixPath('/media/teaser/ff-title.png')}
+            src={prefixPath(video.playbackPath)}
+            aria-labelledby="teaser-title"
+            aria-describedby="teaser-description"
+        >
+            {!portrait && (
+                <track
+                    kind="captions"
+                    src={`${teaserRelease.archive}/captions.en.vtt?release=${teaserRelease.revision}`}
+                    srcLang="en"
+                    label="English"
+                />
+            )}
+        </video>
+    );
+}
 
 export default function MediaPage() {
     const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
@@ -91,24 +131,7 @@ export default function MediaPage() {
                     Stars Die Teaser
                 </h2>
                 <figure className="glass-panel p-4 md:p-8">
-                    <video
-                        className="aspect-video w-full rounded-lg border border-white/10 bg-black"
-                        controls
-                        playsInline
-                        preload="none"
-                        crossOrigin="anonymous"
-                        poster={prefixPath('/media/teaser/ff-title.png')}
-                        src={prefixPath(teaserRelease.playbackPath)}
-                        aria-labelledby="teaser-title"
-                        aria-describedby="teaser-description"
-                    >
-                        <track
-                            kind="captions"
-                            src={`${teaserRelease.archive}/captions.en.vtt?release=${teaserRelease.revision}`}
-                            srcLang="en"
-                            label="English"
-                        />
-                    </video>
+                    <TeaserPlayer />
                     <figcaption className="mt-5">
                         <p className="text-foreground">5:01 · Music by Porcupine Tree</p>
                         <p id="teaser-description" className="mt-2 text-secondary">
@@ -118,8 +141,11 @@ export default function MediaPage() {
                             <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`${teaserRelease.archive}/transcript.html?release=${teaserRelease.revision}`}>
                                 Read the descriptive transcript
                             </a>
-                            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={prefixPath(teaserRelease.playbackPath)}>
-                                Open the MP4
+                            <a className="inline-flex min-h-11 items-center underline underline-offset-4 sm:hidden" href={prefixPath(teaserRelease.portrait.playbackPath)}>
+                                Open portrait MP4
+                            </a>
+                            <a className="hidden min-h-11 items-center underline underline-offset-4 sm:inline-flex" href={prefixPath(teaserRelease.playbackPath)}>
+                                Open widescreen MP4
                             </a>
                         </div>
                     </figcaption>
