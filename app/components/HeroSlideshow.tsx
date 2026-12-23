@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { ResponsiveArtwork } from './ResponsiveArtwork';
 
 interface HeroSlideshowProps {
-    slides: { src: string; title: string }[];
+    slides: { src: string; caption: string }[];
+    heading: string;
     children: ReactNode;
 }
 
@@ -19,10 +20,11 @@ const slideInterval = 8000;
 const fadeDuration = 1000;
 const arrowClass = 'absolute top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/25 text-white hover:bg-black/55';
 
-export default function HeroSlideshow({ slides, children }: HeroSlideshowProps) {
+export default function HeroSlideshow({ slides, heading, children }: HeroSlideshowProps) {
     const [index, setIndex] = useState(0);
     const [incoming, setIncoming] = useState<SlideChange>();
     const [announcement, setAnnouncement] = useState('');
+    const [paused, setPaused] = useState(false);
     const [reducedMotion, setReducedMotion] = useState(true);
     const [visible, setVisible] = useState(false);
     const sectionRef = useRef<HTMLElement>(null);
@@ -45,7 +47,7 @@ export default function HeroSlideshow({ slides, children }: HeroSlideshowProps) 
     }, []);
 
     useEffect(() => {
-        if (reducedMotion || !visible || incoming || count < 2) return;
+        if (paused || reducedMotion || !visible || incoming || count < 2) return;
         let timer: number | undefined;
         const schedule = () => {
             window.clearTimeout(timer);
@@ -60,14 +62,14 @@ export default function HeroSlideshow({ slides, children }: HeroSlideshowProps) 
             window.clearTimeout(timer);
             document.removeEventListener('visibilitychange', schedule);
         };
-    }, [count, index, incoming, reducedMotion, visible]);
+    }, [count, index, incoming, paused, reducedMotion, visible]);
 
     useEffect(() => {
         if (!incoming?.ready) return;
         const finish = () => {
             setIndex(incoming.index);
             if (incoming.manual) {
-                setAnnouncement(`${slides[incoming.index].title}. Slide ${incoming.index + 1} of ${count}.`);
+                setAnnouncement(`Slide ${incoming.index + 1} of ${count}. ${slides[incoming.index].caption}`);
             }
             setIncoming(undefined);
         };
@@ -79,6 +81,7 @@ export default function HeroSlideshow({ slides, children }: HeroSlideshowProps) 
 
     function move(direction: number) {
         if (count < 2) return;
+        setPaused(true);
         setIncoming(current => current ?? {
             index: (index + direction + count) % count,
             ready: false,
@@ -132,7 +135,17 @@ export default function HeroSlideshow({ slides, children }: HeroSlideshowProps) 
                 })}
             </div>
             <div className="pointer-events-none absolute inset-0 bg-black/65" />
-            {children}
+            <div className="container relative z-10 mx-auto px-12 text-center sm:px-16">
+                <h1 className="hero-title">{heading}</h1>
+                <div className="mx-auto mb-8 grid min-h-32 max-w-xl place-items-center rounded-lg border border-white/10 bg-black/70 p-4 sm:min-h-24">
+                    <p className="text-sm leading-relaxed tracking-wide text-white md:text-lg">
+                        {slides[index]?.caption}
+                    </p>
+                </div>
+                <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
+                    {children}
+                </div>
+            </div>
             {count > 1 && (
                 <>
                     <button type="button" className={`${arrowClass} left-1 sm:left-4`} aria-label="Previous slide" onClick={() => move(-1)}>
@@ -141,7 +154,15 @@ export default function HeroSlideshow({ slides, children }: HeroSlideshowProps) 
                     <button type="button" className={`${arrowClass} right-1 sm:right-4`} aria-label="Next slide" onClick={() => move(1)}>
                         <ChevronRight size={24} aria-hidden="true" />
                     </button>
-                    <p className="sr-only" aria-live="polite">{announcement}</p>
+                    <button
+                        type="button"
+                        className="absolute bottom-2 right-2 z-20 grid h-11 w-11 place-items-center rounded-full bg-black/55 text-white hover:bg-black/80 motion-reduce:hidden sm:bottom-4 sm:right-4"
+                        aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+                        onClick={() => setPaused(value => !value)}
+                    >
+                        {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+                    </button>
+                    <p className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</p>
                 </>
             )}
         </section>

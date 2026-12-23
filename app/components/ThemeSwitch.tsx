@@ -4,43 +4,36 @@ import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { Sun, Moon, Monitor } from 'lucide-react';
 
+const themes = {
+    light: { Icon: Sun, label: 'Light', next: 'dark' },
+    dark: { Icon: Moon, label: 'Dark', next: 'system' },
+    system: { Icon: Monitor, label: 'System', next: 'light' },
+} as const;
+
 export default function ThemeSwitch() {
     const [mounted, setMounted] = useState(false);
     const { theme, setTheme } = useTheme();
 
-    // useEffect only runs on the client, so now we can safely show the UI
     useEffect(() => {
         setMounted(true);
     }, []);
 
     if (!mounted) {
-        return <div className="p-2 w-9 h-9" />;
+        return <div className="h-11 w-11" />;
     }
 
-    const options = [
-        { id: 'light', Icon: Sun, title: 'Light Mode' },
-        { id: 'dark', Icon: Moon, title: 'Dark Mode' },
-        { id: 'system', Icon: Monitor, title: 'System Default' },
-    ];
+    const { Icon, label, next } = themes[theme === 'light' || theme === 'dark' ? theme : 'system'];
+    const description = `Theme set to ${label.toLowerCase()}. Switch to ${themes[next].label.toLowerCase()} theme`;
 
     return (
-        <div className="flex items-center gap-1 bg-primary/5 backdrop-blur-md border border-primary/10 rounded-full p-1 h-fit shadow-inner">
-            {options.map(({ id, Icon, title }) => (
-                <button
-                    key={id}
-                    type="button"
-                    aria-label={title}
-                    aria-pressed={theme === id}
-                    onClick={() => setTheme(id)}
-                    className={`p-2 rounded-full transition-all duration-300 flex items-center justify-center ${theme === id
-                        ? 'btn-toggle-active scale-110 shadow-lg'
-                        : 'btn-toggle-inactive hover:bg-primary/10'
-                        }`}
-                    title={title}
-                >
-                    <Icon aria-hidden="true" size={16} strokeWidth={theme === id ? 3 : 2} />
-                </button>
-            ))}
-        </div>
+        <button
+            type="button"
+            aria-label={description}
+            title={description}
+            onClick={() => setTheme(next)}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-foreground/30 bg-primary/5 text-foreground hover:bg-primary/10"
+        >
+            <Icon aria-hidden="true" size={18} />
+        </button>
     );
 }

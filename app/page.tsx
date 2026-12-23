@@ -14,11 +14,34 @@ const prefixPath = (path: string) => {
 };
 
 const heroSlides = [
-    { src: prefixPath('/media/teaser/hero_lem_moon.png'), title: 'Lem on the Moon' },
-    { src: prefixPath('/media/teaser/hero_disintegrating_moon.png'), title: 'The Hollow Moon fractures while Earth remains intact' },
-    { src: prefixPath('/media/settings/after-time/white_forest/white-forest-solar-bull.png'), title: 'The solar bull sleeps at Silver Bight' },
-    { src: prefixPath('/media/teaser/hero_pillar_of_fire.png'), title: 'The Pillar of Fire' },
-    { src: prefixPath('/media/settings/after-time/white_forest/white_forest.png'), title: 'A White Forest wagon at the coast' },
+    { src: prefixPath("/media/teaser/hero_lem_moon.png"), caption: "From a lunar fragment, Lem looks down through the same air at the scars the Great Fry left across northern Africa." },
+    { src: prefixPath("/media/settings/after-time/moon/lunar-approach-near-side.png"), caption: "On the first lunar approach, the small Moon hangs in Earth’s upper air. Its near-side ring points straight at Earth’s core." },
+    { src: prefixPath("/media/settings/after-time/moon/lunar-approach-far-side.png"), caption: "Only a second accelerator ring appears on the far side. Cradle Prime lies hidden inside the shell." },
+    { src: prefixPath("/media/teaser/hero_disintegrating_moon.png"), caption: "The shell cracks and a slab breaks free with the grown pyramid still rooted into it. Earth fills the opening below." },
+    { src: prefixPath("/media/settings/after-time/moon/great-fry-northern-africa.png"), caption: "The Great Fry devastates northern Africa coast to coast, scars nearby continents, and reshapes coastal shelves." },
+    { src: prefixPath("/media/settings/after-time/moon/moon.png"), caption: "Broken lunar shells linger in the same blue haze as Earth. The Core later captures slabs for its floating islands." },
+    { src: prefixPath("/media/settings/after-time/white_forest/white-forest-solar-bull.png"), caption: "At Silver Bight, a hill-sized Wood Monolith sleeps in the clearing and draws power from sunlight." },
+    { src: prefixPath("/media/teaser/hero_pillar_of_fire.png"), caption: "The Pillar of Fire rises from Cradle Zero, an early cradle of Synodic technology." },
+    { src: prefixPath("/media/settings/after-time/white_forest/white_forest.png"), caption: "A White Forest wagon follows the coast. Its body and wheels were grown from a seed." },
+    { src: prefixPath("/media/settings/after-time/white_forest/white_forest2.png"), caption: "Light filters through living structures that the White Forest grows to fit its surroundings." },
+    { src: prefixPath("/media/settings/after-time/white_forest/white_forest3.png"), caption: "A grown shelter walker carries a dry refuge to a flooded crossing." },
+    { src: prefixPath("/media/settings/after-time/white_forest/white-forest-tripod-gait.png"), caption: "A cargo tripod rocks its weight onto two flexible legs to set the third one down." },
+    { src: prefixPath("/media/settings/after-time/white_forest/electronic-serpent.png"), caption: "Beyond the forest, an electronic serpent hunts unfamiliar sources of energy. It can hear people without obeying them." },
+    { src: prefixPath("/media/teaser/hero_2_mechanical_white_forest_2.png"), caption: "A seed-grown water wagon reaches a city where public services have stopped." },
+    { src: prefixPath("/media/settings/after-time/northern_villages/northern_villages_ait_aman.png"), caption: "Ait-Aman is home to people making a life in the northern villages." },
+    { src: prefixPath("/media/characters/ku/ku-outreach.png"), caption: "Ku wears her grown Resistance outfit during outreach to people living beyond the forest." },
+    { src: prefixPath("/media/characters/lem/lem-landscape.png"), caption: "Lem carries the same wood technology the White Forest uses for healing and growth." },
+    { src: prefixPath("/media/characters/lynn/lynn-landscape.png"), caption: "Lynn, the Water Vessel, persists as a voice within the Aether-Drive." },
+    { src: prefixPath("/media/characters/ajax/ajax-landscape.png"), caption: "Ajax, the Earth Vessel, must find a purpose after the Moon’s fall shatters his obedience." },
+    { src: prefixPath("/media/characters/rahu/rahu-ambush.png"), caption: "Rahu, the exiled Fire Vessel, carries the influence of the Moon into the world below." },
+    { src: prefixPath("/media/characters/myrr/myrr-landscape.png"), caption: "Myrr navigates the lives reshaped by the Archivists after the Great Fry." },
+    { src: prefixPath("/media/characters/vector/vector-wide.png"), caption: "In a Core fabrication room, several bodies share a single mind. Together they are Vector." },
+    { src: prefixPath("/media/characters/vector/vector-white-forest.png"), caption: "A squad of Vector’s Core-built bodies enters the White Forest." },
+    { src: prefixPath("/media/settings/after-time/megacities/megacities2.png"), caption: "From above, the Archivists’ megacities still look orderly while the systems that sustain them deteriorate." },
+    { src: prefixPath("/media/settings/after-time/fire_city/fire_city2.png"), caption: "Heat escapes through the surface vents of a Fire City." },
+    { src: prefixPath("/media/settings/after-time/fire_city/dead_zone.png"), caption: "Scorched ground stretches across the Equatorial Dead Zone." },
+    { src: prefixPath("/media/entities/gorgons/gorgons-landscape2.png"), caption: "The Gorgons build industrial settlements across the wasteland." },
+    { src: prefixPath("/media/settings/after-time/archipelago/archipelago-desktop.png"), caption: "The Core salvages slabs of lunar shell and uses them as the foundations of its floating island bases." },
 ];
 
 export const metadata: Metadata = {
@@ -37,23 +60,13 @@ export default function Home() {
         <div className="min-h-screen">
             <PwaRedirect />
             {/* Hero Section */}
-            <HeroSlideshow slides={heroSlides}>
-                <div className="container relative z-10 mx-auto px-12 text-center sm:px-16">
-                    <h1 className="text-5xl md:text-7xl text-white font-black mb-6 tracking-tighter italic">
-                        Forgotten Future
-                    </h1>
-                    <p className="text-sm md:text-lg text-white mb-8 tracking-wide max-w-xl mx-auto leading-relaxed backdrop-blur-sm bg-background/40 p-4 rounded-lg border border-white/5 shadow-2xl">
-                        Lem was built to heal and grow. When the Moon shatters and the Core draws him into its war, he has to decide what is still worth saving.
-                    </p>
-                    <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
-                        <Link href="/manuscript" className="btn-primary">
-                            Read Manuscript
-                        </Link>
-                        <Link href="/locations" className="btn-secondary bg-background">
-                            Explore the World
-                        </Link>
-                    </div>
-                </div>
+            <HeroSlideshow slides={heroSlides} heading="Forgotten Future">
+                <Link href="/manuscript" className="hero-action hero-action-primary">
+                    Read Manuscript
+                </Link>
+                <Link href="/locations" className="hero-action hero-action-secondary">
+                    Explore the World
+                </Link>
             </HeroSlideshow>
 
             {/* Narrative Intro */}
@@ -61,7 +74,7 @@ export default function Home() {
                 <div className="glass-panel">
                     <h2 className="text-3xl mb-6">The Great Fry</h2>
                     <p className="text-secondary leading-relaxed mb-6">
-                        The Lunar Capacitor discharge, now known as the <strong>Great Fry</strong>, burned through Earth’s electronic infrastructure. The Hollow Moon broke apart during the failed reset. Earth survived, and communities had to rebuild without systems they had relied on.
+                        The Lunar Capacitor discharge, now known as the <strong>Great Fry</strong>, burned through Earth’s electronic infrastructure. Northern Africa suffered coast-to-coast devastation that spread into neighboring continents. Some coastal shelves rose and basins dried. Other shores slipped underwater. The Hollow Moon broke apart before the reset could rupture Earth.
                     </p>
                     <p className="text-secondary leading-relaxed">
                         In the aftermath, the ruling Council of the Technocratic Core rebranded themselves as the <strong>Archivists</strong>,
@@ -73,9 +86,9 @@ export default function Home() {
                 <div className="relative aspect-square bg-background/40 rounded-lg overflow-hidden border border-white/10">
                     <ResponsiveArtwork
                         src={prefixPath('/media/teaser/hero_disintegrating_moon.png')}
-                        alt="The Hollow Moon breaks open while Earth remains intact"
+                        alt="The lunar slab carrying Cradle Prime breaks loose above the scarred North African coast"
                         className="absolute inset-0 w-full h-full object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                        sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1200px) calc(50vw - 3.5rem), 600px"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
                 </div>

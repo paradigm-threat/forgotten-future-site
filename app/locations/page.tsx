@@ -20,10 +20,12 @@ const LOCATIONS: Location[] = [
         name: 'The Moon',
         category: 'Celestial',
         images: [
-            { src: prefixPath('/media/settings/after-time/moon/moon.png'), alt: 'The Shattered Cradle - Lunar Fragments' },
-            { src: prefixPath('/media/settings/after-time/moon/moon1.png'), alt: 'Lunar Fragments - Detailed' },
-            { src: prefixPath('/media/settings/after-time/moon/moon2.png'), alt: 'Lunar Fragments - Horizon' },
-            { src: prefixPath('/media/settings/after-time/moon/moon4.png'), alt: 'Lunar Fragments - Close-up' }
+            { src: prefixPath('/media/settings/after-time/moon/lunar-approach-near-side.png'), alt: 'A small intact Moon shares Earth’s blue atmospheric haze, its near-side ring pointed toward Earth' },
+            { src: prefixPath('/media/settings/after-time/moon/lunar-approach-far-side.png'), alt: 'A ring arcs through the bare far-side crust above the hidden pyramid' },
+            { src: prefixPath('/media/settings/after-time/moon/moon.png'), alt: 'Lunar shell fragments drift close above Earth within its upper haze' },
+            { src: prefixPath('/media/settings/after-time/moon/moon1.png'), alt: 'Cradle Prime stays rooted to a lunar slab as it breaks away above Earth' },
+            { src: prefixPath('/media/settings/after-time/moon/moon2.png'), alt: 'Broken lunar slabs above Earth’s scarred horizon' },
+            { src: prefixPath('/media/settings/after-time/moon/moon4.png'), alt: 'A concave shard of the Moon drifts above clouds and fractured North African terrain' }
         ]
     },
     {
@@ -65,9 +67,9 @@ const LOCATIONS: Location[] = [
         name: 'The Core Archipelago',
         category: 'Military',
         images: [
-            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-desktop.png'), alt: 'The Core Archipelago - Floating Island Bases' },
-            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-portrait.png'), alt: 'The Core Archipelago - Vertical Profile' },
-            { src: prefixPath('/media/settings/after-time/archipelago/archipelago_storyboard.png'), alt: 'The Core Archipelago - Storyboard' }
+            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-desktop.png'), alt: 'Core city islands hover on cratered lunar slabs over northern Africa' },
+            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-portrait.png'), alt: 'A city built into a lunar slab hangs over fractured cliffs and coastal settlements' },
+            { src: prefixPath('/media/settings/after-time/archipelago/archipelago_storyboard.png'), alt: 'Salvage crews convert a curved lunar fragment into a floating island base' }
         ]
     },
     {
@@ -259,7 +261,7 @@ export default function LocationsPage() {
                             onClick={() => handleImageClick('archipelago')}
                             description={
                                 <p>
-                                    A series of mobile, floating island bases utilized by the Core. These high-altitude sanctuaries use <strong className="text-primary">Anti-Gravity Engines</strong> to maintain a "Sky Paradise," holding the keys to Synodic technology while keeping the human population safely isolated from the ground.
+                                    The Core built these floating bases from captured pieces of the lunar shell. Their <strong className="text-primary">Anti-Gravity Engines</strong> maintain a "Sky Paradise," holding the keys to Synodic technology while keeping the human population safely isolated from the ground.
                                 </p>
                             }
                         />
@@ -274,7 +276,7 @@ export default function LocationsPage() {
                             onClick={() => handleImageClick('moon')}
                             description={
                                 <p>
-                                    No longer a solid sphere, the Moon is a cluster of massive fragments held by erratic gravity. It houses the <strong className="text-primary">Farside Cannon</strong> and the <strong className="text-primary">Cradle Prime</strong> pyramid, the headquarters for the Archivist Council.
+                                    Military authorities hid the Moon’s real size and orbit for centuries. It shared Earth’s air at the inner reaches of the Van Allen belts. Its near-side ring always pointed at Earth’s core. A second ring on the far side concealed the <strong className="text-primary">Cradle Prime</strong> pyramid inside the shell. During the Great Fry, the slab it grew into broke away with the pyramid still on it.
                                 </p>
                             }
                         />

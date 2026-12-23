@@ -21,9 +21,11 @@ export default function MediaPage() {
     const images = [
         { src: prefixPath('/media/teaser/hero_redacted_prophecy.png'), title: 'Redacted Prophecy', meta: 'Initial Contact Record' },
         { src: prefixPath('/media/teaser/hero_synodic_walkers.png'), title: 'First Wave', meta: 'The Fallacy Broadcast' },
-        { src: prefixPath('/media/teaser/hero_disintegrating_moon.png'), title: 'The Hollow Moon fractures', meta: 'The reset fails before Earth ruptures' },
+        { src: prefixPath('/media/settings/after-time/moon/lunar-approach-near-side.png'), title: 'The first lunar approach', meta: 'The low Moon shares Earth’s air. Its near-side ring faces Earth’s core.' },
+        { src: prefixPath('/media/teaser/hero_disintegrating_moon.png'), title: 'The Hollow Moon fractures', meta: 'The lunar slab breaks loose with Cradle Prime still rooted above the scarred Earth' },
+        { src: prefixPath('/media/settings/after-time/moon/great-fry-northern-africa.png'), title: 'Northern Africa during the Great Fry', meta: 'Tectonic damage spreads from the Atlantic to Egypt and into neighboring continents' },
         { src: prefixPath('/media/teaser/hero_windows_sigh.png'), title: 'Windows Sigh', meta: 'Structural Meltdown' },
-        { src: prefixPath('/media/teaser/hero_great_fry.png'), title: 'Self-replicating machine', meta: 'Synodic Shard Accumulation' },
+        { src: prefixPath('/media/teaser/hero_great_fry.png'), title: 'Self-replicating machine', meta: 'Synodic shards gather beneath the bright, intact Moon during the Great Fry' },
         { src: prefixPath('/media/teaser/hero_lightning_scars.png'), title: 'Lightning Scars', meta: 'Electrical Resonance' },
         { src: prefixPath('/media/teaser/hero_melting_building.png'), title: 'Resonance Meltdown', meta: 'Resonance Meltdown' },
         { src: prefixPath('/media/teaser/hero_pillar_of_fire.png'), title: 'Cradle Zero', meta: 'Decade of Revelation' },

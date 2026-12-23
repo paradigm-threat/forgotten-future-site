@@ -57,11 +57,13 @@ await Promise.all(Array.from({ length: 3 }, async () => {
 }));
 console.log(`Artwork variants are ready for ${paths.length} images.`);
 
-async function buildLogo(input, output, width) {
-    await mkdir(artworkRoot, { recursive: true });
-    await sharp(input).resize({ width }).webp({ quality: 88 }).toFile(join(artworkRoot, output));
-}
-await Promise.all([
-    buildLogo('public/icon.png', 'nav-icon.webp', 160),
-    buildLogo('public/media/logo/ff-text.png', 'nav-wordmark.webp', 416),
-]);
+const headerLogo = 'public/media/logo/forgotten-future-header.png';
+const { mtimeMs: logoMtime } = await stat(headerLogo);
+await Promise.all([256, 384, 512, 768].map(async width => {
+    const output = join(artworkRoot, `header-logo-${width}.webp`);
+    const current = await stat(output).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+    });
+    if (current && current.mtimeMs >= logoMtime) return;
+    await sharp(headerLogo).resize({ width }).webp({ quality: 87, alphaQuality: 100 }).toFile(output);
+}));

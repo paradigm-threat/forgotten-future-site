@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-    title: 'Project: Game',
-    description: 'Projected plans for a multi-platform Forgotten Future game engine. Discover the distributed rendering architecture and gameplay concepts.',
+    title: 'The Game',
+    description: 'Explore the plans for Forgotten Future’s open-world Earth, terrain shaped by the Great Fry, and stories created and shared by players through Relay.',
     path: '/game',
 });
 

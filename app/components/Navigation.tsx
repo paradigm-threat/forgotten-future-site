@@ -1,115 +1,142 @@
 'use client';
 
-import React, { useRef, useState, memo } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronRight, Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { prefixPath } from '@/lib/utils';
 import ThemeSwitch from './ThemeSwitch';
 
-const Navigation = memo(function Navigation() {
+const navLinks = [
+    { href: '/story', label: 'Story' },
+    { href: '/browser', label: 'Browser' },
+    { href: '/characters', label: 'Characters' },
+    { href: '/locations', label: 'Locations' },
+    { href: '/media', label: 'Media' },
+    { href: '/manuscript', label: 'Manuscript' },
+    { href: '/game', label: 'Game' },
+    { href: '/faq', label: 'FAQ' },
+];
+
+export default function Navigation() {
     const [isOpen, setIsOpen] = useState(false);
-    const menuButton = useRef<HTMLButtonElement>(null);
+    const menu = useRef<HTMLDialogElement>(null);
+    const closeButton = useRef<HTMLButtonElement>(null);
     const pathname = usePathname();
     const currentPage = pathname?.replace(/\/$/, '') || '/';
 
-    const navLinks = [
-        { href: '/story', label: 'Story' },
-        { href: '/browser', label: 'Browser' },
-        { href: '/characters', label: 'Characters' },
-        { href: '/locations', label: 'Locations' },
-        { href: '/media', label: 'Media' },
-        { href: '/manuscript', label: 'Manuscript' },
-        { href: '/game', label: 'Game' },
-        { href: '/faq', label: 'FAQ' }
-    ];
+    useEffect(() => {
+        const desktop = window.matchMedia('(min-width: 1280px)');
+        const closeOnDesktop = () => {
+            if (desktop.matches) menu.current?.close();
+        };
+
+        desktop.addEventListener('change', closeOnDesktop);
+        return () => desktop.removeEventListener('change', closeOnDesktop);
+    }, []);
+
+    function openMenu() {
+        menu.current?.showModal();
+        closeButton.current?.focus();
+        setIsOpen(true);
+    }
 
     return (
-        <nav
-            aria-label="Main"
-            className="container relative mx-auto flex items-center justify-between px-4 py-4 md:px-6"
-            onBlur={event => {
-                if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
-            }}
-            onKeyDown={event => {
-                if (isOpen && event.key === 'Escape') {
-                    event.preventDefault();
-                    setIsOpen(false);
-                    menuButton.current?.focus();
-                }
-            }}
-        >
-            {/* Logo */}
-            <Link href="/" aria-current={currentPage === "/" ? "page" : undefined} className="flex items-center group z-[60]">
-                <div className="relative w-12 h-12 md:w-20 md:h-20 flex-shrink-0">
-                    <Image
-                        src={prefixPath('/artwork/nav-icon.webp')}
-                        alt=""
-                        fill
-                        unoptimized
-                        className="object-contain group-hover:scale-110 transition-transform duration-300"
-                    />
-                </div>
-                <div className="relative h-8 md:h-12 w-36 md:w-52">
-                    <Image
-                        src={prefixPath('/artwork/nav-wordmark.webp')}
-                        alt="Forgotten Future"
-                        fill
-                        unoptimized
-                        className="object-contain"
-                        priority
-                    />
-                </div>
+        <nav aria-label="Main" className="container mx-auto flex items-center justify-between gap-3 px-4 py-2 md:px-6 md:py-3">
+            <Link href="/" aria-current={currentPage === '/' ? 'page' : undefined} className="flex min-w-0 items-center">
+                {/* The static artwork build provides each device-pixel density. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src={prefixPath('/artwork/header-logo-256.webp')}
+                    srcSet={[256, 384, 512, 768].map(width => `${prefixPath(`/artwork/header-logo-${width}.webp`)} ${width}w`).join(', ')}
+                    sizes="(min-width: 768px) 240px, 144px"
+                    width={256}
+                    height={85}
+                    alt="Forgotten Future"
+                    className="h-12 w-[min(55vw,12rem)] object-contain object-left md:h-20 md:w-64"
+                />
             </Link>
 
-            {/* Desktop Nav */}
-            <div className="hidden xl:flex items-center gap-5 uppercase text-sm tracking-wide font-medium">
+            <div className="hidden items-center gap-5 text-sm font-medium uppercase tracking-wide xl:flex">
                 {navLinks.map(link => (
-                    <Link key={link.href} href={link.href} aria-current={currentPage === link.href ? "page" : undefined} className="hover:text-accent aria-[current=page]:underline">
+                    <Link key={link.href} href={link.href} aria-current={currentPage === link.href ? 'page' : undefined} className="hover:text-accent aria-[current=page]:underline">
                         {link.label}
                     </Link>
                 ))}
                 <ThemeSwitch />
             </div>
 
-            {/* Mobile Hamburger Button */}
             <button
-                ref={menuButton}
                 type="button"
-                className="z-[60] flex min-h-11 min-w-11 items-center justify-center p-2 text-accent xl:hidden"
-                onClick={() => setIsOpen(open => !open)}
-                aria-label="Site menu"
+                className="mobile-menu-trigger xl:hidden"
+                onClick={openMenu}
                 aria-expanded={isOpen}
                 aria-controls="mobile-navigation"
+                aria-haspopup="dialog"
             >
-                <div aria-hidden="true" className="w-6 h-5 relative flex flex-col justify-between">
-                    <span className={`w-full h-0.5 bg-current transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-                    <span className={`w-full h-0.5 bg-current transition-all duration-300 ${isOpen ? 'opacity-0' : ''}`}></span>
-                    <span className={`w-full h-0.5 bg-current transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
-                </div>
+                <Menu size={20} aria-hidden="true" />
+                Menu
             </button>
 
-            {/* Mobile Nav Overlay */}
-            <div id="mobile-navigation" className={`absolute inset-x-0 top-full z-[50] max-h-[calc(100dvh-6rem)] overflow-y-auto border-b border-foreground/20 bg-background shadow-xl xl:hidden ${isOpen ? 'block' : 'hidden'}`}>
-                <div className="flex flex-col items-center justify-center gap-1 px-5 py-4 text-foreground">
-                    {navLinks.map(link => (
-                        <Link
-                            key={link.href}
-                            href={link.href}
-                            className="min-h-11 w-full py-3 text-center hover:text-accent aria-[current=page]:underline"
-                            aria-current={currentPage === link.href ? "page" : undefined}
-                            onClick={() => setIsOpen(false)}
+            <dialog
+                id="mobile-navigation"
+                ref={menu}
+                className="mobile-navigation"
+                aria-labelledby="mobile-navigation-title"
+                onClose={() => setIsOpen(false)}
+                onKeyDown={event => {
+                    if (event.key !== 'Tab') return;
+                    const focusable = event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    const active = document.activeElement;
+                    if (event.shiftKey && active === first) {
+                        event.preventDefault();
+                        last?.focus();
+                    } else if (!event.shiftKey && active === last) {
+                        event.preventDefault();
+                        first?.focus();
+                    }
+                }}
+                onClick={event => {
+                    if (event.target === event.currentTarget) menu.current?.close();
+                }}
+            >
+                <div className="mobile-navigation-content">
+                    <div className="mobile-navigation-heading">
+                        <h2 id="mobile-navigation-title">Explore Forgotten Future</h2>
+                        <button
+                            ref={closeButton}
+                            type="button"
+                            className="mobile-menu-close"
+                            aria-label="Close menu"
+                            onClick={() => menu.current?.close()}
                         >
-                            {link.label}
-                        </Link>
-                    ))}
-                    <div className="pt-2">
+                            <X size={22} aria-hidden="true" />
+                        </button>
+                    </div>
+
+                    <ul className="mobile-navigation-links">
+                        {navLinks.map(link => (
+                            <li key={link.href}>
+                                <Link
+                                    href={link.href}
+                                    aria-current={currentPage === link.href ? 'page' : undefined}
+                                    onClick={() => menu.current?.close()}
+                                >
+                                    {link.label}
+                                    <ChevronRight size={18} aria-hidden="true" />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="mobile-navigation-theme">
+                        <span>Theme</span>
                         <ThemeSwitch />
                     </div>
                 </div>
-            </div>
+            </dialog>
         </nav>
     );
-})
-
-export default Navigation;
+}

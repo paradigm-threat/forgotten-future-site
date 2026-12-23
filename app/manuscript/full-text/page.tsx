@@ -22,6 +22,7 @@ function FullTextContent() {
     const [loadError, setLoadError] = useState<string | null>(null);
     const [version, setVersion] = useState<ManuscriptVersion>(editionParam === '13plus' ? '13plus' : 'youngadult');
     const [notification, setNotification] = useState<string | null>(null);
+    const [showChapterIndex, setShowChapterIndex] = useState(false);
     const {
         state: tts,
         availableVoices,
@@ -169,7 +170,7 @@ function FullTextContent() {
                 lastUpdateAttemptRef.current = now;
             }
 
-            fetchManuscript(version).then(data => {
+            fetchManuscript(version, forceRemote ? 'remote' : 'local').then(data => {
                 clearTimeout(timeoutId);
                 if (data.chapters.length > 0) {
                     setLoadError(null);
@@ -252,10 +253,10 @@ function FullTextContent() {
     }, [isLoading, chapters, version]);
 
     return (
-        <div className="container mx-auto px-6 lg:px-12 py-12 relative">
+        <>
             {/* Content Refresh Notification */}
             {notification && (
-                <div className="fixed top-28 right-8 z-50 animate-in fade-in slide-in-from-top-4 duration-300">
+                <div className="fixed inset-x-3 top-24 z-50 animate-in fade-in slide-in-from-top-4 duration-300 sm:left-auto sm:right-8">
                     <div className="bg-cyan-500 text-black px-6 py-3 rounded-full shadow-xl shadow-accent/50 font-bold text-xs uppercase tracking-widest flex items-center gap-3">
                         <span className="relative flex h-2 w-2">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background opacity-75"></span>
@@ -267,15 +268,14 @@ function FullTextContent() {
                 </div>
             )}
 
-            <header className="mb-16 text-center lg:text-left lg:pl-[25%] relative">
-
-                <h1 className="text-6xl font-black mb-4 tracking-tighter text-glow">FORGOTTEN FUTURE</h1>
-                <h2 className="text-xl uppercase tracking-[0.3em]">The Full Manuscript Draft</h2>
-                {draftVersion && (
-                    <span className="text-[10px] text-muted uppercase tracking-[0.2em] border border-primary/5 bg-primary/5 px-3 py-1 rounded">
-                        Draft: v{draftVersion}
-                    </span>
-                )}
+            <div className="mb-16 text-center lg:pl-[25%] lg:text-left">
+                <div className="grid min-h-[28px] place-items-center lg:place-items-start">
+                    {draftVersion && (
+                        <span className="rounded border border-primary/5 bg-primary/5 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-muted">
+                            Draft: v{draftVersion}
+                        </span>
+                    )}
+                </div>
                 <div className="mt-6 flex flex-wrap gap-4 no-print">
                     <button
                         onClick={() => playChapters(0)}
@@ -304,7 +304,7 @@ function FullTextContent() {
                     Optimized for Text-to-Speech
                 </div>
 
-            </header>
+            </div>
 
             <div className="flex flex-col lg:flex-row gap-12 relative">
                 {/* Navigation Sidebar */}
@@ -323,7 +323,17 @@ function FullTextContent() {
                             </div>
                         </div>
 
-                        <div className="space-y-8">
+                        <button
+                            type="button"
+                            className="min-h-[44px] w-full rounded border border-foreground/25 text-sm font-semibold text-accent lg:hidden"
+                            aria-expanded={showChapterIndex}
+                            aria-controls="manuscript-chapter-index"
+                            onClick={() => setShowChapterIndex(open => !open)}
+                            disabled={parts.length === 0}
+                        >
+                            {showChapterIndex ? 'Hide chapters' : 'Show chapters'}
+                        </button>
+                        <div id="manuscript-chapter-index" className={showChapterIndex ? 'mt-4 space-y-8' : 'hidden space-y-8 lg:block'}>
                             {/* SIDEBAR_START (dynamic) */}
                             <div>
                                 <div className="space-y-6">
@@ -350,7 +360,7 @@ function FullTextContent() {
                     </div>
                 </aside>
 
-                <article className="lg:w-3/4 space-y-24 pb-[100vh] order-2 lg:order-2">
+                <article className="min-w-0 lg:w-3/4 space-y-24 pb-[100vh] order-2 lg:order-2">
                     {/* ARTICLE_START */}
                     {comingSoonMessage(version) ? (
                         <div className="py-24 max-w-lg">
@@ -385,18 +395,18 @@ function FullTextContent() {
                             parts.map((part, pIdx) => (
                                 <div key={pIdx} className="space-y-24">
                                     <header className="border-y border-primary/5 py-12 mb-16 text-center">
-                                        <h2 className="text-4xl font-black tracking-widest uppercase mb-4">{part.title}</h2>
+                                        <h2 className="mb-4 break-words text-2xl font-black uppercase tracking-wide sm:text-4xl">{part.title}</h2>
                                     </header>
 
                                     {part.chapters.map((chapter) => (
                                         <section
                                             key={chapter.id}
                                             id={`chapter-${chapter.id}`}
-                                            className="prose prose-invert max-w-none scroll-mt-32"
+                                            className="manuscript-chapter prose max-w-none scroll-mt-32 dark:prose-invert"
                                         >
-                                            <div className="flex items-center justify-between mb-8 group not-prose">
-                                                <h3 className="text-3xl font-bold flex items-center gap-4 m-0">
-                                                    <span className="text-cyan-500 text-sm font-mono uppercase tracking-widest">
+                                            <div className="not-prose mb-6 flex flex-wrap items-center justify-between gap-3">
+                                                <h3 className="m-0 flex min-w-0 flex-col items-start gap-1 break-words text-xl font-bold sm:flex-row sm:items-baseline sm:gap-3 sm:text-3xl">
+                                                    <span className="text-accent shrink-0 font-mono text-sm uppercase tracking-widest">
                                                         Chapter {chapter.id}
                                                     </span>
                                                     {chapter.title}
@@ -410,9 +420,9 @@ function FullTextContent() {
                                                             if (idx !== -1) playChapters(idx);
                                                         }
                                                     }}
-                                                    className={`no-print flex items-center gap-2 px-4 py-2 rounded-full border text-[10px] font-bold uppercase tracking-widest transition-all ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id
+                                                    className={`no-print flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-widest transition-all ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id
                                                         ? 'bg-cyan-500 text-background border-cyan-500 shadow-lg shadow-accent/50'
-                                                        : 'bg-transparent text-cyan-500 border-cyan-500/30 hover:bg-cyan-500/10'
+                                                        : 'bg-transparent text-accent border-cyan-500/30 hover:bg-cyan-500/10'
                                                         }`}
                                                 >
                                                     {tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id ? (
@@ -430,7 +440,7 @@ function FullTextContent() {
                                                     )}
                                                 </button>
                                             </div>
-                                            <div className={`leading-[2] text-lg space-y-6 transition-all duration-500 ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]' : 'text-secondary'}`}>
+                                            <div className={`break-words space-y-6 text-base leading-relaxed sm:text-lg sm:leading-[2] transition-all duration-500 ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]' : 'text-secondary'}`}>
                                                 <ReactMarkdown
                                                     components={{
                                                         a: MarkdownLink
@@ -446,11 +456,11 @@ function FullTextContent() {
                                 <section
                                     key={chapter.id}
                                     id={`chapter-${chapter.id}`}
-                                    className="prose prose-invert max-w-none scroll-mt-32"
+                                    className="manuscript-chapter prose max-w-none scroll-mt-32 dark:prose-invert"
                                 >
-                                    <div className="flex items-center justify-between mb-8 group not-prose">
-                                        <h3 className="text-3xl font-bold flex items-center gap-4 m-0">
-                                            <span className="text-cyan-500 text-sm font-mono uppercase tracking-widest">
+                                    <div className="not-prose mb-6 flex flex-wrap items-center justify-between gap-3">
+                                        <h3 className="m-0 flex min-w-0 flex-col items-start gap-1 break-words text-xl font-bold sm:flex-row sm:items-baseline sm:gap-3 sm:text-3xl">
+                                            <span className="text-accent shrink-0 font-mono text-sm uppercase tracking-widest">
                                                 Chapter {chapter.id}
                                             </span>
                                             {chapter.title}
@@ -464,9 +474,9 @@ function FullTextContent() {
                                                     if (idx !== -1) playChapters(idx);
                                                 }
                                             }}
-                                            className={`no-print flex items-center gap-2 px-4 py-2 rounded-full border text-[10px] font-bold uppercase tracking-widest transition-all ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id
+                                            className={`no-print flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-widest transition-all ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id
                                                 ? 'bg-cyan-500 text-background border-cyan-500 shadow-lg shadow-accent/50'
-                                                : 'bg-transparent text-cyan-500 border-cyan-500/30 hover:bg-cyan-500/10'
+                                                : 'bg-transparent text-accent border-cyan-500/30 hover:bg-cyan-500/10'
                                                 }`}
                                         >
                                             {tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id ? (
@@ -484,7 +494,7 @@ function FullTextContent() {
                                             )}
                                         </button>
                                     </div>
-                                    <div className={`leading-[2] text-lg space-y-6 transition-all duration-500 ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]' : 'text-secondary'}`}>
+                                    <div className={`break-words space-y-6 text-base leading-relaxed sm:text-lg sm:leading-[2] transition-all duration-500 ${tts.isPlaying && tts.currentSegmentIndex !== -1 && tts.segments[tts.currentSegmentIndex].id === chapter.id ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]' : 'text-secondary'}`}>
                                         <ReactMarkdown
                                             components={{
                                                 a: MarkdownLink
@@ -527,19 +537,25 @@ function FullTextContent() {
                 onSetQuoteVoiceId={setQuoteVoiceId}
                 onSetSpeakerMapInput={setSpeakerMapInput}
             />
-        </div>
+        </>
     );
 }
 
 export default function FullTextManuscript() {
     return (
-        <Suspense fallback={
-            <div className="container mx-auto px-6 py-24 text-center text-muted uppercase tracking-widest text-xs">
-                Syncing with Archive...
-            </div>
-        }>
-            <FullTextContent />
-        </Suspense>
+        <div className="container relative mx-auto px-6 py-12 lg:px-12">
+            <header className="text-center lg:pl-[25%] lg:text-left">
+                <h1 className="mb-4 break-words text-3xl font-black tracking-tight text-glow sm:text-5xl lg:text-6xl">FORGOTTEN FUTURE</h1>
+                <h2 className="text-xl uppercase tracking-[0.3em]">The Full Manuscript Draft</h2>
+            </header>
+            <Suspense fallback={
+                <p className="py-24 text-center text-xs uppercase tracking-widest text-muted">
+                    Syncing with Archive...
+                </p>
+            }>
+                <FullTextContent />
+            </Suspense>
+        </div>
     );
 }
 

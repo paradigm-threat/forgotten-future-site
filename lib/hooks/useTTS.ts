@@ -162,6 +162,8 @@ export function useTTS() {
     const quoteVoiceIdRef = useRef<string>('');
     const speakerMapRef = useRef<Record<string, string>>({});
     const wakeLockRef = useRef<WakeLockSentinel | null>(null);
+    const pendingPiperVoices = useRef<ReturnType<typeof aggregateClientPiperVoices> | null>(null);
+    const playRequest = useRef(0);
 
     /** Request screen wake lock (keeps screen on during playback) */
     const acquireWakeLock = useCallback(async () => {
@@ -291,38 +293,6 @@ export function useTTS() {
         }
     }, [synth, state.voice]);
 
-    // Load Piper voices from server config
-    useEffect(() => {
-        if (typeof window === 'undefined') return;
-        let mounted = true;
-        if (!isClientPiperConfigured()) return;
-        aggregateClientPiperVoices()
-            .then(data => {
-                if (!mounted || !data) return;
-                const voices = Array.isArray(data.voices) ? data.voices as PiperVoice[] : [];
-                setAvailablePiperVoices(voices);
-
-                const savedVoiceId = localStorage.getItem(LS_PIPER_VOICE);
-                const defaultVoiceId = data.defaultVoiceId as string | null;
-                const firstVoiceId = voices[0]?.id ?? '';
-                const resolvedVoiceId = savedVoiceId || defaultVoiceId || firstVoiceId;
-
-                setState(prev => ({
-                    ...prev,
-                    piperVoiceId: resolvedVoiceId || prev.piperVoiceId,
-                    piperLang: prev.piperLang || voices[0]?.lang || 'en',
-                    provider: voices.length > 0 ? prev.provider : 'webSpeech',
-                }));
-            })
-            .catch(() => {
-                if (!mounted) return;
-                setAvailablePiperVoices([]);
-                setState(prev => ({ ...prev, provider: 'webSpeech' }));
-            });
-
-        return () => { mounted = false; };
-    }, []);
-
     useEffect(() => {
         providerRef.current = state.provider;
         piperVoiceIdRef.current = state.piperVoiceId;
@@ -332,6 +302,7 @@ export function useTTS() {
     }, [state.provider, state.piperVoiceId, state.piperLang, state.quoteVoiceId, state.speakerMapInput]);
 
     const stop = useCallback(() => {
+        playRequest.current += 1;
         if (cancelTimeoutRef.current) clearTimeout(cancelTimeoutRef.current);
         fetchAbortRef.current?.abort();
         fetchAbortRef.current = null;
@@ -531,11 +502,43 @@ export function useTTS() {
     }, [synth, stop]);
 
     const play = useCallback((segments: TTSSegment[], startIndex: number = 0) => {
+        const request = ++playRequest.current;
         isPlayingRef.current = true;
-        acquireWakeLock();
-        setState(prev => ({ ...prev, segments, currentSegmentIndex: startIndex, isPlaying: true }));
-        speak(startIndex, segments, state.voice, state.rate, 0);
-    }, [speak, state.voice, state.rate]);
+
+        const start = (provider: TTSProvider, voiceId = piperVoiceIdRef.current) => {
+            if (request !== playRequest.current || !isPlayingRef.current) return;
+            providerRef.current = provider;
+            piperVoiceIdRef.current = voiceId;
+            void acquireWakeLock();
+            setState(prev => ({
+                ...prev, provider, piperVoiceId: voiceId, segments, currentSegmentIndex: startIndex, isPlaying: true,
+            }));
+            speak(startIndex, segments, state.voice, state.rate, 0);
+        };
+
+        if (state.provider === 'webSpeech' || !isClientPiperConfigured()) {
+            start('webSpeech');
+        } else if (availablePiperVoices.length > 0) {
+            start('piper');
+        } else {
+            pendingPiperVoices.current ??= aggregateClientPiperVoices(6000).finally(() => {
+                pendingPiperVoices.current = null;
+            });
+            void pendingPiperVoices.current.then(data => {
+                if (request !== playRequest.current || !isPlayingRef.current) return;
+                const voices = data.voices as PiperVoice[];
+                if (!voices.length) {
+                    start('webSpeech');
+                    return;
+                }
+                setAvailablePiperVoices(voices);
+                const preferred = voices.find(candidate => candidate.id === piperVoiceIdRef.current)
+                    ?? voices.find(candidate => candidate.id === data.defaultVoiceId)
+                    ?? voices[0];
+                start('piper', preferred.id);
+            }).catch(() => start('webSpeech'));
+        }
+    }, [acquireWakeLock, availablePiperVoices, speak, state.provider, state.voice, state.rate]);
 
     const pause = useCallback(() => {
         if (state.provider === 'piper') {

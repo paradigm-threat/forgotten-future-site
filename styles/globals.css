@@ -3,12 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 30, 30, 35;
-  --foreground-secondary-rgb: 70, 70, 80;
-  --foreground-muted-rgb: 120, 120, 130;
-  --background-start-rgb: 248, 248, 250;
-  --background-end-rgb: 255, 255, 255;
-  --accent-rgb: 0, 119, 170;
+  --foreground-rgb: 30 30 35;
+  --foreground-secondary-rgb: 70 70 80;
+  --foreground-muted-rgb: 103 105 117;
+  --background-start-rgb: 248 248 250;
+  --background-end-rgb: 255 255 255;
+  --accent-rgb: 0 104 153;
+  --on-accent-rgb: 255 255 255;
   --accent-color: rgb(var(--accent-rgb));
   --accent-bright-color: #0099cc;
   --glass-bg: rgba(0, 0, 0, 0.03);
@@ -18,17 +19,18 @@
   --element-water: #1d4ed8;
   --element-earth: #b45309;
   --element-metal: #52525b;
-  --element-ethics-rgb: 126, 34, 206;
+  --element-ethics-rgb: 126 34 206;
   --element-ethics: rgb(var(--element-ethics-rgb));
 }
 
 [class~="dark"] {
-  --foreground-rgb: 255, 255, 255;
-  --foreground-secondary-rgb: 200, 200, 210;
-  --foreground-muted-rgb: 150, 150, 160;
-  --background-start-rgb: 10, 10, 15;
-  --background-end-rgb: 0, 0, 0;
-  --accent-rgb: 0, 212, 255;
+  --foreground-rgb: 255 255 255;
+  --foreground-secondary-rgb: 200 200 210;
+  --foreground-muted-rgb: 150 150 160;
+  --background-start-rgb: 10 10 15;
+  --background-end-rgb: 0 0 0;
+  --accent-rgb: 0 212 255;
+  --on-accent-rgb: 7 15 21;
   --accent-color: rgb(var(--accent-rgb));
   --accent-bright-color: #00d4ff;
   --glass-bg: rgba(255, 255, 255, 0.05);
@@ -38,7 +40,7 @@
   --element-water: #60a5fa;
   --element-earth: #f59e0b;
   --element-metal: #a1a1aa;
-  --element-ethics-rgb: 192, 132, 252;
+  --element-ethics-rgb: 192 132 252;
   --element-ethics: rgb(var(--element-ethics-rgb));
 }
 
@@ -289,4 +291,205 @@ body {
 @keyframes hero-slide-in {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+.site-header {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    background: rgb(var(--background-start-rgb) / 0.94);
+    border-bottom: 1px solid rgb(var(--foreground-rgb) / 0.16);
+    backdrop-filter: blur(14px);
+}
+
+.mobile-menu-trigger,
+.mobile-menu-close {
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    color: rgb(var(--foreground-rgb));
+    border: 1px solid rgb(var(--foreground-rgb) / 0.36);
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.mobile-menu-trigger {
+    display: flex;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    font-weight: 650;
+}
+
+.mobile-menu-close {
+    display: grid;
+    padding: 0;
+}
+
+.mobile-menu-trigger:hover,
+.mobile-menu-close:hover {
+    background: rgb(var(--foreground-rgb) / 0.1);
+}
+
+@media (min-width: 1280px) {
+    .mobile-menu-trigger {
+        display: none;
+    }
+}
+
+html:has(.mobile-navigation[open]) {
+    overflow: hidden;
+}
+
+.mobile-navigation {
+    position: fixed;
+    inset: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) auto auto;
+    width: min(calc(100% - 1.5rem), 26rem);
+    max-height: calc(100dvh - max(1.5rem, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 1rem));
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: rgb(var(--foreground-rgb));
+    background: rgb(var(--background-start-rgb) / 0.97);
+    border: 1px solid rgb(var(--foreground-rgb) / 0.24);
+    border-radius: 1.125rem;
+    box-shadow: 0 1.25rem 3.75rem rgb(0 0 0 / 0.36);
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 180ms ease, transform 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.mobile-navigation[open] {
+    opacity: 1;
+    transform: none;
+}
+
+.mobile-navigation::backdrop {
+    background: rgb(5 8 15 / 0.58);
+    opacity: 0;
+    transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.mobile-navigation[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .mobile-navigation[open] {
+        opacity: 0;
+        transform: translateY(-0.5rem) scale(0.98);
+    }
+
+    .mobile-navigation[open]::backdrop {
+        opacity: 0;
+    }
+}
+
+.mobile-navigation-content {
+    padding: 0.875rem;
+}
+
+.mobile-navigation-heading,
+.mobile-navigation-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: 0.375rem;
+}
+
+.mobile-navigation-heading h2 {
+    color: inherit;
+    font-size: 1.125rem;
+    letter-spacing: normal;
+    line-height: 1.25;
+    text-transform: none;
+}
+
+.mobile-navigation-links {
+    display: grid;
+    gap: 0.125rem;
+    margin-block: 0.75rem;
+}
+
+.mobile-navigation-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+}
+
+.mobile-navigation-links a:hover,
+.mobile-navigation-links a[aria-current="page"] {
+    background: rgb(var(--foreground-rgb) / 0.1);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.mobile-navigation-theme {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(var(--foreground-rgb) / 0.2);
+}
+
+.hero-title {
+    margin-bottom: 1.25rem;
+    color: #fff;
+    font-size: clamp(1.75rem, 9vw, 4.5rem);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.hero-action {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
+    padding: 0.75rem 1rem;
+    border: 1px solid #c2f2f7;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.hero-action-primary {
+    color: #07151c;
+    background: #b7edf4;
+}
+
+.hero-action-secondary {
+    color: #fff;
+    background: #121b25;
+}
+
+.hero-action:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.hero-action:focus-visible {
+    outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-navigation,
+    .mobile-navigation::backdrop {
+        transition: none;
+    }
+}
+
+
+@media screen {
+    .manuscript-chapter {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 40rem;
+    }
 }
