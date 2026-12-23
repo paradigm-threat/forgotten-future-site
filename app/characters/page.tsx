@@ -3,7 +3,7 @@
 import React, { useState, useCallback } from 'react';
 import Image from 'next/image';
 import { ImageModal } from '../components/ImageModal';
-import { InfoCard } from '../components/InfoCard';
+import { CharacterCard } from './CharacterCard';
 import { prefixPath } from '@/lib/utils';
 
 interface Character {
@@ -282,7 +282,8 @@ export default function CharactersPage() {
                     <h2 className="mb-8 border-b border-accent/30 pb-2 text-2xl uppercase tracking-widest text-accent">Follow the Story</h2>
                     <div className="grid gap-12 md:grid-cols-2">
                         {/* Lem */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="ren"
                             title="Lem"
                             subtitle="Wood Vessel (Unique)"
                             borderColor="border-l-green-600"
@@ -295,7 +296,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Rahu */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="rahu"
                             title="Rahu"
                             subtitle="Fire Vessel (Unique)"
                             borderColor="border-l-red-600"
@@ -308,7 +310,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Cassia Vane */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="cassia_vane"
                             title="Cassia Vane"
                             subtitle="The Archivist Harmonizer · Water"
                             borderColor="border-l-cyan-300"
@@ -323,7 +326,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Myrr */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="myrr"
                             title="Myrr"
                             subtitle="Leader of the Analog Sanctuary · Metal"
                             borderColor="border-l-orange-500"
@@ -345,7 +349,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Ku */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="ku"
                             title="Ku"
                             subtitle="Tactical Field Commander · Earth"
                             borderColor="border-l-amber-700"
@@ -363,7 +368,8 @@ export default function CharactersPage() {
                     <h2 className="mb-8 border-b border-accent/30 pb-2 text-2xl uppercase tracking-widest text-accent">Ait-Aman and the White Forest</h2>
                     <div className="grid gap-12 md:grid-cols-2">
                         {/* Arlo */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="arlo"
                             title="Arlo"
                             subtitle="The Tech-Welder"
                             borderColor="border-l-muted"
@@ -385,7 +391,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Azar */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="azar"
                             title="Azar"
                             subtitle="Keeper of Village History"
                             slideshowImages={CHARACTERS.find(c => c.id === 'azar')?.images}
@@ -396,7 +403,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Kiran */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="kiran"
                             title="Kiran"
                             subtitle="Hive Engineer"
                             borderColor="border-l-blue-400"
@@ -423,7 +431,8 @@ export default function CharactersPage() {
                     <h2 className="mb-8 border-b border-accent/30 pb-2 text-2xl uppercase tracking-widest text-accent">The Core and the Vessels</h2>
                     <div className="grid gap-12 md:grid-cols-2">
                         {/* Elowen */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="elowen"
                             title="Dr. Elowen Vane"
                             subtitle="The Architect"
                             borderColor="border-l-purple-500"
@@ -439,7 +448,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Lynn */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="lynn"
                             title="Lynn / Selene"
                             subtitle="Water Vessel (Unique)"
                             borderColor="border-l-blue-600"
@@ -452,7 +462,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Ajax */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="ajax"
                             title="Ajax"
                             subtitle="Earth Vessel (Unique)"
                             borderColor="border-l-amber-700"
@@ -472,7 +483,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Vector */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="vector"
                             title="Vector"
                             subtitle="Metal Vessel Prime"
                             borderColor="border-l-muted"
@@ -487,7 +499,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Anton Drexler */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="anton_drexler"
                             title="Overseer Anton Drexler"
                             subtitle="Director of Strategic Sanction"
                             borderColor="border-l-red-900"
@@ -502,7 +515,8 @@ export default function CharactersPage() {
                         />
 
                         {/* Commander Novak */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="iris_novak"
                             title="Commander Iris Novak"
                             subtitle="Chief Science Officer"
                             borderColor="border-l-slate-400"
@@ -515,13 +529,15 @@ export default function CharactersPage() {
                                 </p>
                             }
                         />
-                        <InfoCard
+                        <CharacterCard
+                            timeline="halden_voss"
                             title="Dr. Halden Voss"
                             subtitle="Core Systems Scientist"
                             description={<p>Voss builds models of Synodic behavior for the Core. His confidence in those forecasts ties his work to decisions made far above him.</p>}
                         />
 
-                        <InfoCard
+                        <CharacterCard
+                            timeline="khali"
                             title="Khali"
                             subtitle="Super intelligence built by Lynn"
                             description={<p>Lynn created Khali, who persists in Lem’s Aether-Drive and speaks in a voice of her own. She guides him with records and instructions from Lynn’s plan.</p>}
@@ -540,7 +556,7 @@ export default function CharactersPage() {
                         </p>
                         <h3 className="text-lg font-semibold text-foreground">Maya</h3>
                         <p>
-                            Lynn and Khali reform as Maya near Ait-Aman. Ku sees her take shape through Core fabrication machinery.
+                            After Arlo dies at Ait-Aman, he and Khali recombine through Lem. Ku sees Maya take shape through Core fabrication machinery.
                         </p>
                     </div>
                 </details>
@@ -549,7 +565,8 @@ export default function CharactersPage() {
                     <h2 className="text-2xl mb-8 border-b border-cyan-500/30 pb-2 uppercase tracking-widest text-cyan-400">Synodic Life</h2>
                     <div className="grid md:grid-cols-2 gap-12">
                         {/* Gorgons */}
-                        <InfoCard
+                        <CharacterCard
+                            timeline="gorgons"
                             title="Gorgons"
                             subtitle="The Builders"
                             borderColor="border-l-orange-800"
@@ -562,7 +579,8 @@ export default function CharactersPage() {
                                 </p>
                             }
                         />
-                        <InfoCard
+                        <CharacterCard
+                            timeline="guardian-of-the-shore"
                             title="Guardian of the Shore"
                             subtitle="Electronic Serpent · Silver Bight"
                             slideshowImages={CHARACTERS.find(c => c.id === 'guardian-of-the-shore')?.images}
@@ -570,7 +588,8 @@ export default function CharactersPage() {
                             description={<p>The Voidsmen raised this serpent. It recognizes its caretakers and living Wood. It hunts for energy beyond the grove and decides for itself whether to respond to an appeal through a helmet.</p>}
                         />
 
-                        <InfoCard
+                        <CharacterCard
+                            timeline="white-forest-bulls"
                             title="White Forest Bulls"
                             subtitle="Solar Monoliths"
                             slideshowImages={CHARACTERS.find(c => c.id === 'white-forest-bulls')?.images}
@@ -578,7 +597,8 @@ export default function CharactersPage() {
                             description={<p>These hill-sized Synodics sleep in clearings and run on sunlight. A bull chooses when and where it roams.</p>}
                         />
 
-                        <InfoCard
+                        <CharacterCard
+                            timeline="great-beast"
                             title="The Great Beast"
                             subtitle="Wasteland Monolith"
                             description={<p>This named individual roams the exclusion zone near Cradle Zero. The smog blocks sunlight, so it moves between sources of heat near the Fire City and the ruins.</p>}
