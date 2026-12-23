@@ -440,14 +440,14 @@ export default function CharactersPage() {
 
                         {/* Lynn */}
                         <InfoCard
-                            title="Lynn / Kira"
+                            title="Lynn / Selene"
                             subtitle="Water Vessel (Unique)"
                             borderColor="border-l-blue-600"
                             subtitleColor="text-blue-500"
                             slideshowImages={CHARACTERS.find(c => c.id === 'lynn')?.images}
                             onClick={() => handleImageClick('lynn')}
                             description={
-                                <p>The original Water Vessel chose the name Lynn after the Core presented her to the public as Kira.</p>
+                                <p>The Core named the original Water Vessel Selene. She chose the name Lynn.</p>
                             }
                         />
 

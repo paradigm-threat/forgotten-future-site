@@ -525,13 +525,8 @@ function ManuscriptContent() {
                         />
                         <FAQItem
                             category="story"
-                            question="What is the status of Kira after the battle at the Desert base?"
-                            answer="Kira is completely dead and unable to reincarnate via Synodic technology. Her signal, along with Rahu and Ajax, briefly appeared on the Aether and then faded, implying natural reincarnation."
-                        />
-                        <FAQItem
-                            category="story"
                             question="What becomes of Anton Drexler after the final confrontation?"
-                            answer="Anton escapes to a safe location and survives the story's events."
+                            answer="Anton gives orders remotely. Chapter 62 leaves his location and fate open."
                         />
                         <FAQItem
                             category="story"
