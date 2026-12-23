@@ -67,7 +67,13 @@ export default function Home() {
                 <Link href="/locations" className="hero-action hero-action-secondary">
                     Explore the World
                 </Link>
+                <Link href="/chat" className="hero-action hero-action-secondary">
+                    Discuss Forgotten Future
+                </Link>
             </HeroSlideshow>
+            <p className="container mx-auto px-6 pt-6 text-center">
+                Ask questions, share ideas, and give feedback.
+            </p>
 
             {/* Narrative Intro */}
             <section className="container mx-auto px-6 py-24 grid md:grid-cols-2 gap-16 items-center">
