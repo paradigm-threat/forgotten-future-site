@@ -48,3 +48,6 @@ public/manifest.json.map
 # Local Story Link
 public/story
 /public/story
+
+# Generated static artwork renditions
+/public/artwork/

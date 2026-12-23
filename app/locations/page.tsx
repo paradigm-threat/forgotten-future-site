@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
+import { ResponsiveArtwork } from '../components/ResponsiveArtwork';
 import { ImageModal } from '../components/ImageModal';
 import { prefixPath } from '@/lib/utils';
 import { InfoCard } from '../components/InfoCard';
@@ -19,10 +20,12 @@ const LOCATIONS: Location[] = [
         name: 'The Moon',
         category: 'Celestial',
         images: [
-            { src: prefixPath('/media/settings/after-time/moon/moon.png'), alt: 'The Shattered Cradle - Lunar Fragments' },
-            { src: prefixPath('/media/settings/after-time/moon/moon1.png'), alt: 'Lunar Fragments - Detailed' },
-            { src: prefixPath('/media/settings/after-time/moon/moon2.png'), alt: 'Lunar Fragments - Horizon' },
-            { src: prefixPath('/media/settings/after-time/moon/moon4.png'), alt: 'Lunar Fragments - Close-up' }
+            { src: prefixPath('/media/settings/after-time/moon/lunar-approach-near-side.png'), alt: 'A small intact Moon shares Earth’s blue atmospheric haze, its near-side ring pointed toward Earth' },
+            { src: prefixPath('/media/settings/after-time/moon/lunar-approach-far-side.png'), alt: 'A ring arcs through the bare far-side crust above the hidden pyramid' },
+            { src: prefixPath('/media/settings/after-time/moon/moon.png'), alt: 'Lunar shell fragments drift close above Earth within its upper haze' },
+            { src: prefixPath('/media/settings/after-time/moon/moon1.png'), alt: 'Cradle Prime stays rooted to a lunar slab as it breaks away above Earth' },
+            { src: prefixPath('/media/settings/after-time/moon/moon2.png'), alt: 'Broken lunar slabs above Earth’s scarred horizon' },
+            { src: prefixPath('/media/settings/after-time/moon/moon4.png'), alt: 'A concave shard of the Moon drifts above clouds and fractured North African terrain' }
         ]
     },
     {
@@ -43,7 +46,9 @@ const LOCATIONS: Location[] = [
         images: [
             { src: prefixPath('/media/settings/after-time/white_forest/white_forest.png'), alt: 'The White Forest - Mechanical-Biological Hybrid' },
             { src: prefixPath('/media/settings/after-time/white_forest/white_forest2.png'), alt: 'White Forest - Internal Glow' },
-            { src: prefixPath('/media/settings/after-time/white_forest/white_forest3.png'), alt: 'White Forest - Crystalline Growth' }
+            { src: prefixPath('/media/settings/after-time/white_forest/white_forest3.png'), alt: 'A White Forest shelter walker at a flooded crossing' },
+            { src: prefixPath('/media/settings/after-time/white_forest/white-forest-tripod-gait.png'), alt: 'Three poses of a White Forest cargo tripod placing one flexible leg at a time' },
+            { src: prefixPath('/media/settings/after-time/white_forest/white-forest-solar-bull.png'), alt: 'A hill-sized solar bull asleep in sunlight at the White Forest edge' }
         ]
     },
     {
@@ -62,9 +67,9 @@ const LOCATIONS: Location[] = [
         name: 'The Core Archipelago',
         category: 'Military',
         images: [
-            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-desktop.png'), alt: 'The Core Archipelago - Floating Island Bases' },
-            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-portrait.png'), alt: 'The Core Archipelago - Vertical Profile' },
-            { src: prefixPath('/media/settings/after-time/archipelago/archipelago_storyboard.png'), alt: 'The Core Archipelago - Storyboard' }
+            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-desktop.png'), alt: 'Core city islands hover on cratered lunar slabs over northern Africa' },
+            { src: prefixPath('/media/settings/after-time/archipelago/archipelago-portrait.png'), alt: 'A city built into a lunar slab hangs over fractured cliffs and coastal settlements' },
+            { src: prefixPath('/media/settings/after-time/archipelago/archipelago_storyboard.png'), alt: 'Salvage crews convert a curved lunar fragment into a floating island base' }
         ]
     },
     {
@@ -166,21 +171,37 @@ export default function LocationsPage() {
 
             <div className="container mx-auto px-6 py-12 max-w-5xl">
                 <h1 className="text-3xl md:text-5xl text-glow uppercase tracking-tighter mb-12">Locations & Environments</h1>
+                <p className="mb-10 max-w-2xl text-secondary">Start in Ait-Aman and the White Forest, then follow the Core’s reach from the Fire Cities to the Moon. <Link className="underline" href="/characters">Meet the people who live there</Link> or <Link className="underline" href="/manuscript">read the manuscript</Link>.</p>
 
                 <section className="mb-20">
-                    <h2 className="text-2xl mb-8 border-b border-accent/30 pb-2 uppercase tracking-widest text-accent">The After Time</h2>
+                    <h2 className="text-2xl mb-8 border-b border-accent/30 pb-2 uppercase tracking-widest text-accent">Places in the After Time</h2>
                     <div className="grid md:grid-cols-2 gap-12">
-                        {/* Moon */}
+                        {/* Northern Villages */}
                         <InfoCard
-                            title="The Moon"
-                            subtitle="The Shattered Cradle"
-                            borderColor="border-l-element-metal"
-                            subtitleColor="text-element-metal"
-                            slideshowImages={LOCATIONS.find(l => l.id === 'moon')?.images}
-                            onClick={() => handleImageClick('moon')}
+                            title="Northern Villages"
+                            subtitle="Human Resistance"
+                            borderColor="border-l-element-earth"
+                            subtitleColor="text-element-earth"
+                            slideshowImages={LOCATIONS.find(l => l.id === 'northern-villages')?.images}
+                            onClick={() => handleImageClick('northern-villages')}
+                            description={
+                                <p className="text-sm">
+                                    Far from the direct heat of the Fire Cities, independent human settlements survive in the shadows, repurposing Synodic tech to endure the smog.
+                                </p>
+                            }
+                        />
+
+                        {/* White Forest */}
+                        <InfoCard
+                            title="The White Forest"
+                            subtitle="Analog Sanctuary"
+                            borderColor="border-l-element-wood"
+                            subtitleColor="text-element-wood"
+                            slideshowImages={LOCATIONS.find(l => l.id === 'white-forest')?.images}
+                            onClick={() => handleImageClick('white-forest')}
                             description={
                                 <p>
-                                    No longer a solid sphere, the Moon is a cluster of massive fragments held by erratic gravity. It houses the <strong className="text-primary">Farside Cannon</strong> and the <strong className="text-primary">Cradle Prime</strong> pyramid, the headquarters for the Archivist Council.
+                                    At Silver Bight, living Cloud-Piercers shelter <strong className="text-primary">Myrr’s Analog Sanctuary</strong>. The Voidsmen grow carts and flexible-legged walkers from seeds. Wild solar bulls sleep in sunny clearings beyond the grove.
                                 </p>
                             }
                         />
@@ -200,32 +221,17 @@ export default function LocationsPage() {
                             }
                         />
 
-                        {/* White Forest */}
+                        {/* Equatorial Dead Zone */}
                         <InfoCard
-                            title="The White Forest"
-                            subtitle="Analog Sanctuary"
-                            borderColor="border-l-element-wood"
-                            subtitleColor="text-element-wood"
-                            slideshowImages={LOCATIONS.find(l => l.id === 'white-forest')?.images}
-                            onClick={() => handleImageClick('white-forest')}
+                            title="Equatorial Dead Zone"
+                            subtitle="Scorched Territory"
+                            borderColor="border-l-element-metal"
+                            subtitleColor="text-muted"
+                            slideshowImages={LOCATIONS.find(l => l.id === 'dead-zone')?.images}
+                            onClick={() => handleImageClick('dead-zone')}
                             description={
-                                <p>
-                                    A mechanical-biological hybrid ecosystem where white, crystalline trees grow from scavenged metal. It is immune to Archivist signals, serving as the home of <strong className="text-primary">Myrr's Analog Sanctuary</strong>.
-                                </p>
-                            }
-                        />
-
-                        {/* The Core Archipelago */}
-                        <InfoCard
-                            title="The Core Archipelago"
-                            subtitle="The Sky Paradise"
-                            borderColor="border-l-element-ethics"
-                            subtitleColor="text-element-ethics"
-                            slideshowImages={LOCATIONS.find(l => l.id === 'archipelago')?.images}
-                            onClick={() => handleImageClick('archipelago')}
-                            description={
-                                <p>
-                                    A series of mobile, floating island bases utilized by the Core. These high-altitude sanctuaries use <strong className="text-primary">Anti-Gravity Engines</strong> to maintain a "Sky Paradise," holding the keys to Synodic technology while keeping the human population safely isolated from the ground.
+                                <p className="text-sm">
+                                    The vitrified remains of the planet's mid-section, scorched by the initial descent and maintained by the extreme thermal output of Cradle Zero.
                                 </p>
                             }
                         />
@@ -244,35 +250,33 @@ export default function LocationsPage() {
                                 </p>
                             }
                         />
-                    </div>
 
-                    <div className="grid md:grid-cols-2 gap-8 mt-12">
-                        {/* Northern Villages */}
+                        {/* The Core Archipelago */}
                         <InfoCard
-                            title="Northern Villages"
-                            subtitle="Human Resistance"
-                            borderColor="border-l-element-earth"
-                            subtitleColor="text-element-earth"
-                            slideshowImages={LOCATIONS.find(l => l.id === 'northern-villages')?.images}
-                            onClick={() => handleImageClick('northern-villages')}
+                            title="The Core Archipelago"
+                            subtitle="The Sky Paradise"
+                            borderColor="border-l-element-ethics"
+                            subtitleColor="text-element-ethics"
+                            slideshowImages={LOCATIONS.find(l => l.id === 'archipelago')?.images}
+                            onClick={() => handleImageClick('archipelago')}
                             description={
-                                <p className="text-sm">
-                                    Far from the direct heat of the Fire Cities, independent human settlements survive in the shadows, repurposing Synodic tech to endure the smog.
+                                <p>
+                                    The Core built these floating bases from captured pieces of the lunar shell. Their <strong className="text-primary">Anti-Gravity Engines</strong> maintain a "Sky Paradise," holding the keys to Synodic technology while keeping the human population safely isolated from the ground.
                                 </p>
                             }
                         />
 
-                        {/* Equatorial Dead Zone */}
+                        {/* Moon */}
                         <InfoCard
-                            title="Equatorial Dead Zone"
-                            subtitle="Scorched Territory"
+                            title="The Moon"
+                            subtitle="The Shattered Cradle"
                             borderColor="border-l-element-metal"
-                            subtitleColor="text-muted"
-                            slideshowImages={LOCATIONS.find(l => l.id === 'dead-zone')?.images}
-                            onClick={() => handleImageClick('dead-zone')}
+                            subtitleColor="text-element-metal"
+                            slideshowImages={LOCATIONS.find(l => l.id === 'moon')?.images}
+                            onClick={() => handleImageClick('moon')}
                             description={
-                                <p className="text-sm">
-                                    The vitrified remains of the planet's mid-section, scorched by the initial descent and maintained by the extreme thermal output of Cradle Zero.
+                                <p>
+                                    Military authorities hid the Moon’s real size and orbit for centuries. It shared Earth’s air at the inner reaches of the Van Allen belts. Its near-side ring always pointed at Earth’s core. A second ring on the far side concealed the <strong className="text-primary">Cradle Prime</strong> pyramid inside the shell. During the Great Fry, the slab it grew into broke away with the pyramid still on it.
                                 </p>
                             }
                         />
@@ -313,22 +317,21 @@ export default function LocationsPage() {
                             if (!map) return null;
                             const firstImage = map.images[0];
                             return (
-                                <div
+                                <button
+                                    type="button"
+                                    aria-haspopup="dialog"
                                     key={mapId}
                                     className="group relative cursor-pointer overflow-hidden border border-cyan-500/20 hover:border-cyan-400 transition-all aspect-square bg-slate-900"
                                     onClick={() => handleImageClick(mapId)}
                                 >
-                                    <Image
+                                    <ResponsiveArtwork
                                         src={firstImage.src}
                                         alt={firstImage.alt}
-                                        fill
-                                        className="object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
+                                        className="absolute inset-0 h-full w-full object-cover"
                                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
                                     />
-                                    <div className="absolute inset-x-0 bottom-0 p-2 bg-background/80 transform translate-y-full group-hover:translate-y-0 transition-transform">
-                                        <p className="text-[10px] uppercase tracking-tighter text-cyan-400 font-bold">{map.name}</p>
-                                    </div>
-                                </div>
+                                    <span className="absolute inset-x-0 bottom-0 bg-background p-2 text-sm font-bold text-foreground">{map.name}</span>
+                                </button>
                             );
                         })}
                     </div>

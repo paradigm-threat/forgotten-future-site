@@ -40,8 +40,22 @@ describe('InfoCard Component', () => {
                 onClick={onClick}
             />
         );
-        cy.get('.group').click();
+        cy.findByRole('button', { name: 'View artwork for Test Title' }).focus().click();
         cy.get('@onClick').should('have.been.called');
+    });
+
+    it('mounts only the cover image for an artwork collection', () => {
+        cy.mount(
+            <InfoCard
+                title="Test Title"
+                description={<p>Test Description</p>}
+                slideshowImages={[
+                    { src: '/cover.png', alt: 'Cover art' },
+                    { src: '/alternate.png', alt: 'Alternate art' },
+                ]}
+            />
+        );
+        cy.get('img').should('have.length', 1).and('have.attr', 'alt', 'Cover art');
     });
 
     it('applies horizontal layout', () => {

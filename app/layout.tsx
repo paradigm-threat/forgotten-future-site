@@ -10,6 +10,7 @@ import { prefixPath } from '@/lib/utils';
 import { getSiteUrl } from '@/lib/seo';
 import ScrollNavigation from './components/ScrollNavigation';
 
+const isVercel = process.env.VERCEL === '1';
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
@@ -70,12 +71,12 @@ export default function RootLayout({
         <html lang="en" className={`${inter.className} scroll-smooth`} data-scroll-behavior="smooth" suppressHydrationWarning>
             <body className="bg-background text-foreground transition-colors duration-300">
                 <Providers>
-                    <header className="fixed top-0 w-full z-[1000] no-print">
-                        <div className="absolute inset-0 bg-background/95 backdrop-blur-md border-b border-foreground/10 -z-10" />
+                    <a href="#main-content" className="skip-link">Skip to main content</a>
+                    <header className="site-header no-print">
                         <Navigation />
                     </header>
 
-                    <main className="pt-24 min-h-screen">
+                    <main id="main-content" tabIndex={-1} className="min-h-screen">
                         {children}
                     </main>
 
@@ -83,7 +84,7 @@ export default function RootLayout({
                         <div className="container mx-auto px-6 text-center text-muted text-sm">
                             <p>FORGOTTEN FUTURE: AN AI-DRIVEN NARRATIVE EXPERIMENT</p>
                             <p>&copy;2026 <a href="https://clevertree.net/" className="hover:text-accent transition-colors">CLEVERTREE</a></p>
-                            <div className="mt-4 flex justify-center gap-6">
+                            <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3">
                                 <a href="https://gitlab.com/clevertree" className="hover:text-accent transition-colors">GITLAB</a>
                                 <a href="https://www.patreon.com/c/ahsctimeline" target="_blank" rel="noopener noreferrer" className="text-pink-500 hover:underline font-semibold transition-colors">♥ PATREON</a>
                                 <a href="mailto:ari@asu.edu" className="hover:text-accent transition-colors">CONTACT</a>
@@ -91,8 +92,7 @@ export default function RootLayout({
                         </div>
                     </footer>
                     <ScrollNavigation />
-                    <Analytics />
-                    <SpeedInsights />
+                    {isVercel && <><Analytics /><SpeedInsights /></>}
                 </Providers>
             </body>
         </html>

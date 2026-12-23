@@ -27,7 +27,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const [isSubDirOpen, setIsSubDirOpen] = useState(false);
 
     return (
-        <aside className="w-full md:w-80 border-r border-slate-200 dark:border-white/5 bg-white dark:bg-black/40 backdrop-blur-sm p-6 md:overflow-y-auto max-h-screen sticky top-0 z-40">
+        <aside className="w-full md:w-80 border-r border-slate-200 dark:border-white/5 bg-white dark:bg-black/40 backdrop-blur-sm p-6 md:overflow-y-auto max-h-screen md:sticky md:top-28 z-40">
             <div className="flex items-center gap-2 mb-8 text-glow uppercase tracking-widest text-sm opacity-70 text-slate-900 dark:text-white">
                 <Search size={14} />
                 <span>Project Browser</span>

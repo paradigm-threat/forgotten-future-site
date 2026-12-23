@@ -21,7 +21,9 @@ export async function getStoryIndex(): Promise<FileTree> {
     }
 
     const cacheBuster = Math.floor(now / 60000);
-    const indexUrls = getStoryBaseUrlList().map((base) => `${base}/index.json?v=${cacheBuster}`);
+    // Match the first-load browser preload. Later refreshes still bypass stale mirrors.
+    const query = cachedStoryIndex ? `?v=${cacheBuster}` : '';
+    const indexUrls = getStoryBaseUrlList().map((base) => `${base}/index.json${query}`);
     const fetched = await fetchFirstOk(indexUrls);
     if (!fetched) {
         throw new Error('Failed to fetch story index');
