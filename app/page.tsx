@@ -71,7 +71,13 @@ export default function Home() {
                         <Link href="/story" className="btn-secondary backdrop-blur-sm">
                             Explore Lore
                         </Link>
+                        <Link href="/chat" className="btn-secondary backdrop-blur-sm">
+                            Discuss Forgotten Future
+                        </Link>
                     </div>
+                    <p className="relative z-10 mt-4 text-center text-sm text-white">
+                        Ask questions, share ideas, and give feedback.
+                    </p>
                 </div>
             </section>
 
