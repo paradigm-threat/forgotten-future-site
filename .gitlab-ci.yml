@@ -29,7 +29,6 @@ pages:
     - export NEXT_PUBLIC_TEASER_RAW_BASE="$FF_TEASER_PAGES_URL"
     - export NEXT_PUBLIC_API_BASE="$NEXT_PUBLIC_SITE_URL"
     - npm ci --cache .npm --prefer-offline
-    - node scripts/fetch-git-history.mjs
     - rm -rf app/api public/story
     - npm run build
     - rm -rf public && mv out public

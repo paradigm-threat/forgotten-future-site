@@ -139,7 +139,7 @@ export default function ScrollNavigation() {
 
     const scrollToTop = () => {
         isLockedRef.current = true;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 
         // Remove hash from URL without reloading
         if (window.history.pushState) {
@@ -177,7 +177,7 @@ export default function ScrollNavigation() {
 
                 window.scrollTo({
                     top: targetY,
-                    behavior: 'smooth'
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
                 });
 
                 // 6. Safety timeout to release lock
@@ -187,6 +187,8 @@ export default function ScrollNavigation() {
             }, 10);
         }
     };
+
+    if (!isVisible && !isFullText) return null;
 
     return (
         <div

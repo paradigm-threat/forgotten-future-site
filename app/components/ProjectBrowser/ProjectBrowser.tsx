@@ -87,7 +87,7 @@ export default function ProjectBrowser() {
                 currentLevel={currentLevel}
             />
 
-            <main className="flex-1 p-6 md:p-12 overflow-x-hidden">
+            <div className="flex-1 p-6 md:p-12 overflow-x-hidden">
                 <div className="flex items-start justify-between gap-4 mb-8">
                     <div className="min-w-0 flex-1">
                         <Breadcrumbs slug={slug} />
@@ -134,7 +134,7 @@ export default function ProjectBrowser() {
                         browsePath={browsePath}
                     />
                 )}
-            </main>
+            </div>
 
             {isSlideshowActive && (
                 <SlideshowPlayer

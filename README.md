@@ -5,36 +5,19 @@ This is a development repository for Forgotten Future
 Forgotten Future is an upcoming WebGL based Platformer to be released on all systems in episode format
 
 
-Welcome to the Forgotten Future Development Team, this document will get you started.
+### Development and deployment
 
-1. You'll need a GitHub Account. Please create one at https://github.com/
+The source and Pages pipeline are on GitLab. `.gitlab-ci.yml` builds the static site into `out/` and publishes it as a GitLab Pages artifact.
 
-2. Please provide your github account to the administrator of this project so you can gain access.
+- `NEXT_PUBLIC_IS_STATIC=true` enables static export. The GitLab job removes the API routes in its build workspace.
+- `NEXT_PUBLIC_BASE_PATH` selects the Pages subpath. The GitLab job sets it from the project name.
+- The server build can enable authentication and feedback. These controls are hidden in the static export.
 
-3. Clone the source repository!
-   [GitHub For Beginners: Don't Get Scared, Get Started](https://readwrite.com/2013/09/30/understanding-github-a-journey-for-beginners-part-1/)
+### Artwork and local preview
 
-4. Once you have the source repository cloned on your PC, you're all set! You can now make changes to the source files, add new source files, and *push* the changes back to Github for everyone else to see.
+Run `npm ci` and `npm run dev` for a local preview. The dev and build commands generate WebP renditions in `public/artwork/`. GitLab Pages includes the generated images in the static export.
 
-### Deployment
-
-The site is configured to work on both Vercel (live site with comments) and GitHub Pages (static site).
-
-#### Environment Variables
-
-- `NEXT_PUBLIC_IS_STATIC`: Set to `true` for a static export (e.g., GitHub Pages). This disables API routes, authentication, and commenting features.
-- `NEXT_PUBLIC_BASE_PATH`: Set this if the site is hosted on a subpath (automatically handled by the GitHub Actions workflow).
-
-#### Dual-Mode Logic
-
-The application uses `NEXT_PUBLIC_IS_STATIC` to conditionally render features. Features like the feedback/commenting system are only active when this flag is `false` (default).
-
-#### GitHub Pages (Static Export)
-
-The site is automatically deployed to GitHub Pages via GitHub Actions.
-- Build output is in the `out/` directory.
-- API routes are excluded from the static build.
-- Metadata routes (`robots.txt`, `sitemap.xml`) are forced to static.
+Bundled galleries use generated WebP renditions. The story browser uses Relay width variants and falls back to the source image if the resize endpoint is unavailable. The galleries fetch a larger rendition when opened and link to the original separately. Keep one path for each bundled source and add new art to the relevant gallery.
 
 ### Folders
 

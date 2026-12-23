@@ -3,7 +3,8 @@
 import React, { memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import Link from 'next/link';
+import { getStoryBaseUrlList } from '@/lib/urlListEnv';
+import { ResponsiveArtwork } from './ResponsiveArtwork';
 import { MarkdownLink } from './MarkdownLink';
 
 interface RemoteMarkdownProps {
@@ -24,7 +25,30 @@ export const RemoteMarkdown = memo(function RemoteMarkdown({ content, basePath }
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
-                    a: MarkdownLink
+                    a: MarkdownLink,
+                    img: ({ src, alt }) => {
+                        if (!src) return null;
+                        try {
+                            const url = basePath ? new URL(src, basePath) : new URL(src);
+                            const storyPath = getStoryBaseUrlList()
+                                .map(origin => `${origin}/`)
+                                .find(base => url.href.startsWith(base));
+                            if (storyPath && /^https?:$/.test(url.protocol)) {
+                                return (
+                                    <ResponsiveArtwork
+                                        src={url.href}
+                                        storyPath={decodeURIComponent(url.href.slice(storyPath.length).split(/[?#]/)[0])}
+                                        alt={alt ?? ''}
+                                        sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1279px) 65vw, 896px"
+                                    />
+                                );
+                            }
+                            src = url.href;
+                        } catch {
+                            // The browser can still resolve valid page-relative artwork.
+                        }
+                        return <ResponsiveArtwork src={src} alt={alt ?? ''} sizes="100vw" />;
+                    }
                 }}
             >
                 {content}

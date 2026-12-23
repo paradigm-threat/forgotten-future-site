@@ -247,3 +247,46 @@ body {
 .animate-ken-burns-zoom-out { animation: ken-burns-zoom-out var(--slideshow-duration, 8s) linear infinite; }
 .animate-ken-burns-pan-right { animation: ken-burns-pan-right var(--slideshow-duration, 8s) linear infinite; }
 .animate-ken-burns-pan-left { animation: ken-burns-pan-left var(--slideshow-duration, 8s) linear infinite; }
+
+:is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+#main-content {
+    scroll-margin-top: 6rem;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 1100;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: Canvas;
+    color: CanvasText;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* The outgoing hero stays opaque underneath the incoming image. */
+.hero-slide-in {
+    animation: hero-slide-in 1s ease-in-out both;
+}
+
+@keyframes hero-slide-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

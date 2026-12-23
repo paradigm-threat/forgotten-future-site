@@ -28,6 +28,9 @@ export default function ThemeSwitch() {
             {options.map(({ id, Icon, title }) => (
                 <button
                     key={id}
+                    type="button"
+                    aria-label={title}
+                    aria-pressed={theme === id}
                     onClick={() => setTheme(id)}
                     className={`p-2 rounded-full transition-all duration-300 flex items-center justify-center ${theme === id
                         ? 'btn-toggle-active scale-110 shadow-lg'
@@ -35,7 +38,7 @@ export default function ThemeSwitch() {
                         }`}
                     title={title}
                 >
-                    <Icon size={16} strokeWidth={theme === id ? 3 : 2} />
+                    <Icon aria-hidden="true" size={16} strokeWidth={theme === id ? 3 : 2} />
                 </button>
             ))}
         </div>

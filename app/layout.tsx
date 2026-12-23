@@ -70,12 +70,13 @@ export default function RootLayout({
         <html lang="en" className={`${inter.className} scroll-smooth`} data-scroll-behavior="smooth" suppressHydrationWarning>
             <body className="bg-background text-foreground transition-colors duration-300">
                 <Providers>
+                    <a href="#main-content" className="skip-link">Skip to main content</a>
                     <header className="fixed top-0 w-full z-[1000] no-print">
                         <div className="absolute inset-0 bg-background/95 backdrop-blur-md border-b border-foreground/10 -z-10" />
                         <Navigation />
                     </header>
 
-                    <main className="pt-24 min-h-screen">
+                    <main id="main-content" tabIndex={-1} className="pt-24 min-h-screen">
                         {children}
                     </main>
 
