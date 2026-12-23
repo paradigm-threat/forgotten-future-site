@@ -33,7 +33,7 @@ function TeaserPlayer() {
             playsInline
             preload="none"
             crossOrigin="anonymous"
-            poster={portrait ? `${teaserRelease.archive}/mobile/cover.jpg?release=${teaserRelease.portrait.revision}` : prefixPath('/media/teaser/ff-title.png')}
+            poster={portrait ? `${teaserRelease.archive}/${teaserRelease.portrait.posterFile}?release=${teaserRelease.portrait.revision}` : prefixPath('/media/teaser/ff-title.png')}
             src={prefixPath(video.playbackPath)}
             aria-labelledby="teaser-title"
             aria-describedby="teaser-description"

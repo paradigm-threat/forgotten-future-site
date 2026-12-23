@@ -4,9 +4,10 @@
   "playbackPath": "/media/teaser/releases/stars-die-v3.mp4",
   "sha256": "c0b8990c86e2b452f87ca7d79f1fb12751096d62f1d25983b895f2639d33c1a1",
   "portrait": {
-    "file": "mobile/teaser-portrait.mp4",
-    "playbackPath": "/media/teaser/releases/stars-die-v3-portrait.mp4",
-    "sha256": "0b91784ffc1204c17373ebf3ade48982a0cfd63d7d3b9bf9212091eb688c9be9",
-    "revision": "aac0dfcc88cf502642ceca88be1b7aaec063e551"
+    "file": "mobile-v2/teaser-portrait.mp4",
+    "playbackPath": "/media/teaser/releases/stars-die-v3-portrait-fullscreen.mp4",
+    "sha256": "945fd459600409fb37b0069676acb3e721845e2e93d92668fb7f667dd99d1609",
+    "revision": "fede4efc42b110308d22042c595ccb65e0dac0a8",
+    "posterFile": "mobile-v2/cover.jpg"
   }
 }

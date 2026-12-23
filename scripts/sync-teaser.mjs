@@ -31,7 +31,7 @@ async function syncAsset(asset) {
             // Pages edges can briefly disagree after publication. Every URL must
             // still return the exact bytes pinned in the release manifest.
             let downloadError;
-            for (const url of [mediaUrl, revisionUrl, `${revisionUrl}&retry=1`]) {
+            for (const url of [mediaUrl, revisionUrl, `${revisionUrl}&retry=${Date.now()}`]) {
                 try {
                     const response = await fetch(url, { signal: AbortSignal.timeout(45_000) });
                     if (!response.ok || !response.body) {
