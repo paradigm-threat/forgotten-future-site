@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import Image from 'next/image';
+import { ResponsiveArtwork } from '../components/ResponsiveArtwork';
 import { MessageSquare, CheckCircle2 } from 'lucide-react';
 import { CommentAnchor } from '../components/Feedback/CommentAnchor';
 import { CommentPopup } from '../components/Feedback/CommentPopup';
@@ -21,31 +21,45 @@ export default function MediaPage() {
     const images = [
         { src: prefixPath('/media/teaser/hero_redacted_prophecy.png'), title: 'Redacted Prophecy', meta: 'Initial Contact Record' },
         { src: prefixPath('/media/teaser/hero_synodic_walkers.png'), title: 'First Wave', meta: 'The Fallacy Broadcast' },
-        { src: prefixPath('/media/teaser/hero_disintegrating_moon.png'), title: 'The Great Fry', meta: 'Day 0 Post-Reset' },
+        { src: prefixPath('/media/settings/after-time/moon/lunar-approach-near-side.png'), title: 'The first lunar approach', meta: 'The low Moon shares Earth’s air. Its near-side ring faces Earth’s core.' },
+        { src: prefixPath('/media/teaser/hero_disintegrating_moon.png'), title: 'The Hollow Moon fractures', meta: 'The lunar slab breaks loose with Cradle Prime still rooted above the scarred Earth' },
+        { src: prefixPath('/media/settings/after-time/moon/great-fry-northern-africa.png'), title: 'Northern Africa during the Great Fry', meta: 'Tectonic damage spreads from the Atlantic to Egypt and into neighboring continents' },
         { src: prefixPath('/media/teaser/hero_windows_sigh.png'), title: 'Windows Sigh', meta: 'Structural Meltdown' },
-        { src: prefixPath('/media/teaser/hero_great_fry.png'), title: 'Self-replicating machine', meta: 'Synodic Shard Accumulation' },
+        { src: prefixPath('/media/teaser/hero_great_fry.png'), title: 'Self-replicating machine', meta: 'Synodic shards gather beneath the bright, intact Moon during the Great Fry' },
         { src: prefixPath('/media/teaser/hero_lightning_scars.png'), title: 'Lightning Scars', meta: 'Electrical Resonance' },
         { src: prefixPath('/media/teaser/hero_melting_building.png'), title: 'Resonance Meltdown', meta: 'Resonance Meltdown' },
         { src: prefixPath('/media/teaser/hero_pillar_of_fire.png'), title: 'Cradle Zero', meta: 'Decade of Revelation' },
         { src: prefixPath('/media/teaser/hero_incubating_cube.png'), title: 'Reincarnation', meta: 'Vessel Synthesis' },
-        { src: prefixPath('/media/teaser/hero_witch_humanoids.png'), title: 'The Vanguard', meta: 'Metal Vessel Activation' },
+        { src: prefixPath('/media/characters/vector/vector-wide.png'), title: 'Vector’s squad', meta: 'One soul across several Core-built bodies' },
         { src: prefixPath('/media/teaser/hero_lem_moon.png'), title: 'Isolation', meta: 'Lunar Surface Fragment' },
         { src: prefixPath('/media/teaser/hero_front_bg.png'), title: 'The Desert Base', meta: 'Post-Fry Adaptation' },
-        { src: prefixPath('/media/teaser/hero_2_mechanical_white_forest_2.png'), title: 'Mechanical Forest', meta: 'Synodic Flora Evolution' },
-        { src: prefixPath('/media/teaser/hero_3_desert_base_3.png'), title: 'The Core Technocracy', meta: 'Cradle Zero Outpost' },
+        { src: prefixPath('/media/teaser/hero_2_mechanical_white_forest_2.png'), title: 'White Forest Outreach', meta: 'A seed-grown water wagon in a city after the services fail' },
+        { src: prefixPath('/media/teaser/hero_3_desert_base_3.png'), title: 'Core Floating Installation', meta: 'Early Archipelago concept' },
         { src: prefixPath('/media/teaser/ff-title.png'), title: 'Logo Concept', meta: 'Official Wuxing Alignment' },
     ];
+
+    const teaserImageIndex = images.length - 1;
+    const lateScenes = [
+        { src: prefixPath('/media/settings/after-time/northern_villages/maya-ait-aman.png'), title: 'Maya appears at Ait-Aman', meta: 'Chapter 51 · Specter · Ark Prime is still aloft' },
+        { src: prefixPath('/media/settings/after-time/archipelago/ark-prime-fall.png'), title: 'Ark Prime loses lift', meta: 'Chapter 52 · Breach · Ku’s view from the ground' },
+    ];
+    const gallery = [...images, ...lateScenes];
+    const publicCount = images.length;
+    const lateCount = lateScenes.length;
 
     const openImage = (index: number) => setSelectedImageIndex(index);
     const closeImage = useCallback(() => setSelectedImageIndex(null), []);
 
-    const handleNext = useCallback(() => {
-        setSelectedImageIndex((prev) => (prev !== null ? (prev + 1) % images.length : null));
-    }, [images.length]);
+    const stepImage = useCallback((direction: number) => {
+        setSelectedImageIndex(current => {
+            if (current === null) return null;
+            const offset = current >= publicCount ? publicCount : 0;
+            const count = offset ? lateCount : publicCount;
+            return offset + (current - offset + direction + count) % count;
+        });
+    }, [lateCount, publicCount]);
 
-    const handlePrev = useCallback(() => {
-        setSelectedImageIndex((prev) => (prev !== null ? (prev - 1 + images.length) % images.length : null));
-    }, [images.length]);
+    const selectedImage = selectedImageIndex === null ? null : gallery[selectedImageIndex];
 
     return (
         <div className="container mx-auto px-6 lg:px-16 py-12">
@@ -104,23 +118,25 @@ export default function MediaPage() {
                                 />
                             </div>
                         </div>
-                        <div
-                            className="relative aspect-video bg-black rounded-lg overflow-hidden border border-white/10 group cursor-pointer"
-                            onClick={() => openImage(images.length - 1)}
+                        <button
+                            type="button"
+                            aria-label="Open visual preview"
+                            aria-haspopup="dialog"
+                            className="group relative aspect-video overflow-hidden rounded-lg border border-white/10 bg-black"
+                            onClick={() => openImage(teaserImageIndex)}
                         >
-                            <Image
+                            <ResponsiveArtwork
                                 src={prefixPath('/media/teaser/ff-title.png')}
                                 alt="Forgotten Future Logo"
-                                fill
-                                className="object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700"
+                                className="absolute inset-0 h-full w-full object-cover"
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
                             />
-                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
                                 <span className="bg-cyan-500/20 text-cyan-400 text-[10px] uppercase tracking-[0.4em] px-4 py-2 border border-cyan-500/30 backdrop-blur-sm group-hover:bg-cyan-500/40 transition-colors">
                                     Visual Preview
                                 </span>
-                            </div>
-                        </div>
+                            </span>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -142,17 +158,25 @@ export default function MediaPage() {
                                 isActive={isFeedbackMode}
                                 onOpenComment={(path, anchorId) => setActiveComment({ path, anchorId })}
                             >
-                                <div className="glass-panel group cursor-pointer overflow-hidden" onClick={() => !isFeedbackMode && openImage(i)}>
-                                    <div className="relative aspect-video bg-background/40 mb-4 overflow-hidden rounded">
-                                        <Image
+                                <div className="glass-panel overflow-hidden">
+                                    <button
+                                        type="button"
+                                        className="block w-full text-left disabled:cursor-default"
+                                        aria-haspopup="dialog"
+                                        aria-label={`View ${item.title}`}
+                                        disabled={isFeedbackMode}
+                                        onClick={() => openImage(i)}
+                                    >
+                                    <span className="relative mb-4 block aspect-video overflow-hidden rounded bg-background/40">
+                                        <ResponsiveArtwork
                                             src={item.src}
                                             alt={item.title}
-                                            fill
-                                            className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500"
+                                            className="absolute inset-0 h-full w-full object-cover"
                                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                                         />
-                                    </div>
-                                    <h3 className="text-sm uppercase tracking-widest mb-1 text-cyan-400 group-hover:text-glow transition-all">{item.title}</h3>
+                                    </span>
+                                    </button>
+                                    <h3 className="mb-1 text-sm font-semibold uppercase tracking-widest text-foreground">{item.title}</h3>
                                     <p className="text-[10px] text-muted uppercase tracking-widest">{item.meta}</p>
                                 </div>
                             </CommentAnchor>
@@ -161,18 +185,45 @@ export default function MediaPage() {
                 </div>
             </section>
 
-            {/* Full Page Image Viewer */}
-            {selectedImageIndex !== null && (
+            <details className="glass-panel mb-16 p-6">
+                <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold">Late-chapter artwork (spoilers)</summary>
+                <div className="mt-4 grid gap-6 sm:grid-cols-2">
+                    {lateScenes.map((item, index) => (
+                        <figure key={item.src} className="min-w-0">
+                            <button
+                                type="button"
+                                aria-haspopup="dialog"
+                                aria-label={`View ${item.title}`}
+                                className="relative block aspect-video w-full overflow-hidden rounded bg-background"
+                                onClick={() => openImage(publicCount + index)}
+                            >
+                                <ResponsiveArtwork
+                                    src={item.src}
+                                    alt=""
+                                    sizes="(max-width: 639px) 90vw, 44vw"
+                                    className="absolute inset-0 h-full w-full object-cover"
+                                />
+                            </button>
+                            <figcaption className="mt-2 text-sm">
+                                <strong className="block">{item.title}</strong>
+                                <span className="text-secondary">{item.meta}</span>
+                            </figcaption>
+                        </figure>
+                    ))}
+                </div>
+            </details>
+
+            {selectedImage && (
                 <ImageModal
                     image={{
-                        src: images[selectedImageIndex].src,
-                        alt: images[selectedImageIndex].title,
-                        title: images[selectedImageIndex].title,
-                        meta: images[selectedImageIndex].meta
+                        src: selectedImage.src,
+                        alt: selectedImage.title,
+                        title: selectedImage.title,
+                        meta: selectedImage.meta
                     }}
                     onClose={closeImage}
-                    onNext={handleNext}
-                    onPrev={handlePrev}
+                    onNext={() => stepImage(1)}
+                    onPrev={() => stepImage(-1)}
                 />
             )}
 

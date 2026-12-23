@@ -80,10 +80,7 @@ export async function aggregateClientPiperVoices(
   timeoutMs = 15_000,
 ): Promise<PiperVoicesPayload> {
   const bases = getClientPiperApiBaseUrls()
-  const headers: Record<string, string> = {
-    'Cache-Control': 'no-cache',
-    ...piperAuthHeaders(),
-  }
+  const headers = piperAuthHeaders()
   const byId = new Map<string, unknown>()
   let defaultVoiceId: string | null = null
 

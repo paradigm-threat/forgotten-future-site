@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
+import { useEffect, useId, useRef } from 'react';
+import { ResponsiveArtwork } from './ResponsiveArtwork';
 
 export interface ModalImage {
     src: string;
@@ -17,81 +17,74 @@ interface ImageModalProps {
     onPrev: () => void;
 }
 
-export function ImageModal({ image, onClose, onNext, onPrev }: ImageModalProps) {
-    React.useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                onNext();
-            }
-            if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                onPrev();
-            }
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                onClose();
-            }
-        };
+const controlClass = 'min-h-11 rounded border border-foreground/40 bg-background px-3 py-2 text-foreground hover:border-accent';
 
-        // Lock scroll
+export function ImageModal({ image, onClose, onNext, onPrev }: ImageModalProps) {
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
+    const titleId = useId();
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const opener = document.activeElement;
+        const overflow = document.body.style.overflow;
+        dialog.showModal();
+        closeRef.current?.focus();
         document.body.style.overflow = 'hidden';
-        window.addEventListener('keydown', handleKeyDown);
 
         return () => {
-            document.body.style.overflow = 'unset';
-            window.removeEventListener('keydown', handleKeyDown);
+            dialog.close();
+            document.body.style.overflow = overflow;
+            if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
         };
-    }, [onNext, onPrev, onClose]);
+    }, []);
 
     return (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background/95 backdrop-blur-md" onClick={onClose}>
-            <div className="relative w-full h-full flex items-center justify-center p-4 md:p-12" onClick={(e) => e.stopPropagation()}>
-                {/* Close button */}
-                <button
-                    onClick={onClose}
-                    className="absolute top-6 right-6 text-secondary hover:text-white transition-all text-3xl z-[10000] p-4 hover:rotate-90"
-                    aria-label="Close"
-                >
-                    ✕
-                </button>
-
-                {/* Left navigation */}
-                <button
-                    onClick={(e) => { e.stopPropagation(); onPrev(); }}
-                    className="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 text-secondary hover:text-cyan-400 transition-all text-5xl md:text-6xl z-[10000] hover:scale-125 px-4"
-                    aria-label="Previous"
-                >
-                    ‹
-                </button>
-
-                {/* Image */}
-                <div className="relative w-full h-[80vh] md:h-[85vh] transition-all duration-300">
-                    <Image
+        <dialog
+            ref={dialogRef}
+            aria-labelledby={titleId}
+            className="m-auto h-dvh max-h-dvh w-screen max-w-none border-0 bg-background p-0 text-foreground"
+            onCancel={event => {
+                event.preventDefault();
+                onClose();
+            }}
+            onKeyDown={event => {
+                if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    if (event.key === 'ArrowLeft') onPrev();
+                    else onNext();
+                }
+            }}
+        >
+            <div className="flex h-full flex-col gap-2 p-3 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 id={titleId} aria-live="polite" aria-atomic="true" className="font-semibold">
+                        {image.title || image.alt}
+                    </h2>
+                    <button ref={closeRef} type="button" className={controlClass} onClick={onClose}>Close</button>
+                </div>
+                <div className="relative min-h-0 flex-1">
+                    <ResponsiveArtwork
+                        key={image.src}
                         src={image.src}
                         alt={image.alt}
-                        fill
-                        className="object-contain shadow-2xl shadow-accent/20"
-                        sizes="(max-width: 1200px) 100vw, 1200px"
-                        priority
+                        className="absolute inset-0 h-full w-full object-contain"
+                        sizes="calc(100vw - 24px)"
+                        wide
+                        eager
                     />
                 </div>
-
-                {/* Right navigation */}
-                <button
-                    onClick={(e) => { e.stopPropagation(); onNext(); }}
-                    className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 text-secondary hover:text-cyan-400 transition-all text-5xl md:text-6xl z-[10000] hover:scale-125 px-4"
-                    aria-label="Next"
-                >
-                    ›
-                </button>
-
-                {/* Info at bottom */}
-                <div className="absolute bottom-4 md:bottom-10 left-1/2 -translate-x-1/2 text-center pointer-events-none w-full px-4">
-                    <h3 className="text-white text-xl md:text-2xl font-bold uppercase tracking-[0.2em] mb-1">{image.title || image.alt}</h3>
-                    {image.meta && <p className="text-cyan-400 text-[10px] md:text-xs uppercase tracking-[0.4em] font-medium">{image.meta}</p>}
+                {image.meta && image.meta !== image.title && <p className="text-center text-sm">{image.meta}</p>}
+                <div className="flex flex-wrap justify-center gap-2">
+                    <button type="button" className={controlClass} onClick={onPrev}>Previous</button>
+                    <button type="button" className={controlClass} onClick={onNext}>Next</button>
+                    <a href={image.src} target="_blank" rel="noopener noreferrer" className={controlClass}>
+                        Open original (new tab)
+                    </a>
                 </div>
             </div>
-        </div>
+        </dialog>
     );
 }

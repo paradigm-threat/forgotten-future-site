@@ -73,10 +73,6 @@ export default function ProjectBrowser() {
         return getAllImages(currentLevel || index, browsePath, config.recursive);
     }, [index, currentLevel, browsePath, config.recursive]);
 
-    if (loading && !index) {
-        return <div className="container mx-auto p-12 text-center text-slate-500 animate-pulse">Initializing Neural Link...</div>;
-    }
-
     return (
         <div className="flex flex-col md:flex-row min-h-screen bg-slate-50/50 dark:bg-black/20">
             <Sidebar
@@ -87,7 +83,7 @@ export default function ProjectBrowser() {
                 currentLevel={currentLevel}
             />
 
-            <main className="flex-1 p-6 md:p-12 overflow-x-hidden">
+            <div className="flex-1 p-6 md:p-12 overflow-x-hidden">
                 <div className="flex items-start justify-between gap-4 mb-8">
                     <div className="min-w-0 flex-1">
                         <Breadcrumbs slug={slug} />
@@ -96,6 +92,7 @@ export default function ProjectBrowser() {
                         <SlideshowControls
                             config={config}
                             onChangeConfig={updateConfig}
+                            disabled={slideshowImages.length === 0}
                             onStart={() => setIsSlideshowActive(true)}
                         />
                     </div>
@@ -134,7 +131,7 @@ export default function ProjectBrowser() {
                         browsePath={browsePath}
                     />
                 )}
-            </main>
+            </div>
 
             {isSlideshowActive && (
                 <SlideshowPlayer

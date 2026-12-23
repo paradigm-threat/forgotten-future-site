@@ -123,10 +123,12 @@ export function comingSoonMessage(version: ManuscriptVersion): string | null {
     return COMING_SOON_EDITIONS[version] ?? null;
 }
 
-export async function fetchManuscript(version: ManuscriptVersion = 'youngadult'): Promise<{ parts: Part[], chapters: Chapter[], draftVersion?: string, updatedDate?: string }> {
+export async function fetchManuscript(version: ManuscriptVersion = 'youngadult', firstSource: 'local' | 'remote' = 'remote'): Promise<{ parts: Part[], chapters: Chapter[], draftVersion?: string, updatedDate?: string }> {
     try {
         const remoteUrls = getStoryBaseUrlList().map((base) => `${base}/${MANUSCRIPT_FILES[version]}`);
-        const fetched = await fetchFirstOk([...remoteUrls, ...localManuscriptUrls(version)], FETCH_TIMEOUT_MS);
+        const localUrls = localManuscriptUrls(version);
+        const urls = firstSource === 'local' ? [...localUrls, ...remoteUrls] : [...remoteUrls, ...localUrls];
+        const fetched = await fetchFirstOk(urls, FETCH_TIMEOUT_MS);
         if (!fetched) {
             throw new Error('Failed to load manuscript from all mirrors');
         }

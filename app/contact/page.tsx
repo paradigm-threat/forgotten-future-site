@@ -20,15 +20,15 @@ export default function ContactPage() {
             <div className="glass-panel text-left py-8 md:py-12 px-6 md:px-12">
                 <div className="space-y-8">
                     <div>
-                        <h3 className="text-xs uppercase tracking-[0.3em] text-cyan-500 mb-2">Primary Frequency</h3>
+                        <h2 className="text-xs uppercase tracking-[0.3em] text-cyan-500 mb-2">Primary Frequency</h2>
                         <a href="mailto:ari@asu.edu" className="text-xl md:text-2xl font-bold tracking-tight hover:text-cyan-400 transition-colors break-words">ari@asu.edu</a>
                     </div>
                     <div>
-                        <h3 className="text-xs uppercase tracking-[0.3em] text-cyan-500 mb-2">Digital Archive</h3>
+                        <h2 className="text-xs uppercase tracking-[0.3em] text-cyan-500 mb-2">Digital Archive</h2>
                         <a href="https://github.com/clevertree" className="text-xl md:text-2xl font-bold tracking-tight hover:text-cyan-400 transition-colors break-words">github.com/clevertree</a>
                     </div>
                     <div>
-                        <h3 className="text-xs uppercase tracking-[0.3em] text-cyan-500 mb-2">Operational Status</h3>
+                        <h2 className="text-xs uppercase tracking-[0.3em] text-cyan-500 mb-2">Operational Status</h2>
                         <p className="text-secondary text-sm">Active Monitoring. Lore Hardening in progress.</p>
                     </div>
                 </div>

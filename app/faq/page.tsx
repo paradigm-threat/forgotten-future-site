@@ -144,8 +144,8 @@ export default function FAQPage() {
             </section>
 
             <section id="story" className="mb-20 scroll-mt-32">
-                <div className="flex items-center gap-4 mb-8">
-                    <h2 className="text-2xl text-red-600 dark:text-red-500 border-b border-red-500/30 pb-2 uppercase tracking-widest">STORYLINE DECLASSIFIED</h2>
+                <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <h2 className="min-w-0 break-words text-xl sm:text-2xl text-red-600 dark:text-red-500 border-b border-red-500/30 pb-2 uppercase tracking-widest">STORYLINE DECLASSIFIED</h2>
                     <span className="bg-red-600/10 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-[10px] px-2 py-1 rounded border border-red-500/50 uppercase tracking-widest font-bold">
                         Spoiler Warning
                     </span>

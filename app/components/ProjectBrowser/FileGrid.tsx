@@ -4,7 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import { Folder, File } from 'lucide-react';
 import { getStoryAssetUrl } from '@/lib/storyBrowser';
-import { isDir, isImage, isVideo, getImageUrl, getBrowserLink } from '@/lib/browserUtils';
+import { ResponsiveArtwork } from '@/app/components/ResponsiveArtwork';
+import { isDir, isImage, isVideo, getBrowserLink } from '@/lib/browserUtils';
 
 interface FileGridProps {
     currentLevel: any;
@@ -89,11 +90,12 @@ export const FileGrid: React.FC<FileGridProps> = ({ currentLevel, browsePath }) 
                                         style={{ backgroundImage: `url(${lqip})`, backgroundSize: 'cover' }}
                                     />
                                 )}
-                                <img
-                                    src={getImageUrl(getStoryAssetUrl(path), 400)}
-                                    alt={name}
+                                <ResponsiveArtwork
+                                    src={getStoryAssetUrl(path)}
+                                    storyPath={path}
+                                    sizes="(max-width: 639px) calc(100vw - 80px), (max-width: 1023px) 42vw, 320px"
+                                    alt=""
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 relative z-10"
-                                    loading="lazy"
                                 />
                             </div>
                         )}

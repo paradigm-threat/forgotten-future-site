@@ -3,8 +3,8 @@
 import React from 'react';
 import { RemoteMarkdown } from '@/app/components/RemoteMarkdown';
 import { NavControls } from './NavControls';
-import { getStoryAssetBase, getStoryGitHubUrl } from '@/lib/storyBrowser';
-import { getImageUrl } from '@/lib/browserUtils';
+import { getStoryAssetBase, getStorySourceWebUrl } from '@/lib/storyBrowser';
+import { ResponsiveArtwork } from '@/app/components/ResponsiveArtwork';
 
 interface ContentViewerProps {
     content: string | null;
@@ -35,7 +35,7 @@ export const ContentViewer: React.FC<ContentViewerProps> = ({
     currentIdx,
     total
 }) => {
-    const gitHubLink = getStoryGitHubUrl(currentPath);
+    const sourceLink = getStorySourceWebUrl(currentPath);
 
     const renderHeader = () => isViewingFile && (
         <NavControls
@@ -52,7 +52,7 @@ export const ContentViewer: React.FC<ContentViewerProps> = ({
         <div className="pt-8 border-t border-slate-200 dark:border-white/5 flex justify-between items-center">
             <span className="text-xs text-slate-500 font-mono tracking-tighter">{currentPath}</span>
             <a
-                href={gitHubLink}
+                href={sourceLink}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs text-cyan-500 hover:underline"
@@ -86,15 +86,19 @@ export const ContentViewer: React.FC<ContentViewerProps> = ({
                             style={{ backgroundImage: `url(${metadata._lqip})`, backgroundSize: 'cover' }}
                         />
                     )}
-                    <img
-                        src={getImageUrl(imageLoaded, 1200)}
-                        alt={currentPath}
+                    <ResponsiveArtwork
+                        src={imageLoaded}
+                        storyPath={currentPath}
+                        sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1279px) 65vw, 896px"
+                        alt={metadata?._title ?? currentPath}
+                        wide
+                        eager
                         className="rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 w-full relative z-10"
                     />
                     <div className="mt-4 flex justify-between items-center px-2">
                         <span className="text-xs text-slate-500 font-mono tracking-tighter">{currentPath}</span>
                         <a
-                            href={gitHubLink}
+                            href={sourceLink}
                             target="_blank"
                             rel="noreferrer"
                             className="text-xs text-cyan-500 hover:underline"
@@ -115,12 +119,13 @@ export const ContentViewer: React.FC<ContentViewerProps> = ({
                     <video
                         src={videoLoaded}
                         controls
+                        preload="metadata"
                         className="rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 w-full"
                     />
                     <div className="mt-4 flex justify-between items-center px-2">
                         <span className="text-xs text-slate-500 font-mono tracking-tighter">{currentPath}</span>
                         <a
-                            href={gitHubLink}
+                            href={sourceLink}
                             target="_blank"
                             rel="noreferrer"
                             className="text-xs text-cyan-500 hover:underline"

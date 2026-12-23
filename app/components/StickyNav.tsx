@@ -40,9 +40,10 @@ export const StickyNav: React.FC<StickyNavProps> = ({
             {/* Mobile Dropdown */}
             <div className="md:hidden px-4 relative">
                 <select
+                    aria-label={mobileLabel}
                     onChange={(e) => handleClick(e.target.value)}
                     value={activeId || ""}
-                    className="w-full bg-background/50 border border-cyan-500/30 text-cyan-500 text-[10px] font-bold uppercase tracking-widest px-4 py-3 rounded outline-none focus:border-cyan-500 transition-colors appearance-none cursor-pointer"
+                    className="w-full bg-background/50 border border-cyan-500/30 text-accent text-[10px] font-bold uppercase tracking-widest px-4 py-3 rounded focus:border-cyan-500 transition-colors appearance-none cursor-pointer"
                 >
                     <option value="" disabled>{mobileLabel}</option>
                     {sections.map((section) => (

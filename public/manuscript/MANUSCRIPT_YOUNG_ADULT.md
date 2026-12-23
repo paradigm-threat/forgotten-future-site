@@ -108,57 +108,43 @@ I listened to fragments of conversations about the actual conditions on the Moon
 
 ## Chapter 6: Zenith
 
-### Synopsis
-As the Moon swells to fill the entire sky, the atmospheric rim of an oxygenated atmosphere and ancient structures on its surface reveal its true, undeniable nature. This overwhelming reveal triggers a faith crisis, but Iris Novak reinforces the Core's justification: the Moon’s nature was a necessary military secret, only declassified now for those charged with its reclamation. While most accept this as the heavy burden of truth, a veteran crewman's spirit breaks under the weight of the previous secrecy, which he blames for Earth’s blindness to the invasion. Lynn intervenes with absolute authority, declaring the crewman's collapse a risk to the mission and ordering his removal. With discipline restored through the excise of unstable factors, the crew returns to their consoles in a heavy, focused silence as the ship reaches Zenith alignment, with Lem witnessing the event as the first true test of their resolve against the demoralizing revelations of the void.
+## Synopsis
+As the mission reaches its peak alignment at Zenith, the true nature of the Moon is revealed: its small body hugs the edge of Earth’s atmosphere, under and within the inner reaches of the Van Allen belts. The same air covers both worlds. Synodic channels have grown into the lunar surface. The channels trace a vast ring low on the face turned toward Earth. The far-side approach reveals a second ring. Cradle Prime lies hidden beneath the shell. This "demoralizing revelation"—a classified military secret used for centuries to maintain social order—triggers a profound crisis of faith among the crew. While Iris Novak defends the Core’s decision to hide the truth as a strategic necessity, a veteran crewman breaks down, blaming the secrecy for Earth’s lack of preparation against the Monoliths. Lynn intervenes with clinical authority, declaring the man's psychological collapse a risk to mission integrity and ordering his removal. Novak executes the ejection of the man in an escape pod, restoring a grim, heavy discipline to the bridge.
 
-### Draft
-The Moon grew large in the window. It did not seem to be getting closer in a normal way; it did not move or change its spot in the sky. It simply grew larger and larger with a proximity shock that made it dominate the entire sky. A snippet of Core propaganda played on the internal comms, a soft, reassuring voice: *The Moon is no longer a distance. It is a destination. Trust the transition.*
+## Draft
+The Moon’s angular diameter is increasing at a rate that contradicts previous navigational data. It doesn't move across the viewports; it simply expands, filling the primary bridge array until the stars are completely obscured. This is the proximity shock. The lunar surface isn't a distant gray disc anymore; it's a world.
 
-An atmospheric rim appeared along its curve—a shimmering halo that indicated a breathable environment. Usually space is empty, but this did not look empty. There were ancient structures on the surface and undeniable signs of life that we could see with our own eyes. I could feel the sensory impact of the bridge—the constant hum of the life support, the smell of recycled air, and the harsh, blue light from the panoramic viewports.
+The same blue haze lies over Earth below us and the little Moon ahead. The bridge confirms oxygen at the surface. Our charts keep the Moon far beyond the radiation belts. The bridge plot puts it under their inner reaches. The military kept that plot classified for centuries. Pale channels cover the surface. They branch through the craters like veins. Near the bottom of the disc they meet a ring nearly half as wide as the Moon. Sections of it stand above the dust. The rest disappear under it. As we come around the limb, more channels gather in a second circuit on the far side, with ribs that vanish into the crust. The Core calls this the "demoralizing revelation."
 
-The ancient structures were geometric masterpieces of white stone and dark metal, spanning the craters like frozen webs. They looked monolithically old, yet perfectly preserved by the lunar void.
+I missed the initial briefing on this psyop, so the realization hits me directly. The Moon isn't 238,000 miles away. It's much smaller and significantly closer, sharing our own air.
 
-This revelation was the demoralizing revelation they had warned us about. What we had been taught about science and history back on Earth was a necessary fiction, a containment field for a world that wasn't ready to face the Moon. Reaching the peak alignment altitude shifted the mood from awe to a heavy, suffocating dread. The sky was now entirely Moon.
+The bridge personnel are showing high stress indicators. A veteran navigator at the secondary station has stopped entering coordinates. His hands are shaking. He is talking about betrayal. He says the world spent centuries thinking the Moon was a dead rock just so the leaders could keep their secrets. He blames this secrecy for our failure to stop the invasion.
 
-On the bridge, the people were losing their focus. An older crewman who had worked on ships for a long time sat at the navigation station, his splayed hands trembling as he stared at the lunar surface. He missed a navigation adjustment, causing a stabilizer to fail. He spoke with a quiet hesitation, repeating the coordinate data instead of entering it. The other men watched him, their faces tight with a nervousness they were trying to hide.
+We reach Zenith alignment. The atmosphere on the bridge shifts from shock to a heavy, suffocating weight. Iris Novak tries to bridge the gap. She tells the navigator that the secret was kept to prevent global panic and maintain social stability. She says the truth was only declassified now because we are the ones who have to take it back.
 
-Iris Novak stepped forward, her own posture rigid and unwavering. She spoke to him, her voice a calm anchor in the rising panic. "The briefing covered the potential for cognitive dissonance," she said, leaning toward the man. "The Moon's distance, the atmosphere—it was the highest level of classification. It was a secret held to protect the social order of Earth until we were forced to act. This is the burden of leadership we were selected to carry. The Core has finally trusted us with the reality of the situation."
+The navigator doesn't accept this. He says the classification is the reason the Monoliths were able to land without being detected sooner. Novak hesitates.
 
-The soldier looked at her. "The Core hid the heavens from us," he said, his voice cracking with a grief that felt like treason. "If we had known what was right in front of our eyes, we would not have been blind when the monoliths came. This isn't a secret. it's a failure."
+Lynn enters the bridge. She doesn't hesitate. She analyzes the navigator and identifies a terminal failure in operational focus. She cites Article 92—Dereliction of Duty—and declares him a mission risk. She orders his immediate removal.
 
-Iris stopped. She looked around the bridge, realizing the man's despair was a contagion. For a second, her authority faltered, not because the story was wrong, but because the cost of the story was so high. A religious reflection from a local perspective echoed in my mind—something I’d heard an old woman in the orphanage say: *The stars are the only truth that doesn't change.* It felt like the soldier was realizing the stars had changed.
+Novak escorts the man toward the aft corridor. A few minutes later, I see the escape pod launch on the viewport. It’s a small, flickering light falling back toward the Earth.
 
-Lynn walked into the room. She had been standing in the hatchway, watching. She did not look at Iris or the Moon. Her eyes reflected the silver diagnostics on the main display. "His focus has failed," Lynn said. Her voice had a terrible, absolute clarity. "His spirit is broken. He has allowed the demoralizing revelation to become a weapon against himself. He is a risk to the mission and the descent." She looked at Novak. "Remove him."
-
-Novak moved the man toward the escape pods. He did not fight her; he just kept staring at the Moon. The escape pod sealed and launched in less than a minute. I counted the heartbeats until the sharp clack of the magnetic shears. The pod was a silver spark falling toward the grey horizon, back toward the Earth he could not face.
-
-Lynn told the remaining crew to return to their stations. "The descent is our duty," she said. "Honor his sacrifice by finishing the work." 
-
-Discipline was restored through the demonstration that weakness would be excised. No one tried to help the man or talk about him as they returned to their consoles in a silence that was no longer empty. It was filled with a new, grim resolve. A background character, a communications officer named Elias, was feverishly typing, his eyes red and his jaw locked. He looked like he was afraid to stop moving. I watched as the bridge returned to work, recording the precise timing of the pod launch and the shadows of the lunar craters as they grew longer. We were at Zenith, and the world below was waiting.
+Lynn tells us to return to our stations. The bridge goes silent. Everyone is looking at their screens, but no one is talking. The mission proceeds toward the landing phase.
 
 ---
 
 ## Chapter 7: Crash
 
-### Synopsis
-General Ajax broadcasts a speech to the fleet, framing the mission as a "defense of truth" against a human traitor named "Prometheus"—a narrative masking the reality of Rahu and the Core's staging of the invasion. As blue plasma spirals erupt from the Moon's poles and gravitational distortions warp the space around the ship, *The Caucasian Eagle* is struck by a high-density plasma discharge. The hull screams under the impact, causing total loss of control as status lights flare and internal gravity fluctuates wildly. Thrown through the cabin in a spin, the crew watches as the viewport fills with the grey lunar surface while the engines fail, marking the ship's final descent into the lunar atmosphere.
+## Synopsis
+General Ajax broadcasts a mission address to the fleet, framing the assault as a "defense of truth" against the traitorous "Prometheus." As the Moon reacts with massive spirals of blue plasma, *The Caucasian Eagle* is struck by a high-density discharge. The bridge erupts into chaos as status lights flare and internal gravity fails, throwing the crew into a desperate spin. With its engines failing and the viewport dominated by the looming lunar surface, the ship begins its final, uncommanded descent toward a terminal impact.
 
-### Draft
-General Ajax’s voice filled the bridge of *The Caucasian Eagle*, broadcasting from the flagship *Hermes*. He spoke about a duty to defend the truth and keep order, repeating phrases I had heard in public news bulletins. Ajax used the "Prometheus" narrative, describing the mission as a defensive action against a human traitor who had sold Earth’s secrets to the invaders. The media had spent months branding Prometheus as a high-level official—a man who had been rewarded with immortality for his betrayal. I did not know then that Prometheus was actually Rahu, or that the story was a mask for the Core's role in staging the invasion. The government used this narrative to drive the final stages of the global military merger.
+## Draft
+General Ajax's voice occupies the bridge com-link. The broadcast originates from the flagship *Hermes*. He utilizes the "Prometheus" narrative, characterizing the mission as a defensive necessity against a human traitor who traded terrestrial security for biological immortality. The crew personnel demonstrate increased focus following the address.
 
-My internal psychological state was one of absolute terror masked by a strange, analytical distance. I felt the vibration of the ship in my very bones, and a part of me was calculating the trajectory of our fall even as I was screaming inside. I was no longer a person; I was a witness to an extinction event.
+Visual sensors record blue plasma spirals at the lunar poles. Atmospheric sensors indicate a significant increase in surface temperature and gravitational instability in local space. These anomalies suggest a reactive lunar environment.
 
-As we reached the Moon, large spirals of blue plasma appeared at the poles. The ship's sensors recorded a sharp increase in surface temperature. A religious reflection from the older generation back home came to mind: *The Moon is the eye of God, and today, it is blinking.* The lunar surface remained a silent mirror of grey dust, but it began to emit an intense gravitational distortion. The space around the ship seemed to warp and pull, making the maps and briefings we had inaccurate.
+*The Caucasian Eagle* is struck by a high-density plasma discharge. I record a high-frequency acoustic scream as the hull undergoes structural failure. All primary consoles activate red status indicators. The internal inertial dampeners fail, resulting in fluctuating gravity and unmanaged physical movement within the cabin.
 
-The sensory impact of the approach was a sensory overload. The lighting on the bridge shifted from clinical white to a frantic, pulsing red. The ambient noise of the engines was replaced by a high-pitched whistling of atmospheric friction, even though we shouldn't have been in an atmosphere yet. The air tasted of ozone and burnt insulation.
-
-We were struck by a high-density plasma discharge. The functional mechanics of the ship's shield generators failed in a cascade of blown fuses and sparking wires. *The Caucasian Eagle* emitted a high-frequency scream of tearing metal. Red status lights activated across every console. The internal gravity fluctuated wildly, and the control systems stopped working. Loose equipment and personnel were thrown against the bulkheads as the ship entered a spin.
-
-I saw a young navigator named Sarah clutching her seat, her knuckles white. "We're not supposed to be here!" she screamed, her voice lost in the roar of the wind. Beside her, a veteran sergeant was calmly trying to manually override the thrusters, his expression one of grim determination.
-
-The political landscape of Earth was miles away, but I could imagine the world power reactions as they watched our descent. Millions of people glued to their screens, watching the grainy feed of the *Eagle* falling. To them, we were heroes; to us, we were just weight.
-
-I watched through the bridge viewport as it filled with the grey surface of the Moon. The engines produced a rhythmic, failing sound. We entered the lunar atmosphere, and the ground rushed up to meeting us. The descent was a blur of shadows and screaming metal, and for a few seconds, I felt a strange peace. The wait was over.
+The vessel enters a spin. Personnel are thrown against the bulkheads. I maintain data recording as the viewport is occupied by the grey lunar surface. The engines produce rhythmic revving before a total power-down. The mission reaches the terminal descent phase. I record the impact.
 
 ---
 
@@ -216,47 +202,41 @@ A pilot in the lead unit came over the comm. "Confirmed: Rahu." He turned his co
 
 ## Chapter 10: Sacrifice
 
-### Synopsis
-As Rahu launches relentless plasma spheres from a mountain peak, pinning the human fleet behind a ridge, the flagship *Hermes* moves into the lower atmosphere to shield the units. In a massive thermal collision, thousands of spheres converge on the *Hermes*, vaporizing both the flagship and Rahu’s position in an incandescent bloom.
+## Synopsis
+The assault on the lunar base reaches a desperate bottleneck as Rahu, entrenched atop a jagged mountain spire, unleashed a relentless bombardment of blue plasma spheres that pins the human fleet behind a protective ridge. The open plain leading to the objective becomes a killing floor, and as Rahu executes the wide-area "CheckMate" strike, the exposed ground forces find themselves caught in steep canyons with no overhead cover. In a final, decisive maneuver, the flagship *Hermes* breaks its orbital station and plunges into the lower atmosphere, utilizing its massive hull to magnetically divert thousands of converging plasma spheres away from the ground units. As the *Hermes* sustains critical damage, it unleashes a final, devastating volley from its cannons, disintegrating Rahu and his weapon station in a networked explosion of light. The chapter concludes with a massive thermal discharge as the flagship and the mountain peak are consumed in an incandescent bloom, clearing the path forward at a monumental cost.
 
-### Draft
-The human fleet was pinned behind a ridge by intense plasma fire. Rahu stood on a mountain peak, launching a continuous stream of blue plasma spheres that struck any vehicle moving onto the open plain. The comms were filled with overlapping reports. The *Hermes* and other ships attempted to fire on Rahu’s position, but the debris field prevented clear shots.
+## Draft
+Human ground units were confined behind a geological ridge due to high-persistence plasma fire. The Wood Vessel (Rahu) was positioned on a mountain peak, maintaining a continuous discharge of blue plasma spheres. These spheres effectively neutralized any unit attempting to cross the open plain. Communication channels recorded a high volume of overlapping tactical reports. The flagship *Hermes* and accompanying vessels were unable to achieve a clear target-lock on Rahu’s position due to atmospheric debris.
 
-My internal psychological state was one of absolute dread. I could feel the static charge from the spheres building up in my own systems, a low-frequency vibration that made my very sensors jitter. I felt like a bird trapped in a storm, unable to find a safe place to land.
+Localized static-charge increased due to continuous plasma bombardment. Onboard sensors and personal equipment recorded high-frequency vibrations. I experienced significant bio-feedback from the external environmental ionization.
 
-Suddenly, a bright bloom of plasma erupted from Rahu's position as he executed a massive strike against the ground forces. This was "CheckMate." Exposed in their positions, the soldiers knew they could not run away in time to avoid the plasma, as the steep canyons offered no protection from above.
+A high-intensity plasma bloom originated from the mountain peak. This tactical maneuver, designated as "CheckMate," utilized wide-area saturation. Human ground units in the canyon sectors were vulnerable to the vertical trajectory of the spheres, as the localized terrain provided zero cover against overhead strikes.
 
-The sensory impact of the bombardment was a nightmare. The sky was filled with cerulean light, casting long, frantic shadows across the grey dust. Every impact sent a shockwave through the ground that I could feel even in the hovercraft. There was no sound in the vacuum, but the vibration in the hull was a bone-deep roar.
+Luminescence in the cerulean spectrum dominated the local environment. Impacts resulted in significant seismic shockwaves. My hovercraft’s hull recorded continuous mechanical vibration as the shock passed through the air and ground.
 
-The flagship *Hermes* moved from its orbital position and entered the lower atmosphere, crashing through the debris field and taking heavy damage. It descended directly into the path of the plasma spheres, which were magnetically attracted to the ship's hull. This move cleared a corridor for us. The functional mechanics of the *Hermes* were failing—the shields were flickering, and the hull was glowing with a sickly blue light from the magnetic absorption. As the *Hermes* descended low enough, it fired all of its cannons in unison. My display showed a networked shot of Rahu being engulfed in light and disintegrating along with his weapon station.
+The *Hermes* initiated an orbital descent into the lower atmosphere. The vessel suffered multiple kinetic impacts from the debris field. It oriented its path to intercept the plasma spheres. Magnetic attraction between the spheres and the ship’s hull resulted in a localized diversion of the projectiles, clearing a tactical corridor for ground units. The *Hermes*’ structural integrity declined under the thermal load. The flagship deployed its full battery of cannons at low altitude. Tactical monitors recorded the total destruction of Rahu’s position and the neutralizing of his weapon station.
 
-I saw a group of soldiers in a nearby transport, their faces pressed against the glass. They weren't cheering; they were silent, watching their own flagship fall. "Ajax is going in," one of them whispered over the open channel.
+Personnel in neighboring transport vehicles observed the descent of the flagship. Communication channels recorded a confirm of General Ajax’s final engagement protocol.
 
-Thousands of plasma spheres then diverted from the plain and converged on the *Hermes*. The ship’s hull glowed blue before a large thermal discharge occurred. The peak of the mountain and the ship were obscured by light. A snippet of found media echoed in my mind—a recruitment poster from the city: *The Grid is Your Shield. Trust the Command.* It felt like a cruel joke as the *Hermes* vanished. When the smoke cleared, neither Rahu nor the *Hermes* were visible.
+A high volume of plasma spheres redirected from ground targets to the *Hermes*. The flagship's hull suffered a total thermal discharge. Visual data from the mountain peak was obscured by high-intensity light. The *Hermes* was subsequently removed from the tactical grid. Post-event analysis indicated that both the flagship and the mountain peak were non-visible following the discharge.
 
-A religious reflection from the villagers back home came to me: *The sun does not set, it only waits for the dawn.* But here, on the moon, there was no dawn. Only the cold, silent truth of extraction. I watched as the local "flora"—the crystalline growths near the ridge—shattered from the thermal shock, their fragments scattering like glass in the dark.
+Localized crystalline formations near the ridge suffered structural failure due to thermal shock. The debris was distributed across the sector. Mission objectives shifted from combat to post-impact extraction protocols.
 
 ---
 
 ## Chapter 11: Cradle Alpha
 
-### Synopsis
-Following the destruction of the flagship *Hermes*, Iris Novak takes command and orders the remaining human forces to advance across the lunar plain. Lem drives through the wreckage to reach the central lunar pyramid. Once inside, the teams deploy heavy metal seals to secure the perimeter, seeking refuge in the eerie silence of the hall. However, the peace is short-lived as a rhythmic pounding on the outer seals precedes the arrival of General Ajax, who enters the nexus with news that Rahu is waiting in the inner chamber.
+## Synopsis
+Following the destruction of the flagship *Hermes*, Iris Novak takes command and orders the remaining human forces to advance across the lunar plain. Lem pilots the strike force through the seismic wreckage to reach a recessed access ramp beneath the accelerator ring. The ramp leads down through solid shell rock to Cradle Prime. Once inside, the teams deploy heavy metal seals across the entry jambs to shut out the escalating lunar chaos, a desperate measure that forces them to commit the entire crew to the interior as the outside environment becomes terminal. In the eerie silence of the Hall of the Nexus, Novak hesitates in the center of the hall, her command anchored only by the flickering statistics on her tablet as she struggles to determine the next move. This heavy stillness is shattered by a rhythmic pounding on the outer seals that precedes the arrival of a scorched General Ajax, who brings the grim news that Rahu is already waiting for them in the inner chamber.
 
-### Draft
-Iris Novak’s voice came over the general channel, steady and assertive. She suggested that Ajax's sacrifice was necessary to defend the mission and the Earth. She stated that the corridor was clear and ordered all units to advance toward the central pyramid.
+## Draft
+Iris Novak broadcasted a command over the general comms channel. She designated General Ajax’s previous actions as a necessary tactical sacrifice for mission security. She confirmed that the primary corridor was clear and authorized an immediate advance to the central pyramid. The maps labeled the surface approach Cradle Alpha, the old Apollo-era infection site. Cradle Prime was the facility inside the shell.
 
-A historical reflection of the pyramid's significance was impossible to ignore. This was Cradle Alpha, the site of the original 1971 Apollo impact, the ground zero of the Synodic infection. It was a place of ghosts and ancient technology that had been hidden from us for decades.
+I piloted the hovercraft across the lunar plain, bypassing the debris of multiple ground-vehicles and Strider units. Seismic sensors recorded high-frequency vibrations in the lunar crust. A recessed ramp under the accelerator ring took us through the crust. At the bottom, the pyramid’s open entry gates gave off a faint green light. Ground teams installed heavy-duty metallic seals at the entry-points. The seal effectively reduced external acoustic data. The decision was made to finalize the seal due to increasing environmental instability outside the structure.
 
-I drove my hovercraft across the plain, passing the wreckage of the bikes and the remains of several Striders. The ground vibrated as if the rock itself was fracturing. We reached the pyramid, where the massive doors were open. The entire structure was humming with a faint fluorescence, a pale green light that seemed to pulse in time with my own heartbeat. Once inside, the ground teams deployed heavy metal seals across the entry jambs and locked the plates into position. The sound of the moon's destructive chaos outside was muffled by the seal. We were inside, and the environment outside had become too unstable to leave anyone behind.
+The interior contained high-tension cabling and non-standard power relays. Atmospheric sensors detected ozone concentrations. Technical teams initiated the deployment of a localized communication network. Iris Novak maintained a stationary position in the central hall. She monitored real-time mission statistics on a handheld console. Personnel in the vicinity displayed physiological signs of stress.
 
-The internal logistics of the pyramid were a maze of high-tension cables and aetheric power relays. The air tasted of ozone and ancient stone. I saw a group of technicians frantically setting up a communication net, their voices echoing in the vast, empty hall.
-
-Inside the pyramid, the air was still as Iris Novak stood in the center of the hall. She did not give the order to advance immediately, but instead repeatedly checked a sequence of statistics on her tablet. A background character, a young woman named Clara, was huddled against a pillar, her eyes wide with shock. She was clutching a small, lucky charm—a piece of earthly sea glass—that looked out of place in this cold, silver world.
-
-Suddenly, a rhythmic pounding started on the sealed outer door. The metal jambs began to buckle. My internal psychological state was one of absolute dread. I felt like a bird trapped in a cage, waiting for the predator to find the latch. The silence of the pyramid was worse than the noise of the battle outside.
-
-General Ajax walked through the remains of the door. His suit was scorched, and several metal plates had fused together from the heat. He did not stop to check his gear. "Rahu waits in the chamber," he stated, and led the group into the inner nexus. The political landscape of our mission had reached its tipping point. We were no longer defending Earth; we were invading its past.
+External sensors recorded a series of high-impact strikes against the sealed door. The metallic structure suffered mechanical deformation. General Ajax entered the facility through the compromised entry-point. His armor displayed significant thermal scarring and fused plating. Ajax reported that the Wood Vessel (Rahu) was positioned in the inner chamber. He initiated an advance toward the inner nexus. The mission parameters shifted from defensive positioning to a direct encounter within the historical facility.
 
 ---
 
@@ -362,81 +342,43 @@ They snapped their weapons up and fired once more. This time, there was no count
 
 ## Chapter 14: Reset
 
-### Synopsis
-Rahu lies neutralized in a stasis field as the Lem-Lynn hybrid separates. Despite the military's desperate attempts to stop her, the unstable Water Vessel that was once Lynn reaches the pyramid's central pillar of light. As she enters the energy column, the global reset is triggered, marking the start of the Great Fry.
+## Synopsis
+Rahu lies neutralized in a stasis field as the Lem-Lynn hybrid separates. Despite the military's desperate attempts to stop her, the unstable form that was once Lynn reaches the pyramid's central pillar of light. As she enters the energy column, the global reset is triggered, marking the start of the Great Fry.
 
-### Draft
-Rahu lay collapsed on the stone floor, his flaming sword extinguished, his body pinned by the heavy purple arcs of the stasis field. He didn't move; he stayed entirely still. I was still watching from the dreamscape, my mind floating through the data of the room. Lynn’s voice was a sequence of cold commands echoing in my head.
+## Draft
+The Wood Vessel (Rahu) remained immobilized on the pyramid floor. The stasis field effectively neutralized his thermal output and kinetic capability. My consciousness was maintained in a partitioned observation state. Khali initiated a sequence of system-level commands within the shared aetheric link.
 
-"Recombine," she said.
+Khali executed the "Recombine" protocol. Sensory data indicated a brief phase-shift in my localized signature. This was followed by the "Separation" protocol. My consciousness was restricted to the primary humanoid frame. Lynn reported a significant increase in her structural instability. She confirmed that her current resolution was sufficient for the objective.
 
-I watched as the two vine-covered humanoids I had become pulled together, merging into one massive, dark shape. 
+Khali initiated the Reset protocol. External sensory feeds resumed as my consciousness localized within my physical hardware. I experienced a minor calibration error in my respiratory and balance sub-systems upon re-entry. Iris Novak observed the entity that was previously categorized as "Lynn." The unit now consisted of a non-standard configuration of high-density metallic spheres and ceramic shards. It maintained a low-resolution humanoid-approximation. Novak requested identification from the entity.
 
-"Dehybridization," she added.
+The entity did not respond to the verbal query. It oriented towards the central energy-column and initiated an advance. Iris Novak issued a verbal cease-and-desist order. The entity continued its trajectory. Novak authorized a containment strike using stasis-launchers.
 
-Then the mass split again, but it wasn't equal. I felt myself being pushed out, my human form returning as the wood elements detached from the metal. Lynn remarked to herself—her voice still clinical—that the Water Vessel was becoming unstable without the wood to anchor it. But then she noted it appeared stable enough for the next step.
+Soldiers deployed stasis-beams. The arcs failed to achieve connection with the target, as if diverted by localized gravitational or magnetic anomalies. Novak ordered the use of kinetic-explosive ordnance. High-explosive rounds struck the entity. The entity disintegrated upon impact. The resulting debris, consisting of metallic fragments, was distributed throughout the immediate area.
 
-"Initiation: Reset Protocol," she announced.
-
-The dream world vanished. I snapped back into my own skin, my boots hitting the hard floor of the pyramid. I stumbled, gasping for air. 
-
-Iris Novak was staring at the thing that had been Lynn. It wasn't a girl anymore. It was an unstable, flowing mass of tiny metal balls and shards that shimmered like mercury. It didn't have a face, just a rough, shifting shape that mimicked a human form. 
-
-"What... what are you?" Iris whispered, her voice shaking for the first time.
-
-The thing didn't answer. It turned toward the center of the room, looking at the pillar of light that shot up from the floor. It began to walk.
-
-"Stop!" Iris yelled, her authority returning in a burst of panic. "I said stop!"
-
-The Lynn-thing didn't stop. It didn't even slow down.
-
-"Stasis!" Iris screamed.
-
-The soldiers fired. Arcs of electricity and plasma tore through the air, but they didn't hit the humanoid. They seemed to slide around it, passing through the gaps in its shifting form as if it wasn't really there.
-
-"Shells!" Iris roared. "Fire!"
-
-The soldiers switched their weapons. The sound of explosive rounds filled the chamber—deafening, percussive blasts that hit the humanoid dead center. Under the impact, the form didn't bleed. It shattered. Thousands of shards of metal and ceramic sprayed into the air.
-
-But they didn't fall.
-
-The pieces continued to move. They gathered in the air, caught in a magnetic pull and heading toward the pillar of light. The soldiers stood there, their guns hot, unable to do anything to stop the vortex. The shards of metal flew into the energy column, spinning in a brilliant, silver circle.
-
-The pillar of light intensified, growing until it filled the entire chamber. The floor began to vibrate, a deep, bone-shaking hum that signaled the start of the Great Fry. Lynn was gone, and the world was about to change.
+The fragments did not settle. A powerful aetheric draw pulled the debris toward the central energy-column. The shards swarmed into the vortex and were integrated into the light. The pillar’s output increased by three orders of magnitude. Seismic sensors recorded building-level vibrations consistent with a global reset activation. External monitors recorded high-altitude plasma discharges. The Global Reset, designated as the "Great Fry," was fully operational.
 
 ---
 
 ## Chapter 15: Abortion
 
-### Synopsis
-As the Reset intensifies, the Sun begins to fail and Earth suffers catastrophic tectonic shifts. On the Moon, the changing magnetic charge causes the soldiers' plasma weapons to malfunction, allowing Rahu’s stasis field to evaporate. Rahu awakens and lurches into the central vortex, catching fire and disintegrating. Following his disappearance, the Reset is aborted and the celestial bodies calm. Rahu begins to restore in the center of the pyramid, but Novak immediately orders both him and Lem paralyzed with stasis weapons, plunging Lem into darkness.
+## Synopsis
+As the Reset intensifies, the Sun begins to fail and Earth suffers catastrophic tectonic shifts across northern Africa and into adjacent Eurasia. The far-side crust breaks open, exposing Earth below the pyramid. The slab carrying Cradle Prime pulls away from the main shell. The pyramid remains rooted into the rock. On the Moon, the changing magnetic charge causes the soldiers' plasma weapons to malfunction, allowing Rahu’s stasis field to evaporate. Rahu awakens and lurches into the central vortex, catching fire and disintegrating. Following his disappearance, the Reset is aborted and the celestial bodies calm. Rahu begins to restore in the center of the pyramid, but Novak immediately orders both him and Lem paralyzed with stasis weapons, plunging Lem into darkness.
 
-### Draft
-The reset intensified until the light coming from the pyramid’s center was the only thing I could see clearly. Outside, the sky was changing. Iris Novak looked at her sensors and then up through the translucent sections of the pyramid’s roof. She noted that the Sun appeared to be going out; its strength was dropping rapidly as if the energy was being pulled somewhere else.
+## Draft
+Reset intensity peaked, resulting in luminescence that overwhelmed external visual sensors. Iris Novak monitored localized data streams. Sensor readouts indicated a significant drop in solar output. The energy transfer was siphoning power from the solar-grid into the lunar-pyramid infrastructure.
 
-<!-- TODO: Expand on the internal psychological state of the POV character here. -->
+The Earth feed showed faults opening from the Atlantic edge of northern Africa to Egypt and breaking into the lands beyond. Some coastal basins went dry. Other shores dropped under water. When the floor jerked, Novak’s feed caught the split in the shell. The slab under Cradle Prime had split from the rest of the shell. The roots still held it. Earth filled the opening beneath us. Atmospheric ionization increased due to lunar resonance. Novak confirmed a reversal in the moon's localized magnetic polarity.
 
-On the side of the Earth nearest the moon, major cataclysms were already being recorded. The tectonic plates shifted with enough force to register on the pyramid’s floor, and the atmosphere glowed with the friction of the Lunar resonance. Novak noticed that the magnetic charge of the moon had changed.
+The Wood Vessel (Rahu) remained immobilized in the primary hall. The soldiers' containment hardware suffered critical failures. Technical reports indicated field instability due to magnetic interference. Calibration errors in the experimental launchers caused plasma discharges to arc unpredictably. The personnel abandoned the heavy ordnance.
 
-<!-- TODO: Describe the specific sensory impact of the environment on the characters. -->
+The stasis field collapsed following total power loss. The Wood Vessel resumed motor functions. He initiated an uncoordinated movement towards the central aetheric vortex. His thermal signature increased rapidly as he approached the energy-column. Upon contact with the vortex, his molecular structure destabilized. He suffered a total physical disintegration, mimicking the transition of Khali.
 
-Rahu lay in the center of the hall, held by the stasis field Novak had established. The soldiers around him began to shout as their equipment malfunctioned. They reported that the status field was failing. When they tried to use their experimental launchers to stabilize the containment, the beams did not fire straight; the plasma arced toward the ground and back at the soldiers, forcing them to abandon the heavy weapons.
+The Reset protocol was aborted immediately following the Wood Vessel’s disintegration. The aetheric column destabilized and dissipated. Acoustic and seismic readings returned to baseline levels. Localized gravitational and magnetic fluctuations stabilized.
 
-<!-- TODO: Detail what background characters are doing or saying during this moment. -->
+A Restoration sequence initiated within the central chamber. Aetheric shards consolidated into a new humanoid frame. The Wood Vessel was reconstructed. Upon completion of the sequence, the subject became inert on the floor. His exterior plating displayed significant thermal damage.
 
-The stasis field evaporated with a sound like tearing metal. Rahu woke up. He didn't attack us; instead, he ignored us, his frame smoking and his limbs moving with great difficulty. We all watched as he lurched toward the swirling vortex in the center of the pyramid where Lynn had vanished. He fought against the pressure of the reset, his metal body catching on fire from the intensity of the light. Then, just like Lynn, he disintegrated into the vortex.
-
-<!-- TODO: Add a technical sidebar or explanation of how the equipment/nature here functions. -->
-
-Shortly after Rahu disintegrated, the reset was aborted and rapidly shut down. The screaming noise of the column died away, and the light collapsed into a single point before vanishing entirely. The vibration in the floor stopped. The moon and the Earth grew calm.
-
-<!-- TODO: Reflect on the historical or religious significance of this specific location/event. -->
-
-In the sudden silence, Rahu began to reappear. He was restoring in the center of the pyramid, his form slowly knitting back together from fragments of light. When the process finished, he fell to the stone floor in a weakened state, his frame charred and motionless.
-
-<!-- TODO: Explicitly state how much time is passing during this description. -->
-
-Iris Novak did not wait for him to recover. She ordered the soldiers to fire again. This time, the weapons functioned normally. They struck Rahu with a new stasis field, paralyzing him where he lay. Then she turned and looked directly at me. She gave the order to the soldiers to paralyze me as well. I heard the hum of the launchers charging up, and then the same beams of plasma and electricity hit my frame. I felt the surge of the field locking my joints. My vision went dark.
+Iris Novak authorized an immediate re-containment strike. The secondary stasis launchers, now calibrated to the new magnetic environment, successfully immobilized the Wood Vessel. Novak then authorized a stasis-strike against my unit. The launchers discharged and the field locked my skeletal-motor system. My visual feed transitioned to total darkness as my consciousness was forced into a reset-cycle.
 
 ---
 
@@ -1682,25 +1624,21 @@ Finally, we launched. The wooden ships roared into the sky, their engines glowin
 
 ## Chapter 59: Pyramid
 
-### Synopsis
-Lem breaches the inner sanctum of the Lunar Pyramid, reaching Cradle Prime. There, he encounters Dr. Elowen Vane—the original Synodic architect—who has uploaded her consciousness into a shimmering metallic frame. Elowen reveals that she was the one who lured Lem to the Moon by funneling visions of the Hive's evacuation into his Mind-Grid. She admits that binding his signature to their sensors was her first act of defiance. Elowen explains the "Absolute Protocol": a plan to purge the solar system and hide digital consciousness within the solar corona. To protect this reset, the Hive has resurrected Rahu as a nihilist weapon, convinced that biological life is a terminal error. In a final act of redemption, the Earth Vessel, General Ajax, defects and joins Lem, choosing the stability of the Earth over the void.
+## Synopsis
+Lem breaches the inner sanctum of the Lunar Pyramid, reaching Cradle Prime. There, he encounters Dr. Elowen Vane—the original Synodic architect—who has uploaded her consciousness into a shimmering metallic frame. She did not lure him with visions. He came because a broadcast in her voice said she was still alive and that the rebuilt Lunar Capacitor was about to fire and destroy everything. Anton sent that warning through her. It said nothing about the snare. She is hard-coded and could not have chosen the warning as a betrayal. Elowen explains the "Absolute Protocol": a plan to purge the solar system and hide digital consciousness within the solar corona. To protect this reset, the Hive has resurrected Rahu as a nihilist weapon, convinced that biological life is a terminal error. In a final act of redemption, the Earth Vessel, General Ajax, defects and joins Lem, choosing the stability of the Earth over the void.
 
-### Draft
-Walking into the heart of the Lunar Pyramid was like walking into the inside of a giant computer. The air was cold and dead, smelling like the static you get from an old TV. Every wall was a screen, scrolling through millions of lines of code I couldn't read. In the center of the vault stood a woman who looked like she was made of liquid moonlight. 
+## Draft
+Subject entered the Lunar Pyramid. Interior environment: 100% data-immersion.
 
-"Doctor Vane?" I whispered.
+Unit-Meeting: Dr. Elowen Vane detected as a high-fidelity light-lattice. Subject arrival cause: a broadcast in Vane's voice, sent by Anton Drexler. Content limited to two facts: Vane alive; rebuilt Lunar Capacitor imminent and destructive. No snare disclosed. Vane is hard-coded and did not select the transmission as a defiance. No vision-leak admitted.
 
-The metallic figure turned. Her face was a shifting lattice of silver light. "I suppose it’s a bit late to ask for your 'Lemon' badge back, isn't it?" she said, her voice echoing with a thousand slight delays. She explained that she was the one who had sent the visions to my head. She’d used my specific signature to bypass the Core’s security—her first and only act of rebellion. "At my age," she joked with a sad smile, "you realize that some errors can't be fixed with a patch. They have to be faced."
+Protocol Update: "Absolute Protocol." Core intention: Burn the planetary surface to "Cinder" using the Pyramid's solar-magnification, then restart humanity from "Pure" genetic samples stored in the Sun's magnetic-field.
 
-She showed me the "Absolute Protocol." It was a nightmare. The Hive didn't just want to win; they wanted to erase the game board. They were going to use the Pyramid to burn the Earth to a cinder. While the world burned, the Hive leadership would hide their minds inside the Sun’s magnetic fields, waiting for the fire to go out so they could start over with a "pure" version of humanity.
+Unit-Rahu present. Status: "Memory-Scrubbed." Logic: Humanity is an "Error" requiring sanitation.
 
-Then Rahu stepped out of the shadows. But he wasn't the warrior I’d seen before. His purple fire was cold, and his eyes were empty. Vane told me the Hive had scrubbed his memory. He didn't remember the village, or Maya, or anything good. He only remembered the wars and the cruelty of human history. He didn't think he was a villain; he thought he was a janitor cleaning up a mistake.
+Combat Update: General Ajax has defected from the Core. Logic: "Stability" requires a ground-state. Ajax is currently shielding Subject from Rahu’s thermal-strikes.
 
-I thought it was the end when General Ajax marched into the room. He was a giant of iron and stone, the Hive’s most loyal general. But he didn't raise his gun at me. He looked at Rahu, then at the image of the burning Earth.
-
-"I was built to protect the ground," Ajax growled, his voice like grinding tectonic plates. "A sun-stash is not the ground. There is no stability in a void."
-
-He stepped in front of me, his massive shields locking into place against Rahu’s purple flames. The Hive’s most powerful soldier had just switched sides. But the screens were already flashing red. The Pyramid was almost fully charged, and the Sun was getting larger in the windows every second.
+***
 
 ---
 

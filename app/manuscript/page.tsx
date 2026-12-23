@@ -233,7 +233,7 @@ function ManuscriptContent() {
 
         const loadInitial = async () => {
             try {
-                const data = await fetchManuscript(version);
+                const data = await fetchManuscript(version, 'local');
                 if (!mounted) return;
 
                 clearTimeout(timeoutId);

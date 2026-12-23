@@ -8,9 +8,10 @@ interface SlideshowControlsProps {
     config: SlideshowConfig;
     onChangeConfig: (config: SlideshowConfig) => void;
     onStart: () => void;
+    disabled: boolean;
 }
 
-export const SlideshowControls: React.FC<SlideshowControlsProps> = ({ config, onChangeConfig, onStart }) => {
+export const SlideshowControls: React.FC<SlideshowControlsProps> = ({ config, onChangeConfig, onStart, disabled }) => {
     return (
         <div className="flex items-center gap-2">
             <div className="hidden sm:flex items-center gap-1 mr-2 px-2 py-1 bg-slate-100 dark:bg-white/5 rounded-lg border border-slate-200 dark:border-white/5">
@@ -32,8 +33,10 @@ export const SlideshowControls: React.FC<SlideshowControlsProps> = ({ config, on
             </div>
 
             <button
+                type="button"
                 onClick={onStart}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-black hover:bg-cyan-600 dark:hover:bg-cyan-400 transition-all group shadow-lg shadow-cyan-500/10"
+                disabled={disabled}
+                className="flex min-h-11 items-center gap-2 px-3 py-1.5 rounded-lg disabled:opacity-50 bg-slate-900 dark:bg-white text-white dark:text-black hover:bg-cyan-600 dark:hover:bg-cyan-400 transition-all group shadow-lg shadow-cyan-500/10"
                 title="Start Slideshow"
             >
                 <Play size={14} fill="currentColor" className="group-hover:scale-110 transition-transform" />
