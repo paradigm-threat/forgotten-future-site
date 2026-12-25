@@ -1,13 +1,10 @@
 # GitLab Pages — Next.js static export (out/ → public/ for Pages artifact).
-# Mirrors .github/workflows/nextjs.yml; base path matches project Pages URL segment.
-# Set the project default branch in GitLab to master if that is your primary branch.
-# Pages URL: https://${CI_PROJECT_NAMESPACE}.gitlab.io/${CI_PROJECT_NAME}/
+# Use the assigned Pages URL so unique domains serve the export from the root.
 
 image: node:20-bookworm
 
 variables:
   NEXT_PUBLIC_IS_STATIC: "true"
-  NEXT_PUBLIC_BASE_PATH: "/$CI_PROJECT_NAME"
   # Cross-project Pages URLs (hash subdomains). Override in GitLab CI/CD variables if they change.
   # GitLab Pages fallback; override in CI/CD with Relay mirrors when fleet is live.
   FF_STORY_PAGES_URL: "https://ff-story-6a84a5.gitlab.io"
@@ -24,7 +21,10 @@ cache:
 pages:
   stage: deploy
   script:
-    - export NEXT_PUBLIC_SITE_URL="https://${CI_PROJECT_NAMESPACE}.gitlab.io/${CI_PROJECT_NAME}"
+    - |
+      export NEXT_PUBLIC_SITE_URL="${CI_PAGES_URL:-https://forgotten-future-site-849c8d.gitlab.io}"
+      NEXT_PUBLIC_BASE_PATH="$(node -p "new URL(process.env.NEXT_PUBLIC_SITE_URL).pathname.replace(/\/$/, '')")"
+      export NEXT_PUBLIC_BASE_PATH
     - export NEXT_PUBLIC_STORY_RAW_BASE="$FF_STORY_PAGES_URL"
     - export NEXT_PUBLIC_TEASER_RAW_BASE="$FF_TEASER_PAGES_URL"
     - export NEXT_PUBLIC_API_BASE="$NEXT_PUBLIC_SITE_URL"
