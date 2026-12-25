@@ -17,7 +17,7 @@ The source and Pages pipeline are on GitLab. `.gitlab-ci.yml` builds the static 
 
 Run `npm ci` and `npm run dev` for a local preview. The dev and build commands generate WebP renditions in `public/artwork/`. GitLab Pages includes the generated images in the static export.
 
-Bundled galleries use generated WebP renditions. The story browser uses Relay width variants and falls back to the source image if the resize endpoint is unavailable. The galleries fetch a larger rendition when opened and link to the original separately. Keep one path for each bundled source and add new art to the relevant gallery.
+Bundled galleries use generated WebP renditions. The public story browser reads the current GitLab Pages catalog first and falls back to Relay. Artwork uses the same story source as its catalog entry. Relay images can use resized variants from that same origin. The galleries fetch a larger rendition when opened and link to the original separately. Keep one path for each bundled source and add new art to the relevant gallery.
 
 ### Teaser trailer
 
