@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { EXAMPLE_FF_STORY_RELAY_ORIGIN } from '@/lib/ffPagesUrls';
-import { getStoryBaseUrlList, isRelayOrigin } from '@/lib/urlListEnv';
+import { isRelayOrigin } from '@/lib/urlListEnv';
 
 const thumbnailWidths = [320, 480, 640, 960];
 const wideWidths = [480, 640, 960, 1280, 1600];
@@ -21,10 +20,12 @@ interface ResponsiveArtworkProps {
 
 function artworkSource(src: string, storyPath?: string) {
     const raster = /\.(?:png|jpe?g|webp|avif)$/i;
-    if (storyPath && raster.test(storyPath)) {
-        const origin = getStoryBaseUrlList().find(isRelayOrigin) ?? EXAMPLE_FF_STORY_RELAY_ORIGIN;
-        const path = storyPath.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
-        return (width: number) => `${origin}/${path}?w=${width}`;
+    if (storyPath && raster.test(storyPath) && isRelayOrigin(src)) {
+        return (width: number) => {
+            const url = new URL(src);
+            url.searchParams.set('w', String(width));
+            return url.href;
+        };
     }
     if (!src.startsWith('/') || src.startsWith('//')) return;
     const match = src.match(/^(.*?)\/media\/((?:characters|settings|entities|geography|teaser)\/.+)$/);

@@ -7,6 +7,7 @@
 import {
   DEFAULT_FF_STORY_PAGES_ORIGIN,
   DEFAULT_FF_TEASER_PAGES_ORIGIN,
+  EXAMPLE_FF_STORY_RELAY_ORIGIN,
 } from '@/lib/ffPagesUrls'
 
 function normalizeOrigin(s: string): string {
@@ -47,10 +48,14 @@ function withFallbackOrigin(origins: string[], fallback: string): string[] {
 }
 
 export function getStoryBaseUrlList(): string[] {
-  return withFallbackOrigin(
-    parseUrlList(storyEnvRaw(), DEFAULT_FF_STORY_PAGES_ORIGIN),
-    DEFAULT_FF_STORY_PAGES_ORIGIN,
-  )
+  const origins = parseUrlList(storyEnvRaw(), DEFAULT_FF_STORY_PAGES_ORIGIN)
+  if (origins[0] === EXAMPLE_FF_STORY_RELAY_ORIGIN) {
+    // The public Relay mirror can lag the GitLab default branch.
+    return [DEFAULT_FF_STORY_PAGES_ORIGIN, ...origins.filter(
+      origin => origin !== DEFAULT_FF_STORY_PAGES_ORIGIN,
+    )]
+  }
+  return withFallbackOrigin(origins, DEFAULT_FF_STORY_PAGES_ORIGIN)
 }
 
 export function getPrimaryStoryBaseUrl(): string {
