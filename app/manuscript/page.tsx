@@ -521,7 +521,7 @@ function ManuscriptContent() {
                         <FAQItem
                             category="story"
                             question="Are there other 'aetheric anchors' for reincarnation that Lem or others could exploit?"
-                            answer="Lem's body only grew through the original lab in the Desert base. Attempts to rebuild him caused the lab to overgrow, but his shards were too resilient. The Core deemed the Wood Vessel unreliable."
+                            answer="Lem first returns through living Wood in the abandoned Earth laboratory. He can later return through grown Wood technology or living White Forest trees."
                         />
                         <FAQItem
                             category="story"

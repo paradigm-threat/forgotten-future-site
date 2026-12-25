@@ -35,7 +35,7 @@ const CHARACTERS: Character[] = [
             { src: prefixPath('/media/characters/rahu/rahu-landscape4.png'), alt: 'Rahu - Fire Vessel (Landscape 4)' },
             { src: prefixPath('/media/characters/rahu/rahu-nexus.png'), alt: 'Rahu - Nexus Form' },
             { src: prefixPath('/media/characters/rahu/rahu-duel.png'), alt: 'Rahu - The Duel' },
-            { src: prefixPath('/media/characters/rahu/rahu-ambush.png'), alt: 'Rahu - Ambush' },
+            { src: prefixPath('/media/characters/rahu/rahu-fire-city-encounter.png'), alt: 'Rahu faces a lone Gorgon beneath the Fire City heat arches' },
             { src: prefixPath('/media/characters/rahu/rahu-sacrifice.png'), alt: 'Rahu - Sacrifice' },
             { src: prefixPath('/media/characters/rahu/rahu-colonization.png'), alt: 'Rahu - Colonization' },
             { src: prefixPath('/media/characters/rahu/rahus-blade.png'), alt: "Rahu's Blade" }
@@ -130,7 +130,6 @@ const CHARACTERS: Character[] = [
             { src: prefixPath('/media/characters/lynn/lynn-landscape2.png'), alt: 'Lynn - Water Vessel (Alt)' },
             { src: prefixPath('/media/characters/lynn/lynn-zenith.png'), alt: 'Lynn - Zenith Form' },
             { src: prefixPath('/media/characters/lynn/lynn-fragments.png'), alt: 'Lynn - Fragments' },
-            { src: prefixPath('/media/characters/lynn/lynn-zero.png'), alt: 'Lynn - Cradle Zero' },
             { src: prefixPath('/media/characters/lynn/lynn-nexus.png'), alt: 'Lynn - Nexus Connection' },
             { src: prefixPath('/media/characters/lynn/lynn-reset.png'), alt: 'Lynn - Reset' },
             { src: prefixPath('/media/characters/lynn/lynn-blackout.png'), alt: 'Lynn - Blackout' },
@@ -601,7 +600,7 @@ export default function CharactersPage() {
                             timeline="great-beast"
                             title="The Great Beast"
                             subtitle="Wasteland Monolith"
-                            description={<p>This named individual roams the exclusion zone near Cradle Zero. The smog blocks sunlight, so it moves between sources of heat near the Fire City and the ruins.</p>}
+                            description={<p>This named individual roams the exclusion zone near the Ember Basin Fire City. The smog blocks sunlight, so it moves between sources of heat near the Fire City and the ruins.</p>}
                         />
                     </div>
                 </section>

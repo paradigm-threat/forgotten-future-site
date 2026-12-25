@@ -24,7 +24,7 @@ function isNarrowTeaserViewport() {
 
 function TeaserPlayer() {
     const portrait = useSyncExternalStore(subscribeToTeaserViewport, isNarrowTeaserViewport, () => false);
-    const video = portrait ? teaserRelease.portrait : teaserRelease;
+    const video = portrait ? teaserRelease.portrait : teaserRelease.widescreen;
 
     return (
         <video
@@ -33,7 +33,7 @@ function TeaserPlayer() {
             playsInline
             preload="none"
             crossOrigin="anonymous"
-            poster={portrait ? `${teaserRelease.archive}/${teaserRelease.portrait.posterFile}?release=${teaserRelease.portrait.revision}` : prefixPath('/media/teaser/ff-title.png')}
+            poster={portrait ? prefixPath(teaserRelease.poster.playbackPath) : prefixPath('/media/teaser/ff-title.png')}
             src={prefixPath(video.playbackPath)}
             aria-labelledby="teaser-title"
             aria-describedby="teaser-description"
@@ -41,7 +41,7 @@ function TeaserPlayer() {
             {!portrait && (
                 <track
                     kind="captions"
-                    src={`${teaserRelease.archive}/captions.en.vtt?release=${teaserRelease.revision}`}
+                    src={prefixPath(teaserRelease.captions.playbackPath)}
                     srcLang="en"
                     label="English"
                 />
@@ -68,19 +68,20 @@ export default function MediaPage() {
         { src: prefixPath('/media/teaser/hero_great_fry.png'), title: 'Self-replicating machine', meta: 'Synodic shards gather beneath the bright, intact Moon during the Great Fry' },
         { src: prefixPath('/media/teaser/hero_lightning_scars.png'), title: 'Lightning Scars', meta: 'Electrical Resonance' },
         { src: prefixPath('/media/teaser/hero_melting_building.png'), title: 'Resonance Meltdown', meta: 'Resonance Meltdown' },
-        { src: prefixPath('/media/teaser/hero_pillar_of_fire.png'), title: 'Cradle Zero', meta: 'Decade of Revelation' },
+        { src: prefixPath('/media/settings/after-time/fire_city/ember-basin-fire-city.png'), title: 'The Ember Basin Fire City', meta: 'Gorgon builders maintain their heat refuge' },
         { src: prefixPath('/media/teaser/hero_incubating_cube.png'), title: 'Reincarnation', meta: 'Vessel Synthesis' },
         { src: prefixPath('/media/characters/vector/vector-wide.png'), title: 'Vector’s squad', meta: 'One soul across several Core-built bodies' },
         { src: prefixPath('/media/teaser/hero_lem_moon.png'), title: 'Isolation', meta: 'Lunar Surface Fragment' },
-        { src: prefixPath('/media/teaser/hero_front_bg.png'), title: 'The Desert Base', meta: 'Post-Fry Adaptation' },
+        { src: prefixPath('/media/settings/after-time/earth-ruin/lem-earth-ruin.png'), title: 'The Earth Ruin', meta: 'Lem wakes in the living roots of an abandoned laboratory' },
         { src: prefixPath('/media/teaser/hero_2_mechanical_white_forest_2.png'), title: 'White Forest Outreach', meta: 'A seed-grown water wagon in a city after the services fail' },
-        { src: prefixPath('/media/teaser/hero_3_desert_base_3.png'), title: 'Core Floating Installation', meta: 'Early Archipelago concept' },
+        { src: prefixPath('/media/settings/after-time/archipelago/archipelago-portrait.png'), title: 'Core floating installation', meta: 'Core buildings sit on a suspended lunar slab' },
         { src: prefixPath('/media/teaser/ff-title.png'), title: 'Logo Concept', meta: 'Official Wuxing Alignment' },
     ];
 
     const lateScenes = [
         { src: prefixPath('/media/settings/after-time/northern_villages/maya-ait-aman.png'), title: 'Maya appears at Ait-Aman', meta: 'Chapter 51 · Specter · Ark Prime is still aloft' },
         { src: prefixPath('/media/settings/after-time/archipelago/ark-prime-fall.png'), title: 'Ark Prime loses lift', meta: 'Chapter 52 · Breach · Ku’s view from the ground' },
+        { src: prefixPath('/media/settings/after-time/megacities/gorgon-great-exit.png'), title: 'The Great Exit', meta: 'Gorgons break free of city infrastructure and form a caravan toward a rekindled Fire City' },
     ];
     const gallery = [...images, ...lateScenes];
     const publicCount = images.length;
@@ -135,16 +136,16 @@ export default function MediaPage() {
                     <figcaption className="mt-5">
                         <p className="text-foreground">5:01 · Music by Porcupine Tree</p>
                         <p id="teaser-description" className="mt-2 text-secondary">
-                            The Great Fry shatters the Moon. The Core salvages its fragments as Monoliths descend on Earth.
+                            The Great Fry scorches Earth. Lem wakes in an overgrown laboratory as the Gorgons build a refuge in the Ember Basin.
                         </p>
                         <div className="mt-3 flex flex-wrap items-center gap-x-6">
-                            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={`${teaserRelease.archive}/transcript.html?release=${teaserRelease.revision}`}>
+                            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={prefixPath(teaserRelease.transcript.playbackPath)}>
                                 Read the descriptive transcript
                             </a>
                             <a className="inline-flex min-h-11 items-center underline underline-offset-4 sm:hidden" href={prefixPath(teaserRelease.portrait.playbackPath)}>
                                 Open portrait MP4
                             </a>
-                            <a className="hidden min-h-11 items-center underline underline-offset-4 sm:inline-flex" href={prefixPath(teaserRelease.playbackPath)}>
+                            <a className="hidden min-h-11 items-center underline underline-offset-4 sm:inline-flex" href={prefixPath(teaserRelease.widescreen.playbackPath)}>
                                 Open widescreen MP4
                             </a>
                         </div>

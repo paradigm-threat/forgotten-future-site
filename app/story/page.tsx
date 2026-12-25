@@ -45,13 +45,13 @@ export default function StoryPage() {
                                 After the Great Fry, 25-35% of humanity survived the transition and the subsequent collapse of global supply chains. The Core established the <strong>Thousand-Year Fallacy</strong>, rewriting history to claim the Cataclysm occurred a millennium ago to demoralize any biological resistance.
                             </p>
                             <p>
-                                <strong>Part II: The Path of Fragments (Year 15 AT)</strong> - Lem is restored in Cradle Zero's secret laboratories and sent North. His encounters with analog survivors in the White Forest shatter his faith in the Archivists, leading him to discover the first definitive clues of the Fallacy.
+                                <strong>Part II: The Path of Fragments (Year 15 AT)</strong> - The Core brings Lem aboard Ark Prime after his capture in the Ember Basin Fire City. His encounters with analog survivors in the White Forest shatter his faith in the Archivists, leading him to discover the first definitive clues of the Fallacy.
                             </p>
                             <p>
                                 <strong>Part III: The Great Stalemate (Year 15 - 25 AT)</strong> - The Northern Resistance is formed by Lem and the spirit of Lynn. A decade-long narrative and tactical war ensues, culminating in the Core's refusal to recognize human sovereignty and the authorizing of the orbital Pillar strikes.
                             </p>
                             <p>
-                                <strong>Part IV: The Final Transmission (Year 26 AT)</strong> - The terminal phase of the conflict. The fall of Cradle Zero's military leadership and Lem's final expedition to the Lunar Pyramid to broadcast the universal keys of liberation.
+                                <strong>The Final Transmission (Year 22 AT)</strong> - After Ark Prime falls, the resistance reaches the Lunar Pyramid. Rahu broadcasts the unredacted record and the original keys.
                             </p>
                         </div>
                     </div>
@@ -118,7 +118,7 @@ export default function StoryPage() {
                     <div className="glass-panel">
                         <h3 className="mb-4">The Builders (Gorgons)</h3>
                         <p className="text-sm text-muted">
-                            Fire-aligned mechanical lifeforms engineered as "perfect slaves." Brittle without heat, they migrate to Fire Cities like Cradle Zero for survival. They possess a shared hivemind and utilize invisible heat rays.
+                            Fire-aligned mechanical lifeforms engineered as "perfect slaves." Brittle without heat, they migrate to Fire Cities like the Ember Basin refuge for survival. They possess a shared hivemind and utilize invisible heat rays.
                         </p>
                     </div>
                 </div>
@@ -128,10 +128,9 @@ export default function StoryPage() {
                 <h2 className="text-2xl mb-6 border-b border-cyan-500/30 pb-2">Geography of the Fallen World</h2>
                 <ul className="space-y-6">
                     <li>
-                        <strong className="text-accent block uppercase mb-1">Cradle Zero</strong>
+                        <strong className="text-accent block uppercase mb-1">The Ember Basin Fire City</strong>
                         <p className="text-muted text-sm">
-                            The original terrestrial base, now a restricted "Fire City." A Pillar of Fire stretches into the
-                            blackened sky, attracting thousands of **Builders** seeking warmth and energy. It is guarded by the dormant Elder Monolith known as The Great Beast.
+                            Lem, Khali, and the freed Gorgons build a heat refuge in the Ember Basin. A pillar of fire rises above the settlement. The Great Beast roams the surrounding wasteland.
                         </p>
                     </li>
                     <li>
