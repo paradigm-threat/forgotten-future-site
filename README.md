@@ -21,7 +21,7 @@ Bundled galleries use generated WebP renditions. The story browser uses Relay wi
 
 ### Teaser trailer
 
-The [Teaser repository](https://gitlab.com/clevertree/ff-teaser) produces the MP4, English WebVTT, and descriptive transcript. The website build verifies the portrait and widescreen MP4 checksums and copies the [published widescreen master](https://ff-teaser-12140e.gitlab.io/releases/stars-die/v4/teaser.mp4) into the static site so the production player can seek with byte-range requests. The Media page selects the portrait player and link below 640 CSS pixels. The portrait file fills the mobile player with reframed shots and has English captions in the picture. Version, source location, playback path, and checksum live in `lib/teaser-release.json`. Verify the video, captions, and transcript before updating that manifest.
+The [Teaser repository](https://gitlab.com/clevertree/ff-teaser) produces the MP4, English WebVTT, and descriptive transcript. The website build verifies the portrait and widescreen MP4 checksums and copies the [published widescreen master](https://gitlab.com/api/v4/projects/clevertree%2Fff-teaser/packages/generic/stars-die-teaser/5.1.0/teaser.mp4) into the static site so the production player can seek with byte-range requests. The Media page selects the portrait player and link below 640 CSS pixels. The portrait file fills the mobile player with reframed shots and has English captions in the picture. Version, source location, playback path, and checksum live in `lib/teaser-release.json`. Verify the video, captions, and transcript before updating that manifest.
 
 ### Folders
 

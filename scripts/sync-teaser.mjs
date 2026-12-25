@@ -25,7 +25,7 @@ async function syncAsset(asset) {
         await mkdir(directory, { recursive: true });
         const temporary = await mkdtemp(join(directory, '.download-'));
         try {
-            const candidate = join(temporary, 'teaser.mp4');
+            const candidate = join(temporary, asset.file);
             const mediaUrl = `${release.archive}/${asset.file}`;
             const revisionUrl = `${mediaUrl}?release=${asset.revision ?? release.revision}`;
             // Pages edges can briefly disagree after publication. Every URL must
@@ -39,6 +39,9 @@ async function syncAsset(asset) {
                         throw new Error(`Teaser archive returned HTTP ${response.status}`);
                     }
                     await pipeline(Readable.fromWeb(response.body), createWriteStream(candidate));
+                    if (await sha256(candidate) !== asset.sha256) {
+                        throw new Error('The GitLab teaser asset does not match the published release checksum');
+                    }
                     downloadError = undefined;
                     break;
                 } catch (error) {
@@ -46,9 +49,6 @@ async function syncAsset(asset) {
                 }
             }
             if (downloadError) throw downloadError;
-            if (await sha256(candidate) !== asset.sha256) {
-                throw new Error('The GitLab trailer does not match the published release checksum');
-            }
             await rename(candidate, output);
         } finally {
             await rm(temporary, { recursive: true, force: true });
@@ -58,6 +58,9 @@ async function syncAsset(asset) {
 }
 
 await Promise.all([
-    syncAsset({ ...release, file: 'teaser.mp4' }),
+    syncAsset(release.widescreen),
     syncAsset(release.portrait),
+    syncAsset(release.captions),
+    syncAsset(release.poster),
+    syncAsset(release.transcript),
 ]);

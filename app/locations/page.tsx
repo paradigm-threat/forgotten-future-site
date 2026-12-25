@@ -30,13 +30,12 @@ const LOCATIONS: Location[] = [
     },
     {
         id: 'fire-city',
-        name: 'Fire City (Cradle Zero)',
+        name: 'The Ember Basin Fire City',
         category: 'Industrial',
         images: [
-            { src: prefixPath('/media/settings/after-time/fire_city/fire_city.png'), alt: 'Fire City - The Energy Nests' },
+            { src: prefixPath('/media/settings/after-time/fire_city/ember-basin-fire-city.png'), alt: 'Gorgons work beneath a pillar of fire that rises above low thermal arches' },
             { src: prefixPath('/media/settings/after-time/fire_city/fire_city2.png'), alt: 'Fire City - Surface Vents' },
-            { src: prefixPath('/media/settings/after-time/fire_city/fire_city3.png'), alt: 'Fire City - Energy Core' },
-            { src: prefixPath('/media/settings/after-time/fire_city/cradle_zero_as_fire_city.png'), alt: 'Cradle Zero as a Fire City' }
+            { src: prefixPath('/media/settings/after-time/fire_city/fire_city3.png'), alt: 'Fire City - Energy Core' }
         ]
     },
     {
@@ -208,7 +207,7 @@ export default function LocationsPage() {
 
                         {/* Fire City */}
                         <InfoCard
-                            title="Fire City (Cradle Zero)"
+                            title="The Ember Basin Fire City"
                             subtitle="The Energy Nests"
                             borderColor="border-l-element-fire"
                             subtitleColor="text-element-fire"
@@ -231,7 +230,7 @@ export default function LocationsPage() {
                             onClick={() => handleImageClick('dead-zone')}
                             description={
                                 <p className="text-sm">
-                                    The vitrified remains of the planet's mid-section, scorched by the initial descent and maintained by the extreme thermal output of Cradle Zero.
+                                    Scorched ground in the Ember Basin. The nearby Fire City vents intense heat and smog into the region.
                                 </p>
                             }
                         />

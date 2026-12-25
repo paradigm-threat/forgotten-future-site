@@ -1,13 +1,29 @@
 {
-  "archive": "https://ff-teaser-12140e.gitlab.io/releases/stars-die/v4",
-  "revision": "faa3e80c3fec280025a6728ae840aae86c2342a1",
-  "playbackPath": "/media/teaser/releases/stars-die-v4.mp4",
-  "sha256": "7749e577db2660b0a48f7da1fbdf82aa76d65bb6f07c0c4108cc58f18dc3d457",
+  "archive": "https://gitlab.com/api/v4/projects/clevertree%2Fff-teaser/packages/generic/stars-die-teaser/5.1.0",
+  "revision": "5.1.0",
+  "widescreen": {
+    "file": "teaser.mp4",
+    "playbackPath": "/media/teaser/releases/v5-canon/teaser.mp4",
+    "sha256": "537f3646584fb2147535f28e86ac44b5aada353ccc587ef0b70ae029fe68998c"
+  },
   "portrait": {
-    "file": "mobile/teaser-portrait.mp4",
-    "playbackPath": "/media/teaser/releases/stars-die-v4-portrait-fullscreen.mp4",
-    "sha256": "2c95e5421c3e7ea13215bf8db52a3daf5374cc423b7be4f5d788d6fdad2965e9",
-    "revision": "faa3e80c3fec280025a6728ae840aae86c2342a1",
-    "posterFile": "mobile/cover.jpg"
+    "file": "teaser-portrait.mp4",
+    "playbackPath": "/media/teaser/releases/v5-canon/teaser-portrait.mp4",
+    "sha256": "df875abdfb7b8b87ac65f21666c85bd8d111c3ff76a6c09b63c3cad81fe928f0"
+  },
+  "captions": {
+    "file": "captions.en.vtt",
+    "playbackPath": "/media/teaser/releases/v5-canon/captions.en.vtt",
+    "sha256": "d56df251ab3779035e6f0171fcace371c01624f518307b81e2cf94f1b98fd1d8"
+  },
+  "poster": {
+    "file": "cover.jpg",
+    "playbackPath": "/media/teaser/releases/v5-canon/cover.jpg",
+    "sha256": "9fc8ff34f5354f73ceabb5aff0c9e31301b9dcc94efc6d7fd32f87e6ce2a5447"
+  },
+  "transcript": {
+    "file": "transcript.html",
+    "playbackPath": "/media/teaser/releases/v5-canon/transcript.html",
+    "sha256": "69fb0bf0e3da770c1d46db73c944134e840cf179e165dd65e9345c5bc2439ad5"
   }
 }
