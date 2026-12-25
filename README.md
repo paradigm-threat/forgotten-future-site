@@ -10,7 +10,7 @@ Forgotten Future is an upcoming WebGL based Platformer to be released on all sys
 The source and Pages pipeline are on GitLab. `.gitlab-ci.yml` builds the static site into `out/` and publishes it as a GitLab Pages artifact.
 
 - `NEXT_PUBLIC_IS_STATIC=true` enables static export. The GitLab job removes the API routes in its build workspace.
-- `NEXT_PUBLIC_BASE_PATH` selects the Pages subpath. The GitLab job sets it from the project name.
+- `NEXT_PUBLIC_BASE_PATH` selects the Pages subpath. The GitLab job derives it from the path of the assigned Pages URL.
 - The server build can enable authentication and feedback. These controls are hidden in the static export.
 
 ### Artwork and local preview

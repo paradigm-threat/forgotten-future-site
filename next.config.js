@@ -3,7 +3,7 @@
 const path = require("path");
 
 const isStatic = process.env.NEXT_PUBLIC_IS_STATIC === 'true';
-const basePath = isStatic ? (process.env.NEXT_PUBLIC_BASE_PATH || '/forgotten-future-site') : '';
+const basePath = isStatic ? (process.env.NEXT_PUBLIC_BASE_PATH ?? '/forgotten-future-site') : '';
 
 const relayCacheRule = {
     urlPattern: /^https:\/\/[^/]+\.relaygateway\.net\/.+\.(png|jpe?g|gif|webp)(\?.*)?$/i,
